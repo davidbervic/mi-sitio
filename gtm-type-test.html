@@ -433,9 +433,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p class="contact-sub">Where should we send your full GTM report?</p>
     <form id="contactForm" novalidate>
       <div class="form-field">
-        <label for="f-name">Full name</label>
-        <input id="f-name" name="name" type="text" placeholder="Jane Smith" autocomplete="name">
-        <p class="field-err" id="err-name">Please enter your name.</p>
+        <label for="f-name">First name</label>
+        <input id="f-name" name="first_name" type="text" placeholder="Jane" autocomplete="given-name">
+        <p class="field-err" id="err-name">Please enter your first name.</p>
+      </div>
+      <div class="form-field">
+        <label for="f-last-name">Last name</label>
+        <input id="f-last-name" name="last_name" type="text" placeholder="Smith" autocomplete="family-name">
       </div>
       <div class="form-field">
         <label for="f-email">Work email</label>
@@ -716,6 +720,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   document.getElementById("contactForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var name    = document.getElementById("f-name").value.trim();
+    var lastName = (document.getElementById("f-last-name") || {value:''}).value.trim();
     var email   = document.getElementById("f-email").value.trim();
     var company = document.getElementById("f-company").value.trim();
     var role    = document.getElementById("f-role").value.trim();
@@ -753,7 +758,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     fetch("YOUR_N8N_WEBHOOK_URL", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        name: name, email: email, company: company, role: role,
+        first_name: name, last_name: lastName, email: email, company: company, role: role,
         timestamp: new Date().toISOString(), source: "gtm-type-test",
         overall_level: result.overall, total_score: result.total,
         dimensions: result.dimensions.map(function (d) {
@@ -769,19 +774,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       })
     }).catch(function () {});
 
+    var utms = (window.muvapGetUtms && window.muvapGetUtms()) || {};
     fetch('/', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-      body: new URLSearchParams({
+      body: new URLSearchParams(Object.assign({
         'form-name': 'gtm-type-test',
         intent: 'Exploring',
-        name: name, email: email, company: company, role: role,
+        first_name: name, last_name: lastName, email: email, company: company, role: role,
         overall_level: result.overall,
         total_score: String(result.total),
         top_gap_1: sorted[0] ? sorted[0].dimension : '',
         top_gap_2: sorted[1] ? sorted[1].dimension : '',
         top_gap_3: sorted[2] ? sorted[2].dimension : ''
-      }).toString()
+      }, utms)).toString()
     }).catch(function () {});
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ event: 'form_submitted', form_id: 'gtm_type_test' });
@@ -828,7 +834,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </script>
 
 <form name="gtm-type-test" data-netlify="true" hidden>
-  <input type="text" name="name">
+  <input type="text" name="first_name">
+  <input type="text" name="last_name">
   <input type="email" name="email">
   <input type="text" name="company">
   <input type="text" name="role">

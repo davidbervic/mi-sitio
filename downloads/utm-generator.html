@@ -236,8 +236,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="step active" data-step="1">
         <span class="eyebrow">Step 1 of 3</span>
         <h2>What's your name?</h2>
-        <div class="field"><input type="text" name="firstName" id="firstName" placeholder="First name" required autocomplete="given-name"></div>
-        <div class="field"><input type="text" name="lastName" id="lastName" placeholder="Last name" required autocomplete="family-name"></div>
+        <div class="field"><input type="text" name="first_name" id="firstName" placeholder="First name" required autocomplete="given-name"></div>
+        <div class="field"><input type="text" name="last_name" id="lastName" placeholder="Last name" autocomplete="family-name"></div>
         <div class="step-actions">
           <button type="button" class="btn-primary" data-next>Let's start →</button>
         </div>
@@ -268,7 +268,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="step" data-step="3">
         <span class="eyebrow">Step 3 of 3</span>
         <h2>Where should I send it?</h2>
-        <div class="field"><input type="email" name="email" id="email" placeholder="Work email" required autocomplete="email"></div>
+        <div class="field"><input type="email" name="email" id="email" placeholder="Work email" required autocomplete="email" data-work-email="true"></div>
         <div class="step-actions">
           <button type="button" class="btn-back" data-back>← Back</button>
           <button type="submit" class="btn-primary" id="submitBtn">Send me the file →</button>
@@ -402,5 +402,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 })();
 </script>
 <script src="../nav.js"></script>
+<script src="../assets/utm.js"></script>
 </body>
 </html>

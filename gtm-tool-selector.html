@@ -796,7 +796,8 @@ function showScreen4() {
     + '<div class="form-prog-dot" id="fp2">2</div>'
     + '</div>'
     + '<div class="form-step active" id="fstep-1">'
-    + '<div class="form-group"><label class="form-label" for="f-name">Name</label><input class="form-input" id="f-name" type="text" placeholder="Your name" autocomplete="name"><span class="field-error" id="err-name"></span></div>'
+    + '<div class="form-group"><label class="form-label" for="f-name">First name</label><input class="form-input" id="f-name" name="first_name" type="text" placeholder="Jane" autocomplete="given-name"><span class="field-error" id="err-name"></span></div>'
+    + '<div class="form-group"><label class="form-label" for="f-last-name">Last name</label><input class="form-input" id="f-last-name" name="last_name" type="text" placeholder="Smith" autocomplete="family-name"></div>'
     + '<div class="form-group"><label class="form-label" for="f-email">Work email</label><input class="form-input" id="f-email" type="email" placeholder="you@company.com" autocomplete="email"><span class="field-error" id="err-email"></span></div>'
     + '<button type="button" class="btn-cta" onclick="nextFormStep()">Next ?</button>'
     + '</div>'
@@ -889,7 +890,8 @@ async function handleSubmit(e) {
   });
 
   const payload = {
-    name:                    document.getElementById('f-name').value.trim(),
+    first_name:              document.getElementById('f-name').value.trim(),
+    last_name:               (document.getElementById('f-last-name') || {value:''}).value.trim(),
     email:                   document.getElementById('f-email').value.trim(),
     company,
     role,
@@ -919,20 +921,21 @@ async function handleSubmit(e) {
     });
   } catch (_) { /* fail silently */ }
 
+  const utms = (window.muvapGetUtms && window.muvapGetUtms()) || {};
   fetch('/', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: new URLSearchParams({
+    body: new URLSearchParams(Object.assign({
       'form-name': 'gtm-tool-selector',
       intent: 'Exploring',
-      name: payload.name, email: payload.email,
+      first_name: payload.first_name, last_name: payload.last_name, email: payload.email,
       company: payload.company, role: payload.role,
       category: payload.category_label, budget: payload.budget_label,
       selected_needs: payload.selected_features_labels.join(', '),
       top_recommendation: payload.top_recommendation,
       tool_2: payload.ranked_tools[1] ? payload.ranked_tools[1].name : '',
       tool_3: payload.ranked_tools[2] ? payload.ranked_tools[2].name : ''
-    }).toString()
+    }, utms)).toString()
   }).catch(function () {});
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'form_submitted', form_id: 'gtm_tool' });
@@ -975,7 +978,8 @@ function restart() {
 </script>
 
 <form name="gtm-tool-selector" data-netlify="true" hidden>
-  <input type="text" name="name">
+  <input type="text" name="first_name">
+  <input type="text" name="last_name">
   <input type="email" name="email">
   <input type="text" name="company">
   <input type="text" name="role">

@@ -355,21 +355,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <form name="muvap-contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" id="contactForm" novalidate style="flex:1;display:flex;flex-direction:column">
         <input type="hidden" name="form-name" value="muvap-contact">
         <input type="hidden" name="intent" value="Seeking Solution">
-        <input type="hidden" name="teamSize" id="teamSizeField">
+        <input type="hidden" name="team_size" id="teamSizeField">
         <input type="hidden" name="timeline" id="timelineField">
         <input type="hidden" name="service" id="serviceField">
         <p style="position:absolute;left:-9999px"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 
         <div class="form-step is-active" data-step="0">
           <span class="form-step-label" data-i18n="step1">Step 1 of 3: Your info</span>
-          <div class="form-field"><label class="form-label" data-i18n="label_first_name">First name</label><input class="form-input" type="text" name="firstName" data-i18n-ph="ph_first_name" placeholder="Jane" required autocomplete="given-name"></div>
-          <div class="form-field"><label class="form-label" data-i18n="label_last_name">Last name</label><input class="form-input" type="text" name="lastName" data-i18n-ph="ph_last_name" placeholder="Cooper" required autocomplete="family-name"></div>
-          <div class="form-field"><label class="form-label" data-i18n="label_email">Work email</label><input class="form-input" type="email" name="email" data-i18n-ph="ph_email" placeholder="jane@company.com" required></div>
+          <div class="form-field"><label class="form-label" data-i18n="label_first_name">First name</label><input class="form-input" type="text" name="first_name" data-i18n-ph="ph_first_name" placeholder="Jane" required autocomplete="given-name"></div>
+          <div class="form-field"><label class="form-label" data-i18n="label_last_name">Last name</label><input class="form-input" type="text" name="last_name" data-i18n-ph="ph_last_name" placeholder="Cooper" required autocomplete="family-name"></div>
+          <div class="form-field"><label class="form-label" data-i18n="label_email">Work email</label><input class="form-input" type="email" name="email" data-i18n-ph="ph_email" placeholder="jane@company.com" required data-work-email="true"></div>
         </div>
 
         <div class="form-step" data-step="1">
           <span class="form-step-label" data-i18n="step2">Step 2 of 3: Your company</span>
-          <div class="form-field"><label class="form-label" data-i18n="label_company">Company</label><input class="form-input" type="text" name="company" data-i18n-ph="ph_company" placeholder="Acme Inc."></div>
+          <div class="form-field"><label class="form-label" data-i18n="label_company">Company</label><input class="form-input" type="text" name="company" data-i18n-ph="ph_company" placeholder="Acme Inc." required></div>
+          <div class="form-field"><label class="form-label" data-i18n="label_role">Role</label><select class="form-input" name="role" required><option value="" selected>Select your role</option><option value="Founder / CEO">Founder / CEO</option><option value="VP Sales / CRO">VP Sales / CRO</option><option value="VP Marketing / CMO">VP Marketing / CMO</option><option value="RevOps / Sales Ops">RevOps / Sales Ops</option><option value="Marketing Ops">Marketing Ops</option><option value="Sales Manager / AE">Sales Manager / AE</option><option value="SDR / BDR">SDR / BDR</option><option value="Other">Other</option></select></div>
           <div class="form-field">
             <label class="form-label" data-i18n="label_teamsize">Team size</label>
             <div class="choice-row" id="teamSizeChoices"></div>
@@ -647,7 +648,7 @@ let currentStep = 0;
   const svc = new URLSearchParams(window.location.search).get('service');
   if (svc) {
     document.getElementById('serviceField').value = svc;
-    const goalField = form.querySelector('[name="goal"]');
+    const goalField = form.querySelector('[name="need"]');
     if (goalField) goalField.placeholder = `${svc}: tell us more about what you need.`;
   }
   const steps = Array.from(form.querySelectorAll('.form-step'));
@@ -658,7 +659,7 @@ let currentStep = 0;
   const doneMsg = document.getElementById('formDoneMsg');
 
   function fieldsFor(i) {
-    return Array.from(steps[i].querySelectorAll('input[required], textarea[required]'));
+    return Array.from(steps[i].querySelectorAll('input[required], textarea[required], select[required]'));
   }
   function validate(i) {
     for (const f of fieldsFor(i)) { if (!f.checkValidity()) { f.reportValidity(); return false; } }
@@ -678,8 +679,8 @@ let currentStep = 0;
     const data = new FormData(form);
     nextBtn.disabled = true;
     nextBtn.textContent = COPY[currentLang].btn_sending;
-    const firstName = (data.get('firstName') || '').trim();
-    const lastName  = (data.get('lastName')  || '').trim();
+    const firstName = (data.get('first_name') || '').trim();
+    const lastName  = (data.get('last_name')  || '').trim();
     const fullName  = [firstName, lastName].filter(Boolean).join(' ');
     const email     = emailField.value.trim();
     const calendlyUrl = 'https://calendly.com/davidbervic/discovery-call'

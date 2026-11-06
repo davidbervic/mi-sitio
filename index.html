@@ -489,19 +489,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
         <div class="cta-step is-active" data-step="0">
           <span class="cta-step-label" data-i18n="form_step1">Step 1 of 3: Your info</span>
-          <div class="cta-field"><label class="cta-label" data-i18n="form_first_name">First name</label><input class="cta-input" type="text" name="firstName" data-i18n-ph="ph_first_name" placeholder="Jane" required autocomplete="given-name"></div>
-          <div class="cta-field"><label class="cta-label" data-i18n="form_last_name">Last name</label><input class="cta-input" type="text" name="lastName" data-i18n-ph="ph_last_name" placeholder="Cooper" required autocomplete="family-name"></div>
-          <div class="cta-field"><label class="cta-label" data-i18n="form_email">Work email</label><input class="cta-input" type="email" name="email" data-i18n-ph="ph_email" placeholder="jane@company.com" required></div>
+          <div class="cta-field"><label class="cta-label" data-i18n="form_first_name">First name</label><input class="cta-input" type="text" name="first_name" data-i18n-ph="ph_first_name" placeholder="Jane" required autocomplete="given-name"></div>
+          <div class="cta-field"><label class="cta-label" data-i18n="form_last_name">Last name</label><input class="cta-input" type="text" name="last_name" data-i18n-ph="ph_last_name" placeholder="Cooper" required autocomplete="family-name"></div>
+          <div class="cta-field"><label class="cta-label" data-i18n="form_email">Work email</label><input class="cta-input" type="email" name="email" data-i18n-ph="ph_email" placeholder="jane@company.com" required data-work-email="true"></div>
         </div>
 
         <div class="cta-step" data-step="1">
           <span class="cta-step-label" data-i18n="form_step2">Step 2 of 3: Your company</span>
-          <div class="cta-field"><label class="cta-label" data-i18n="form_company">Company (optional)</label><input class="cta-input" type="text" name="company" data-i18n-ph="ph_company" placeholder="Acme Inc."></div>
-          <div class="cta-field"><label class="cta-label" data-i18n="form_role">Role (optional)</label><select class="cta-input" name="role"><option value="" selected data-i18n="ph_role">Select your role</option><option value="Founder / CEO">Founder / CEO</option><option value="VP Sales">VP Sales</option><option value="CRO">CRO</option><option value="RevOps / Sales Ops">RevOps / Sales Ops</option><option value="VP Marketing">VP Marketing</option><option value="Head of Growth">Head of Growth</option><option value="COO / Head of Operations">COO / Head of Operations</option><option value="Other" data-i18n-opt="role_other">Other</option></select></div>
+          <div class="cta-field"><label class="cta-label" data-i18n="form_company">Company</label><input class="cta-input" type="text" name="company" data-i18n-ph="ph_company" placeholder="Acme Inc." required></div>
+          <div class="cta-field"><label class="cta-label" data-i18n="form_role">Role</label><select class="cta-input" name="role" required><option value="" selected data-i18n="ph_role">Select your role</option><option value="Founder / CEO">Founder / CEO</option><option value="VP Sales / CRO">VP Sales / CRO</option><option value="VP Marketing / CMO">VP Marketing / CMO</option><option value="RevOps / Sales Ops">RevOps / Sales Ops</option><option value="Marketing Ops">Marketing Ops</option><option value="Sales Manager / AE">Sales Manager / AE</option><option value="SDR / BDR">SDR / BDR</option><option value="Other" data-i18n-opt="role_other">Other</option></select></div>
+          <div class="cta-field"><label class="cta-label">Team size</label><select class="cta-input" name="team_size" required><option value="" selected>Select team size</option><option value="1-10">1-10</option><option value="11-50">11-50</option><option value="51-200">51-200</option><option value="200+">200+</option></select></div>
         </div>
 
         <div class="cta-step" data-step="2">
           <span class="cta-step-label" data-i18n="form_step3">Step 3 of 3: What's the problem</span>
+          <div class="cta-field"><label class="cta-label">Service interest</label><select class="cta-input" name="service_interest" required><option value="" selected>Select a service</option><option value="AI CRM Architecture">AI CRM Architecture</option><option value="GTM Outbound Evolution">GTM Outbound Evolution</option><option value="GTM Intelligence Evolution">GTM Intelligence Evolution</option><option value="GTM Workforce Evolution">GTM Workforce Evolution</option><option value="GTM Total Glowap">GTM Total Glowap</option><option value="Not sure yet">Not sure yet</option></select></div>
+          <div class="cta-field"><label class="cta-label">Timeline</label><select class="cta-input" name="timeline" required><option value="" selected>Select timeline</option><option value="Right now">Right now</option><option value="1-3 months">1-3 months</option><option value="3-6 months">3-6 months</option><option value="Just exploring">Just exploring</option></select></div>
           <div class="cta-field"><label class="cta-label" data-i18n="form_need">What do you need help with?</label><textarea class="cta-input" name="need" rows="3" data-i18n-ph="ph_need" placeholder="Leads dropping between marketing and sales."></textarea></div>
         </div>
 
@@ -981,7 +984,7 @@ let formStep = 0;
   const doneEl = document.getElementById('ctaDone');
   const doneMsg = document.getElementById('ctaDoneMsg');
 
-  function fieldsFor(i) { return Array.from(steps[i].querySelectorAll('input, textarea')); }
+  function fieldsFor(i) { return Array.from(steps[i].querySelectorAll('input, textarea, select')); }
   function validate(i) { for (const f of fieldsFor(i)) { if (!f.checkValidity()) { f.reportValidity(); return false; } } return true; }
   function render() {
     steps.forEach((s, i) => s.classList.toggle('is-active', i === formStep));
@@ -997,8 +1000,8 @@ let formStep = 0;
     const data = new FormData(form);
     nextBtn.disabled = true;
     nextBtn.textContent = COPY[currentLang].btn_sending;
-    const firstName = (data.get('firstName') || '').trim();
-    const lastName  = (data.get('lastName')  || '').trim();
+    const firstName = (data.get('first_name') || '').trim();
+    const lastName  = (data.get('last_name')  || '').trim();
     const fullName  = [firstName, lastName].filter(Boolean).join(' ');
     const email     = emailField.value.trim();
     const calendlyUrl = 'https://calendly.com/davidbervic/discovery-call'

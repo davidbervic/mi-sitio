@@ -268,9 +268,13 @@
             <h3>Where should we send it?</h3>
             <p class="dl-sub">Your download starts as soon as you submit.</p>
             <div class="form-field">
-              <label class="form-label" for="dl-name">Your name</label>
-              <input class="form-input" id="dl-name" type="text" name="name" placeholder="Jane Smith" autocomplete="name">
-              <p class="dl-field-err" id="dl-err-name">Please enter your name.</p>
+              <label class="form-label" for="dl-name">First name</label>
+              <input class="form-input" id="dl-name" type="text" name="first_name" placeholder="Jane" autocomplete="given-name">
+              <p class="dl-field-err" id="dl-err-name">Please enter your first name.</p>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="dl-last-name">Last name</label>
+              <input class="form-input" id="dl-last-name" type="text" name="last_name" placeholder="Smith" autocomplete="family-name">
             </div>
             <div class="form-field">
               <label class="form-label" for="dl-company">Company</label>
@@ -365,7 +369,9 @@
     triggerDownload();
     document.getElementById('dlSuccessEmail').textContent=emailVal;
     formState.style.display='none';doneState.classList.add('show');
-    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'utm-generator-download',intent:'Problem Aware',name:name,email:emailVal,company:company,role:role}).toString()}).catch(function(){});
+    var lastName=(document.getElementById('dl-last-name')||{}).value||'';lastName=lastName.trim();
+    var utms=(window.muvapGetUtms&&window.muvapGetUtms())||{};
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(Object.assign({'form-name':'utm-generator-download',intent:'Problem Aware',first_name:name,last_name:lastName,email:emailVal,company:company,role:role},utms)).toString()}).catch(function(){});
     window.dataLayer=window.dataLayer||[];
     window.dataLayer.push({event:'content_downloaded',asset_name:'utm_generator',intent:'Problem Aware'});
   });
@@ -397,7 +403,8 @@ window.addEventListener('load',function(){(function(){var els=document.querySele
 <script src="assets/analytics.js"></script>
 
 <form name="utm-generator-download" data-netlify="true" hidden>
-  <input type="text" name="name">
+  <input type="text" name="first_name">
+  <input type="text" name="last_name">
   <input type="email" name="email">
   <input type="text" name="company">
   <input type="text" name="role">

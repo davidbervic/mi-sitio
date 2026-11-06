@@ -162,12 +162,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </p>
 
           <div class="field">
-            <input type="email" name="email" placeholder="Work email" required autocomplete="email">
+            <input type="text" name="first_name" placeholder="First name" required autocomplete="given-name">
+          </div>
+
+          <div class="field">
+            <input type="email" name="email" placeholder="Work email" required autocomplete="email" data-work-email="true">
           </div>
 
           <div class="field">
             <label class="field-label">Team size <span class="field-optional">(optional)</span></label>
-            <select name="teamSize">
+            <select name="team_size">
               <option value="" selected>Select one</option>
               <option value="1-10">1–10 people</option>
               <option value="11-50">11–50 people</option>
