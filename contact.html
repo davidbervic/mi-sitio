@@ -677,6 +677,8 @@ let currentStep = 0;
     if (currentStep < steps.length - 1) { currentStep += 1; render(); return; }
     const emailField = form.querySelector('[name="email"]');
     const data = new FormData(form);
+    const _utms = (window.muvapGetUtms && window.muvapGetUtms()) || {};
+    Object.entries(_utms).forEach(([k, v]) => data.set(k, v || ''));
     nextBtn.disabled = true;
     nextBtn.textContent = COPY[currentLang].btn_sending;
     const firstName = (data.get('first_name') || '').trim();
