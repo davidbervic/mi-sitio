@@ -196,9 +196,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script src="../assets/utm.js"></script>
 <script src="../assets/analytics.js"></script>
 <script>
-document.querySelector('form[name="muvap-lead-magnet-handoff-sla"]').addEventListener('submit', function() {
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: 'content_downloaded', asset_name: 'lead_magnet_template', intent: 'Problem Aware' });
+document.querySelector('form[name="muvap-lead-magnet-handoff-sla"]').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var form = e.target;
+  var data = new FormData(form);
+  var utms = (window.muvapGetUtms && window.muvapGetUtms()) || {};
+  Object.entries(utms).forEach(function(entry) { data.set(entry[0], entry[1] || ''); });
+  fetch('/', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams(data).toString()
+  }).then(function() {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: 'content_downloaded', asset_name: 'lead_magnet_template', intent: 'Problem Aware' });
+    window.location.href = '../gracias.html';
+  }).catch(function() { window.location.href = '../gracias.html'; });
 });
 </script>
 </body>
