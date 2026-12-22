@@ -562,9 +562,9 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 .tech-icon{width:44px;height:44px;border-radius:8px;object-fit:contain;flex-shrink:0}
 #mv-tech .tech-note{text-align:center;font-family:var(--mv-font-display);font-size:clamp(15px,1.6vw,22px);font-weight:900;color:#fff;margin:0}
 /* FAQ — using native <details>/<summary> for accordion */
-#mv-faq .mv-inner{display:grid;grid-template-columns:1fr 2fr;gap:clamp(32px,5vw,80px);align-items:start}
+#mv-faq .mv-inner{display:flex;flex-direction:column;gap:40px;max-width:800px;margin:0 auto}
 #mv-faq h2{margin:0;font-family:var(--mv-font-display);font-size:clamp(32px,4vw,64px);line-height:1.1;font-weight:900}
-#mv-faq .faq-img{width:clamp(100px,20vw,260px);transform:rotate(-8deg);margin-top:24px;display:block}
+#mv-faq .faq-img{display:none}
 .faq-list{display:flex;flex-direction:column;gap:10px}
 .faq-item{background:#fff;border:3px solid #000;box-shadow:var(--mv-shadow-sm);overflow:hidden;color:#16145b}
 .faq-item summary.faq-q{list-style:none;cursor:pointer;margin:0;font-family:var(--mv-font-display);font-size:clamp(14px,1.4vw,20px);font-weight:900;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;user-select:none;transition:background .15s}
@@ -1140,10 +1140,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- 8. FAQ -->
 <section id="mv-faq" class="mv-sec mv-bg-paper">
   <div class="mv-inner">
-    <div>
-      <h2>Before you book</h2>
-      <img src="images/icon-magnifier.png" alt="" class="faq-img">
-    </div>
+    <h2>Before you book</h2>
     <div class="faq-list">
       <details class="faq-item" open>
         <summary class="faq-q">Do you guarantee meetings?</summary>
