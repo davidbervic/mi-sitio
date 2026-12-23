@@ -63,24 +63,25 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=Archivo+Black&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --nx-ink:#050505; --nx-ink-soft:#141414;
-    --nx-paper:#ffffff; --nx-paper-dim:#f4f4f4;
-    --nx-blue:#0574fd;
-    --nx-mint:#00cc7a; --nx-mint-pale:#c7f4e2;
-    --nx-cyan:#12effb; --nx-cyan-pale:#cbfcfe;
-    --nx-pink:#fb4aad; --nx-pink-soft:#fc89ca; --nx-pink-pale:#fed7ed;
-    --nx-purple:#a040f0; --nx-purple-pale:#ead5fc;
-    --nx-yellow:#fcdf07; --nx-yellow-pale:#fef8c8;
-    --nx-grid-line:rgba(255,255,255,.18); --nx-grid-cell:64px; --nx-grid-width:1px;
-    --nx-radius-sm:10px; --nx-radius-md:16px; --nx-radius-lg:22px; --nx-radius-xl:30px; --nx-radius-pill:999px;
-    --nx-drop-sm:4px 4px 0 var(--nx-ink); --nx-drop-md:7px 7px 0 var(--nx-ink); --nx-drop-lg:11px 11px 0 var(--nx-ink);
-    --nx-font-display:'Archivo Black','Helvetica Neue',Arial,sans-serif;
+    --nx-ink:#000000; --nx-ink-soft:#555555;
+    --nx-paper:#ffffff; --nx-paper-dim:#fcfcfc;
+    --nx-blue:#0474fc;
+    --nx-mint:#0474fc; --nx-mint-pale:#d0e6ff;
+    --nx-cyan:#00eeff; --nx-cyan-pale:#ccfbff;
+    --nx-pink:#fa4aad; --nx-pink-soft:#fc89ca; --nx-pink-pale:#fed7ed;
+    --nx-purple:#fa4aad; --nx-purple-pale:#fed7ed;
+    --nx-yellow:#ffe100; --nx-yellow-pale:#fffacc;
+    --nx-navy:#16145b;
+    --nx-grid-line:rgba(255,255,255,.07); --nx-grid-cell:120px; --nx-grid-width:1px;
+    --nx-radius-sm:8px; --nx-radius-md:14px; --nx-radius-lg:20px; --nx-radius-xl:28px; --nx-radius-pill:999px;
+    --nx-drop-sm:3px 3px 0 #000; --nx-drop-md:6px 6px 0 #000; --nx-drop-lg:16px 12px 0 #000;
+    --nx-font-display:"Archivo Expanded","Archivo",'Helvetica Neue',Arial,sans-serif;
     --nx-font-text:'Archivo','Helvetica Neue',Arial,sans-serif;
     --nx-font-mono:'JetBrains Mono',ui-monospace,monospace;
-    --nx-track-display:-.035em; --nx-track-tight:-.02em; --nx-track-label:.12em;
+    --nx-track-display:-.01em; --nx-track-tight:-.01em; --nx-track-label:.10em;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   /* overflow-x on body ONLY — never add html{overflow-x:hidden/clip} here, it creates a scroll container that silently breaks .stages-sticky (position:sticky disappears with no console error) */
@@ -375,8 +376,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 }
 .mv-sec{padding:clamp(72px,9vw,128px) clamp(48px,7vw,120px)}
 .mv-inner{max-width:1400px;margin:0 auto}
-.mv-bg-blue{background:#0474fc;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;color:#fff}
-.mv-bg-paper{background:#fcfcfc;background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:64px 64px;color:#16145b}
+.mv-bg-blue{background:#0474fc;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:120px 120px;color:#fff}
+.mv-bg-paper{background:#fcfcfc;background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:120px 120px;color:#16145b}
 .mv-bg-sky{background-image:url('images/sky-meadow.png');background-size:cover;background-position:center;color:#fff}
 mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 /* align-self:flex-start keeps chip from stretching inside flex columns */
