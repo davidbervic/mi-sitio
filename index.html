@@ -384,7 +384,7 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 .mv-chip{display:inline-flex;align-items:center;text-transform:uppercase;letter-spacing:.1em;padding:6px 20px;border:3px solid #000;border-radius:999px;background:#fa4aad;color:#fff;font-family:var(--mv-font-display);font-weight:800;font-size:13px;box-shadow:var(--mv-shadow-sm);align-self:flex-start}
 .mv-card{background:#fff;border:3px solid #000;box-shadow:var(--mv-shadow-sm)}
 .mv-card-lg{box-shadow:var(--mv-shadow-md)}
-.mv-btn-primary{display:inline-block;background:#fa4aad;border:3px solid #000;box-shadow:var(--mv-shadow-md);padding:clamp(14px,2vw,20px) clamp(24px,3vw,40px);font-family:var(--mv-font-display);font-size:clamp(16px,2vw,24px);font-weight:800;color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mv-btn-primary{display:inline-block;background:#fa4aad;border:3px solid #000;box-shadow:var(--mv-shadow-sm);padding:14px 28px;font-family:var(--mv-font-display);font-size:16px;font-weight:800;color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .mv-btn-primary:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #000;color:#fff}
 .mv-btn-primary:active{transform:translate(3px,3px);box-shadow:none}
 .mv-btn-sm{display:inline-block;background:#fa4aad;border:2px solid #000;box-shadow:var(--mv-shadow-sm);padding:10px 24px;font-family:var(--mv-font-display);font-size:14px;font-weight:800;color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -431,43 +431,45 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 #mv-who .logo-wrap.bg-blue{background:#3575e3;padding:0}
 #mv-who .logo-wrap.bg-navy{background:#0d2048;padding:0}
 /* Testimonials — two-panel interactive */
-#mv-testimonials{padding:clamp(48px,7vw,96px) clamp(20px,5vw,80px);background-image:url('images/sky-meadow.webp');background-size:cover;background-position:center bottom}
-#mv-testimonials .mv-inner{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:320px 1fr;min-height:560px;border:var(--stroke-sm) solid var(--outline);box-shadow:var(--shadow-hard-lg)}
-/* Left panel: surface */
-.testi-sidebar{background:var(--surface);padding:clamp(32px,4vw,56px) 0;display:flex;flex-direction:column;gap:0;border-right:var(--stroke-sm) solid var(--outline)}
-.testi-sidebar-head{padding:0 clamp(20px,2.5vw,36px) 20px;display:flex;flex-direction:column;gap:10px;border-bottom:var(--stroke-sm) solid rgba(0,0,0,.1);margin-bottom:8px}
-.testi-sidebar-head .mv-chip{font-size:11px;padding:5px 14px}
-.testi-sidebar-head h2{margin:0;font-family:var(--font-display);font-size:clamp(18px,2vw,26px);font-weight:900;line-height:1.15;color:var(--ink)}
+#mv-testimonials{padding:clamp(56px,8vw,112px) clamp(20px,5vw,80px);background-image:url('images/sky-meadow.webp');background-size:cover;background-position:center bottom}
+#mv-testimonials .mv-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:300px 1fr;min-height:520px;border:2px solid var(--outline);box-shadow:var(--shadow-hard-lg)}
+/* Left panel */
+.testi-sidebar{background:var(--surface);padding:clamp(28px,3.5vw,48px) 0;display:flex;flex-direction:column;gap:0;border-right:2px solid var(--outline)}
+.testi-sidebar-head{padding:0 clamp(20px,2.5vw,32px) 24px;display:flex;flex-direction:column;gap:12px;border-bottom:1px solid rgba(0,0,0,.1);margin-bottom:4px}
+.testi-sidebar-head .mv-chip{font-size:10px;padding:5px 12px;align-self:flex-start}
+.testi-sidebar-head h2{margin:0;font-family:var(--font-display);font-size:clamp(16px,1.8vw,22px);font-weight:900;line-height:1.2;color:var(--ink)}
 /* Category label */
-.testi-cat{padding:16px clamp(20px,2.5vw,36px) 6px;font-family:var(--font-display);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-muted)}
+.testi-cat{padding:20px clamp(20px,2.5vw,32px) 4px;font-family:var(--font-display);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--ink-muted)}
 /* Client row */
-.testi-row{display:flex;align-items:center;gap:14px;padding:14px clamp(20px,2.5vw,36px);cursor:pointer;border-left:3px solid transparent;transition:background .12s,border-color .12s}
-.testi-row:hover{background:rgba(4,116,252,.06)}
+.testi-row{display:flex;align-items:center;gap:12px;padding:12px clamp(20px,2.5vw,32px);cursor:pointer;border-left:3px solid transparent;transition:background .15s,border-color .15s}
+.testi-row:hover{background:rgba(4,116,252,.05)}
 .testi-row.active{background:rgba(250,74,173,.07);border-left-color:var(--pink)}
-.testi-logo{width:40px;height:40px;border:var(--stroke-sm) solid var(--outline);box-shadow:var(--shadow-hard-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--ink-muted);text-align:center;background:var(--card);overflow:hidden}
+.testi-logo{width:40px;height:40px;border:2px solid var(--outline);box-shadow:var(--shadow-hard-sm);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:var(--ink-muted);text-align:center;background:var(--card);overflow:hidden}
 .testi-logo img{width:100%;height:100%;object-fit:contain}
-.testi-row-info{display:flex;flex-direction:column;gap:2px;min-width:0}
-.testi-row-name{font-family:var(--font-display);font-size:15px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.testi-row-role{font-size:12px;font-weight:500;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-/* Right panel: navy */
-.testi-stage{background:var(--navy);padding:clamp(40px,5vw,72px) clamp(32px,4vw,64px);display:flex;flex-direction:column;justify-content:center;gap:32px}
-.testi-company-label{font-family:var(--font-display);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--pink)}
-.testi-quote-text{margin:0;font-family:var(--font-display);font-size:clamp(22px,2.8vw,40px);line-height:1.2;font-weight:900;color:var(--on-ground)}
-.testi-metric-row{display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;border-top:var(--stroke-sm) solid rgba(255,255,255,.18);padding-top:28px}
-.testi-metric-block{display:flex;flex-direction:column;gap:4px}
-.testi-metric-num{font-family:var(--font-display);font-size:clamp(32px,4vw,56px);font-weight:900;line-height:1;color:var(--pink)}
-.testi-metric-desc{font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.6)}
-.testi-person-row{display:flex;align-items:center;gap:14px}
-.testi-avatar{width:48px;height:48px;border-radius:var(--radius-pill);border:var(--stroke-sm) solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(255,255,255,.6);text-align:center;overflow:hidden}
+.testi-row-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.testi-row-name{font-family:var(--font-display);font-size:14px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.testi-row-role{font-size:12px;font-weight:400;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Right panel */
+.testi-stage{background:var(--navy);padding:clamp(40px,5vw,64px) clamp(32px,4.5vw,64px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+.testi-company-label{font-family:var(--font-display);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--pink)}
+/* Quote: readable running text, not a headline */
+.testi-quote-text{margin:0;font-family:var(--font-text);font-size:clamp(15px,1.4vw,18px);line-height:1.7;font-weight:400;color:rgba(255,255,255,.88);font-style:italic;position:relative;padding-left:20px;border-left:3px solid var(--pink)}
+.testi-metric-row{display:flex;gap:clamp(28px,4vw,56px);flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.14);padding-top:24px;margin-top:4px}
+.testi-metric-block{display:flex;flex-direction:column;gap:6px}
+.testi-metric-num{font-family:var(--font-display);font-size:clamp(26px,3vw,38px);font-weight:900;line-height:1;color:var(--pink)}
+.testi-metric-desc{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.8)}
+.testi-person-row{display:flex;align-items:center;gap:16px;padding-top:4px}
+.testi-avatar{width:60px;height:60px;border-radius:var(--radius-pill);border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:9px;color:rgba(255,255,255,.5);text-align:center;overflow:hidden}
 .testi-avatar img{width:100%;height:100%;object-fit:cover}
-.testi-person-info{display:flex;flex-direction:column;gap:2px}
-.testi-person-name{font-family:var(--font-display);font-size:17px;font-weight:900;color:var(--on-ground)}
-.testi-person-role{font-size:13px;font-weight:500;color:rgba(255,255,255,.6)}
-.testi-note{font-size:12px;color:rgba(255,255,255,.4);font-weight:500;margin:0}
+.testi-person-info{display:flex;flex-direction:column;gap:4px}
+.testi-person-name{font-family:var(--font-display);font-size:16px;font-weight:900;color:var(--on-ground);letter-spacing:-.01em}
+.testi-person-role{font-size:13px;font-weight:400;color:rgba(255,255,255,.8)}
+.testi-note{font-size:11px;color:rgba(255,255,255,.65);font-weight:400;margin:0;line-height:1.5}
 @media(max-width:768px){
   #mv-testimonials .mv-inner{grid-template-columns:1fr;min-height:auto}
-  .testi-sidebar{border-right:none;border-bottom:var(--stroke-sm) solid var(--outline);padding-bottom:0}
-  .testi-stage{min-height:400px}
+  .testi-sidebar{border-right:none;border-bottom:2px solid var(--outline);padding-bottom:0}
+  .testi-stage{min-height:360px}
+  .testi-quote-text{font-size:15px;padding-left:16px}
 }
 /* Benefits */
 #mv-benefits .mv-inner{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(32px,5vw,80px);align-items:start}
@@ -728,14 +730,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- Left: client list -->
     <div class="testi-sidebar">
       <div class="testi-sidebar-head">
-        <span class="mv-chip">Client evidence</span>
-        <h2>Results our founder has delivered</h2>
+        <span class="mv-chip">Testimonials</span>
+        <h2>What clients say</h2>
       </div>
 
       <div class="testi-cat">Client testimonials</div>
 
       <div class="testi-row active" data-testi="dave" role="button" tabindex="0">
-        <div class="testi-logo">CT</div>
+        <div class="testi-logo"><img src="images/cloudtask-badge-mini.webp" alt="CloudTask"></div>
         <div class="testi-row-info">
           <div class="testi-row-name">Dave Menjura</div>
           <div class="testi-row-role">CRO · CloudTask</div>
@@ -743,10 +745,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
 
       <div class="testi-row" data-testi="rosali" role="button" tabindex="0">
-        <div class="testi-logo">ML</div>
+        <div class="testi-logo"><img src="images/medlife-badge-mini.webp" alt="MEDLIFE"></div>
         <div class="testi-row-info">
           <div class="testi-row-name">Rosali Vela</div>
           <div class="testi-row-role">Marketing Lead · MEDLIFE</div>
+        </div>
+      </div>
+
+      <div class="testi-row" data-testi="yerko" role="button" tabindex="0">
+        <div class="testi-logo" style="background:#0d1b4b;padding:0"><img src="images/logo-pucp.jpg" alt="PUCP" style="object-fit:cover;object-position:46% center;width:100%;height:100%"></div>
+        <div class="testi-row-info">
+          <div class="testi-row-name">Yerko Hinostroza</div>
+          <div class="testi-row-role">Innovation Strategist · PUCP</div>
         </div>
       </div>
 
@@ -765,40 +775,82 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
       <div class="testi-panel" id="testi-dave">
         <div class="testi-company-label">CloudTask</div>
-        <blockquote class="testi-quote-text">"[Actual testimonial text from Dave Menjura]"</blockquote>
+        <blockquote class="testi-quote-text">"We were running a two-sided marketplace on a CRM that nobody fully understood. David came in and within weeks it made sense: lifecycle stages, scoring, attribution, automation, all connected. But the real change wasn't operational. It was that leadership started making decisions from data instead of instinct. We hired him to fix the CRM. We got a better way to run the company."</blockquote>
         <div class="testi-metric-row">
           <div class="testi-metric-block">
             <div class="testi-metric-num">300%</div>
-            <div class="testi-metric-desc">More meetings booked*</div>
+            <div class="testi-metric-desc">More meetings with outbound*</div>
+          </div>
+          <div class="testi-metric-block">
+            <div class="testi-metric-num">5 weeks</div>
+            <div class="testi-metric-desc">To optimize full CRM</div>
+          </div>
+          <div class="testi-metric-block">
+            <div class="testi-metric-num">60+</div>
+            <div class="testi-metric-desc">Automations deployed</div>
           </div>
         </div>
         <div class="testi-person-row">
-          <div class="testi-avatar">DM</div>
+          <div class="testi-avatar"><img src="images/dave-menjura.webp" alt="Dave Menjura"></div>
           <div class="testi-person-info">
             <div class="testi-person-name">Dave Menjura</div>
             <div class="testi-person-role">Chief Revenue Officer, CloudTask</div>
           </div>
         </div>
-        <p class="testi-note">*Results from our founder's work. Period and baseline: [to be completed].</p>
+        <p class="testi-note">*After rebuilding the HubSpot CRM and deploying a two-dimensional lead scoring model at CloudTask.</p>
       </div>
 
       <div class="testi-panel" id="testi-rosali" style="display:none">
         <div class="testi-company-label">MEDLIFE</div>
-        <blockquote class="testi-quote-text">"[Actual testimonial text from Rosali Vela]"</blockquote>
+        <blockquote class="testi-quote-text">"Thanks to David, our team stopped guessing which leads to chase. He built a lead scoring system that surfaces high-intent prospects automatically, and set up outreach automation that keeps us moving without missing any opportunity."</blockquote>
         <div class="testi-metric-row">
           <div class="testi-metric-block">
-            <div class="testi-metric-num">24h → 10min</div>
-            <div class="testi-metric-desc">Faster response time*</div>
+            <div class="testi-metric-num">24h → 5min</div>
+            <div class="testi-metric-desc">Speed-to-lead with AI agents</div>
+          </div>
+          <div class="testi-metric-block">
+            <div class="testi-metric-num">+20%</div>
+            <div class="testi-metric-desc">Conversion rate with lead scoring</div>
+          </div>
+          <div class="testi-metric-block">
+            <div class="testi-metric-num">100s</div>
+            <div class="testi-metric-desc">Of leads with outbound campaigns</div>
           </div>
         </div>
         <div class="testi-person-row">
-          <div class="testi-avatar">RV</div>
+          <div class="testi-avatar"><img src="images/rosali-vela.webp" alt="Rosali Vela"></div>
           <div class="testi-person-info">
             <div class="testi-person-name">Rosali Vela</div>
             <div class="testi-person-role">Marketing Team Lead, MEDLIFE</div>
           </div>
         </div>
-        <p class="testi-note">*Results from our founder's work. Period and baseline: [to be completed].</p>
+        <p class="testi-note">*After deploying an AI lead scoring system and outbound automation at MEDLIFE.</p>
+      </div>
+
+      <div class="testi-panel" id="testi-yerko" style="display:none">
+        <div class="testi-company-label">PUCP</div>
+        <blockquote class="testi-quote-text">"I had the opportunity to collaborate with David on campaign development for new products, participating in both the visual proposals and media buying. His proactive attitude and entrepreneurial spirit were key to running effective campaigns that directly contributed to hitting our targets."</blockquote>
+        <div class="testi-metric-row">
+          <div class="testi-metric-block">
+            <div class="testi-metric-num">20</div>
+            <div class="testi-metric-desc">Campaigns managed simultaneously</div>
+          </div>
+          <div class="testi-metric-block">
+            <div class="testi-metric-num">$2M</div>
+            <div class="testi-metric-desc">Budget managed</div>
+          </div>
+          <div class="testi-metric-block">
+            <div class="testi-metric-num">$3</div>
+            <div class="testi-metric-desc">Cost per lead</div>
+          </div>
+        </div>
+        <div class="testi-person-row">
+          <div class="testi-avatar" style="background:rgba(255,255,255,.15)">YH</div>
+          <div class="testi-person-info">
+            <div class="testi-person-name">Yerko Gabriel Hinostroza</div>
+            <div class="testi-person-role">Innovation Management Strategist, PUCP</div>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -1536,7 +1588,7 @@ function renderTestimonials(lang) {
       <img src="images/medlife-badge-mini.webp" alt="MEDLIFE" style="width:48px;height:48px;object-fit:contain;border-radius:10px;border:1.5px solid rgba(0,0,0,.1)">
       <p class="testi-quote">"Thanks to David, our team stopped guessing which leads to chase. He built a lead scoring system that surfaces high-intent prospects automatically, and set up outreach automation that keeps us moving without missing any opportunity."</p>
       <div class="testi-person">
-        <img class="testi-avatar" src="images/rosali-vela.jpg" alt="Rosali Vela" style="object-fit:cover;width:80px;height:80px">
+        <img class="testi-avatar" src="images/rosali-vela.webp" alt="Rosali Vela" style="object-fit:cover;width:80px;height:80px">
         <div>
           <span class="testi-name">Rosali Vela</span>
           <span class="testi-role">Marketing Team Lead · MEDLIFE</span>
@@ -1547,7 +1599,7 @@ function renderTestimonials(lang) {
       <img src="images/cloudtask-badge-mini.webp" alt="CloudTask" style="width:48px;height:48px;object-fit:contain;border-radius:10px;border:1.5px solid rgba(0,0,0,.1)">
       <p class="testi-quote">"We were running a two-sided marketplace on a CRM that nobody fully understood. David came in and within weeks it made sense: lifecycle stages, scoring, attribution, automation, all connected. But the real change wasn't operational. It was that leadership started making decisions from data instead of instinct. We hired him to fix the CRM. We got a better way to run the company."</p>
       <div class="testi-person">
-        <img class="testi-avatar" src="images/dave-menjura.jpg" alt="Dave Menjura" style="object-fit:cover;width:80px;height:80px">
+        <img class="testi-avatar" src="images/dave-menjura.webp" alt="Dave Menjura" style="object-fit:cover;width:80px;height:80px">
         <div>
           <span class="testi-name">Dave Menjura</span>
           <span class="testi-role">Chief Revenue Officer · CloudTask</span>
