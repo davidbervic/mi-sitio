@@ -395,10 +395,12 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 #mv-hero .mv-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
 #mv-hero h1{margin:0;font-family:var(--mv-font-display);font-size:clamp(36px,4.8vw,68px);line-height:1.2;font-weight:900;letter-spacing:-.025em;color:#fff}
 #mv-hero .hero-sub{margin:24px 0 0;font-size:clamp(16px,1.7vw,21px);line-height:1.65;font-weight:400;color:#fff;max-width:520px}
-#mv-hero .hero-cta-wrap{margin-top:36px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#mv-hero .hero-logo-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:28px}
+#mv-hero .hero-logo-strip img{height:36px;width:auto;object-fit:contain}
+#mv-hero .hero-cta-wrap{margin-top:28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 #mv-hero .hero-note{font-size:clamp(13px,1.3vw,17px);font-weight:500;color:#c8dfff;margin:0}
-#mv-hero .hero-right{display:flex;flex-direction:column;gap:20px}
-#mv-hero .hero-right h3{margin:0;font-family:var(--mv-font-display);font-size:clamp(14px,1.4vw,19px);font-weight:900;color:#fff;text-transform:uppercase;letter-spacing:.06em}
+#mv-hero .hero-right{display:flex;align-items:center;justify-content:center}
+#mv-hero .hero-right img{width:100%;max-width:720px;height:auto;display:block}
 #mv-hero .tab-row{display:flex;gap:10px;flex-wrap:wrap}
 .hero-tab{flex:1;min-width:140px;min-height:52px;border:3px solid #000;border-radius:999px;box-shadow:var(--mv-shadow-sm);cursor:pointer;font-family:var(--mv-font-display);font-size:clamp(13px,1.3vw,17px);font-weight:800;background:#fff;color:#16145b;padding:12px 16px;transition:background .15s,color .15s,transform .12s,box-shadow .12s}
 .hero-tab:hover:not([aria-pressed="true"]){transform:translate(-1px,-1px);box-shadow:var(--mv-shadow-md)}
@@ -679,43 +681,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <p class="hero-sub" data-copy="saas" hidden>You're still the only one who can sell. We turn what's in your head into a system your team can run.</p>
         <p class="hero-sub" data-copy="firm" hidden>Referrals are great until they stop. We build a second way for clients to find you.</p>
       </div>
+      <div class="hero-logo-strip">
+        <img src="images/logo-hubspot.webp" alt="HubSpot">
+        <img src="images/logo-salesforce.webp" alt="Salesforce">
+        <img src="images/logo-clay.webp" alt="Clay">
+        <img src="images/logo-apollo.webp" alt="Apollo">
+        <img src="images/logo-smartlead.webp" alt="Smartlead">
+        <img src="images/logo-n8n.webp" alt="n8n">
+      </div>
       <div class="hero-cta-wrap">
         <a href="contact.html" class="mv-btn-primary">Book a 30-minute call</a>
         <p class="hero-note">You'll leave knowing what to fix first.</p>
       </div>
     </div>
     <div class="hero-right">
-      <h3>Which one sounds like you?</h3>
-      <div class="tab-row">
-        <button type="button" class="hero-tab" data-pick="saas" aria-pressed="false">I run a SaaS</button>
-        <button type="button" class="hero-tab" data-pick="firm" aria-pressed="false">I run a service firm</button>
-      </div>
-      <div class="hero-problems" aria-label="Common pipeline problems we fix">
-        <div class="hero-problem-card">
-          <div class="hpc-dot hpc-red"></div>
-          <div class="hpc-info">
-            <div class="hpc-label">Pipeline source</div>
-            <div class="hpc-val">94% referrals</div>
-            <div class="hpc-sub">Zero outbound activity in the last 90 days</div>
-          </div>
-        </div>
-        <div class="hero-problem-card">
-          <div class="hpc-dot hpc-yellow"></div>
-          <div class="hpc-info">
-            <div class="hpc-label">Follow-up rate</div>
-            <div class="hpc-val">12% leads replied to</div>
-            <div class="hpc-sub">The rest went cold without a touchpoint</div>
-          </div>
-        </div>
-        <div class="hero-problem-card">
-          <div class="hpc-dot hpc-orange"></div>
-          <div class="hpc-info">
-            <div class="hpc-label">CRM data quality</div>
-            <div class="hpc-val">73% contacts stale</div>
-            <div class="hpc-sub">Last audit was 8 months ago</div>
-          </div>
-        </div>
-      </div>
+      <img src="images/hero-visual.webp" alt="Agentic GTM system: research, enrich and route leads into HubSpot with n8n automation" loading="eager">
     </div>
   </div>
 </section>
