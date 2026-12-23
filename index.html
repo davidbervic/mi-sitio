@@ -1232,32 +1232,32 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="mv-blog" class="mv-sec mv-bg-paper">
   <div class="mv-inner">
     <h2>Field notes on fixing <mark class="mv-hl">pipeline</mark></h2>
-    <div class="blog-grid">
+    <div class="blog-grid" id="blog-grid-home">
       <div class="blog-card-main">
-        <div class="blog-img-ph">Article image</div>
+        <div class="blog-img-ph">Loading...</div>
         <div class="blog-card-body">
-          <span class="blog-tag">GTM Strategy</span>
-          <h3 class="blog-h3">When should a SaaS founder stop doing sales alone?</h3>
+          <span class="blog-tag"></span>
+          <h3 class="blog-h3"></h3>
         </div>
       </div>
       <div class="blog-sm-col">
         <div class="blog-card-sm">
-          <div class="blog-img-ph">Article image</div>
+          <div class="blog-img-ph"></div>
           <div class="blog-card-body">
-            <span class="blog-tag">Pipeline</span>
-            <h3 class="blog-h3">How can a dev shop get clients without relying on referrals?</h3>
+            <span class="blog-tag"></span>
+            <h3 class="blog-h3"></h3>
           </div>
         </div>
         <div class="blog-card-sm">
-          <div class="blog-img-ph">Article image</div>
+          <div class="blog-img-ph"></div>
           <div class="blog-card-body">
-            <span class="blog-tag">CRM</span>
-            <h3 class="blog-h3">8 HubSpot workflows every sales team needs from day one</h3>
+            <span class="blog-tag"></span>
+            <h3 class="blog-h3"></h3>
           </div>
         </div>
       </div>
     </div>
-    <div class="blog-link"><a href="resources.html">Read the blog &#8594;</a></div>
+    <div class="blog-link"><a href="blog.html">Read the blog &#8594;</a></div>
   </div>
 </section>
 
@@ -1677,7 +1677,8 @@ function setLang(lang) {
   resetHeroTimer();
 }
 
-document.getElementById('langToggle').addEventListener('click', () => {
+const langToggleEl = document.getElementById('langToggle');
+if (langToggleEl) langToggleEl.addEventListener('click', () => {
   setLang(currentLang === 'en' ? 'es' : 'en');
 });
 
@@ -1818,6 +1819,40 @@ setLang(currentLang);
       document.querySelectorAll('[data-card]').forEach(function(c){var n=+c.dataset.card,on=n===sel;c.style.background=on?C[n]:'#fff';c.style.color=on&&n!==1?'#fff':'#16145b';});
     });
   });
+})();
+</script>
+
+<script>
+(function(){
+  var SUPABASE_URL='https://nmtedxypnjmztnenmouy.supabase.co';
+  var SUPABASE_KEY='sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP';
+  var grid=document.getElementById('blog-grid-home');
+  if(!grid)return;
+  fetch(SUPABASE_URL+'/rest/v1/articles?status=eq.published&order=date_published.desc&limit=3&select=slug,title,category,read_time_min',{
+    headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}
+  }).then(function(r){return r.json()}).then(function(articles){
+    if(!articles||!articles.length)return;
+    function card(a,isMain){
+      var url='blog/'+a.slug+'.html';
+      var tag='<span class="blog-tag">'+a.category+'</span>';
+      var h3='<h3 class="blog-h3">'+a.title+'</h3>';
+      if(isMain){
+        return '<a href="'+url+'" style="text-decoration:none;display:contents"><div class="blog-card-main" style="cursor:pointer" onclick="location.href=\''+url+'\'">'+
+          '<div class="blog-img-ph" style="font-size:0"><img src="images/blog/'+a.slug+'.webp" onerror="this.parentNode.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy" alt="'+a.title+'"></div>'+
+          '<div class="blog-card-body">'+tag+h3+'</div></div></a>';
+      }
+      return '<div class="blog-card-sm" style="cursor:pointer" onclick="location.href=\''+url+'\'">'+
+        '<div class="blog-img-ph" style="font-size:0"><img src="images/blog/'+a.slug+'.webp" onerror="this.parentNode.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy" alt="'+a.title+'"></div>'+
+        '<div class="blog-card-body">'+tag+h3+'</div></div>';
+    }
+    var html='';
+    if(articles[0]) html+=card(articles[0],true);
+    var smHtml='';
+    if(articles[1]) smHtml+=card(articles[1],false);
+    if(articles[2]) smHtml+=card(articles[2],false);
+    if(smHtml) html+='<div class="blog-sm-col">'+smHtml+'</div>';
+    grid.innerHTML=html;
+  }).catch(function(){});
 })();
 </script>
 
