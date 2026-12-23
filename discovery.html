@@ -165,11 +165,20 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 .disc-fit-head{max-width:560px;margin:0 auto;text-align:center}
 .disc-fit-head h2{font:900 clamp(28px,3.6vw,42px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display);color:#fff;margin-bottom:12px}
 .disc-fit-head p{font:400 17px/1.55 var(--nx-font-text);color:#fff}
-.disc-fit-list{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.disc-fit-item{display:flex;align-items:flex-start;gap:14px;background:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);box-shadow:var(--nx-drop-sm);padding:24px 22px}
-.disc-fit-check{width:28px;height:28px;border-radius:50%;background:var(--nx-pink);border:2px solid var(--nx-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
-.disc-fit-item p{font:400 15px/1.55 var(--nx-font-text);color:var(--nx-navy)}
-@media(max-width:860px){.disc-fit-list{grid-template-columns:1fr}}
+.disc-testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.disc-testi-card{background:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);box-shadow:var(--nx-drop-sm);padding:28px 24px;display:flex;flex-direction:column;gap:20px}
+.disc-testi-quote{font:400 15px/1.6 var(--nx-font-text);color:var(--nx-navy);font-style:italic;flex:1;padding-left:14px;border-left:3px solid var(--nx-pink);margin:0}
+.disc-testi-metrics{display:flex;gap:16px;flex-wrap:wrap;padding-top:16px;border-top:1px solid rgba(0,0,0,.08)}
+.disc-testi-metric{display:flex;flex-direction:column;gap:2px}
+.disc-testi-metric-num{font:900 18px/1 var(--nx-font-display);color:var(--nx-navy)}
+.disc-testi-metric-desc{font:400 11px/1.3 var(--nx-font-text);color:var(--nx-ink);opacity:.6}
+.disc-testi-person{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid rgba(0,0,0,.08)}
+.disc-testi-avatar{width:44px;height:44px;border-radius:50%;border:2px solid var(--nx-ink);overflow:hidden;flex-shrink:0;background:var(--nx-navy);display:flex;align-items:center;justify-content:center;font:700 14px/1 var(--nx-font-display);color:#fff}
+.disc-testi-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.disc-testi-name{font:700 14px/1.2 var(--nx-font-display);color:var(--nx-navy)}
+.disc-testi-role{font:400 12px/1.3 var(--nx-font-text);color:var(--nx-ink)}
+.disc-testi-company{display:inline-block;font:800 10px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--nx-pink)}
+@media(max-width:860px){.disc-testi-grid{grid-template-columns:1fr}}
 
 /* ========== BOOKING (bottom) ========== */
 .disc-book{padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px) clamp(80px,10vw,120px)}
@@ -275,32 +284,100 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
   </div>
 </section>
 
-<!-- 3. WHO IT'S FOR -->
+<!-- 3. TESTIMONIALS -->
 <section class="disc-fit">
   <div class="disc-fit-inner">
     <div class="disc-fit-head">
-      <h2>This call is for you if...</h2>
-      <p>It's not for everyone. Answer yes to at least two of these and we'll make the 30 minutes count.</p>
+      <span class="eyebrow-pill" style="background:var(--nx-pink);margin-bottom:4px">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>
+        Client results
+      </span>
+      <h2>What clients say</h2>
+      <p>Real companies, real outcomes.</p>
     </div>
-    <div class="disc-fit-list">
-      <div class="disc-fit-item">
-        <div class="disc-fit-check">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="disc-testi-grid">
+
+      <!-- CloudTask -->
+      <div class="disc-testi-card">
+        <span class="disc-testi-company">CloudTask</span>
+        <blockquote class="disc-testi-quote">"We were running a two-sided marketplace on a CRM that nobody fully understood. David came in and within weeks it made sense: lifecycle stages, scoring, attribution, automation — all connected. But the real change wasn't operational. It was that leadership started making decisions from data instead of instinct. We hired him to fix the CRM. We got a better way to run the company."</blockquote>
+        <div class="disc-testi-metrics">
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">300%</span>
+            <span class="disc-testi-metric-desc">More meetings with outbound</span>
+          </div>
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">5 weeks</span>
+            <span class="disc-testi-metric-desc">To optimize full CRM</span>
+          </div>
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">60+</span>
+            <span class="disc-testi-metric-desc">Automations deployed</span>
+          </div>
         </div>
-        <p>You run a B2B team and your pipeline feels unpredictable, even when the team is working hard.</p>
-      </div>
-      <div class="disc-fit-item">
-        <div class="disc-fit-check">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="disc-testi-person">
+          <div class="disc-testi-avatar"><img src="images/dave-menjura.webp" alt="Dave Menjura"></div>
+          <div>
+            <div class="disc-testi-name">Dave Menjura</div>
+            <div class="disc-testi-role">Chief Revenue Officer, CloudTask</div>
+          </div>
         </div>
-        <p>You suspect your CRM, outbound or reporting is leaking revenue, but you can't pinpoint where.</p>
       </div>
-      <div class="disc-fit-item">
-        <div class="disc-fit-check">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+      <!-- MEDLIFE -->
+      <div class="disc-testi-card">
+        <span class="disc-testi-company">MEDLIFE</span>
+        <blockquote class="disc-testi-quote">"Thanks to David, our team stopped guessing which leads to chase. He built a lead scoring system that surfaces high-intent prospects automatically, and set up outreach automation that keeps us moving without missing any opportunity."</blockquote>
+        <div class="disc-testi-metrics">
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">24h → 5min</span>
+            <span class="disc-testi-metric-desc">Speed-to-lead with AI agents</span>
+          </div>
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">+20%</span>
+            <span class="disc-testi-metric-desc">Conversion rate</span>
+          </div>
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">100s</span>
+            <span class="disc-testi-metric-desc">Leads via outbound campaigns</span>
+          </div>
         </div>
-        <p>You're ready to build a real process, not just buy another tool that sits unused after month one.</p>
+        <div class="disc-testi-person">
+          <div class="disc-testi-avatar"><img src="images/rosali-vela.webp" alt="Rosali Vela"></div>
+          <div>
+            <div class="disc-testi-name">Rosali Vela</div>
+            <div class="disc-testi-role">Marketing Team Lead, MEDLIFE</div>
+          </div>
+        </div>
       </div>
+
+      <!-- PUCP -->
+      <div class="disc-testi-card">
+        <span class="disc-testi-company">PUCP</span>
+        <blockquote class="disc-testi-quote">"I had the opportunity to collaborate with David on campaign development for new products. His proactive attitude and entrepreneurial spirit were key to running effective campaigns that directly contributed to hitting our targets."</blockquote>
+        <div class="disc-testi-metrics">
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">20</span>
+            <span class="disc-testi-metric-desc">Campaigns managed simultaneously</span>
+          </div>
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">$2M</span>
+            <span class="disc-testi-metric-desc">Budget managed</span>
+          </div>
+          <div class="disc-testi-metric">
+            <span class="disc-testi-metric-num">$3</span>
+            <span class="disc-testi-metric-desc">Cost per lead</span>
+          </div>
+        </div>
+        <div class="disc-testi-person">
+          <div class="disc-testi-avatar">YH</div>
+          <div>
+            <div class="disc-testi-name">Yerko Hinostroza</div>
+            <div class="disc-testi-role">Innovation Management Strategist, PUCP</div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
