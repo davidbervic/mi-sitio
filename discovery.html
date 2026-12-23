@@ -147,13 +147,52 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 .disc-hero-cta:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
 .disc-hero-cta:active{transform:translate(3px,3px);box-shadow:none}
 .disc-hero-note{color:#fff;font:400 12px/1.4 var(--nx-font-text)}
-.disc-hero-cal{overflow:hidden;border-radius:var(--nx-radius-md)}
+.disc-hero-cal{}
 @media(max-width:860px){
   .disc-hero-inner{grid-template-columns:1fr;gap:28px}
   .disc-hero-left{gap:20px}
   .disc-hero-cal{margin-top:0}
-  .disc-hero-cal .calendly-inline-widget{height:min(560px,70vh)!important}
+  #calendly-widget-wrap .calendly-inline-widget{height:min(560px,70vh)!important}
 }
+
+/* ========== INTAKE FORM ========== */
+.disc-intake{background:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);box-shadow:var(--nx-drop-sm);padding:28px 28px 24px;display:flex;flex-direction:column;gap:22px}
+.disc-intake-top{display:flex;flex-direction:column;gap:8px}
+.disc-intake-step-label{font:600 11px/1 var(--nx-font-text);color:var(--nx-navy);letter-spacing:.08em;text-transform:uppercase}
+.disc-intake-progress-bar{height:5px;background:#ebebeb;border-radius:999px;overflow:hidden}
+.disc-intake-progress-fill{height:100%;background:var(--nx-pink);border-radius:999px;transition:width .35s ease}
+.disc-intake-step{display:none;flex-direction:column;gap:18px}
+.disc-intake-step.is-active{display:flex;animation:fadeSlide .22s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.disc-intake-title{font:800 20px/1.2 var(--nx-font-display);color:var(--nx-navy);letter-spacing:var(--nx-track-display)}
+.disc-intake-subtitle{font:400 14px/1.5 var(--nx-font-text);color:var(--nx-navy);margin-top:-10px}
+.disc-intake-fields{display:flex;flex-direction:column;gap:12px}
+.disc-intake-field{display:flex;flex-direction:column;gap:5px}
+.disc-intake-label{font:700 11px/1 var(--nx-font-display);color:var(--nx-navy);letter-spacing:.06em;text-transform:uppercase}
+.disc-intake-label .req{color:var(--nx-pink);font-weight:400;margin-left:2px}
+.disc-intake-label .opt{color:#999;font:400 10px/1 var(--nx-font-text);text-transform:none;letter-spacing:0;margin-left:3px}
+.disc-intake-input{border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:11px 14px;font:400 14px/1 var(--nx-font-text);color:var(--nx-navy);width:100%;transition:border-color .15s;background:#fff}
+.disc-intake-input:focus{outline:none;border-color:var(--nx-pink)}
+.disc-intake-input::placeholder{color:#b8b8b8}
+.disc-intake-input.is-error{border-color:#e53935}
+.disc-intake-cards{display:flex;flex-direction:column;gap:8px}
+.disc-intake-card{background:#fff;border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:12px 16px;text-align:left;cursor:pointer;transition:border-color .12s,box-shadow .1s,transform .08s;display:flex;flex-direction:column;gap:3px;width:100%}
+.disc-intake-card:hover{border-color:var(--nx-pink)}
+.disc-intake-card.is-selected{border-color:var(--nx-pink);box-shadow:3px 3px 0 var(--nx-pink);background:#fff9fc}
+.disc-intake-card-label{font:700 13px/1.3 var(--nx-font-display);color:var(--nx-navy)}
+.disc-intake-card-desc{font:400 12px/1.4 var(--nx-font-text);color:#777}
+.disc-intake-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:4px}
+.disc-intake-btn-next{background:var(--nx-pink);color:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);padding:11px 20px;font:800 13px/1 var(--nx-font-display);letter-spacing:.02em;box-shadow:3px 3px 0 var(--nx-ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.disc-intake-btn-next:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--nx-ink)}
+.disc-intake-btn-next:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
+.disc-intake-btn-next:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.disc-intake-btn-prev{background:transparent;color:var(--nx-navy);border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:10px 14px;font:600 12px/1 var(--nx-font-text);cursor:pointer;transition:border-color .12s}
+.disc-intake-btn-prev:hover{border-color:var(--nx-navy)}
+.disc-intake-cal-reveal{display:flex;flex-direction:column;gap:14px}
+.disc-intake-cal-msg{background:var(--nx-navy);border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:14px 18px;display:flex;align-items:center;gap:12px;color:#fff}
+.disc-intake-cal-msg-icon{width:28px;height:28px;background:var(--nx-pink);border-radius:50%;border:1.5px solid var(--nx-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.disc-intake-cal-msg p{font:400 13px/1.4 var(--nx-font-text)}
+.disc-intake-cal-msg strong{font:700 13px/1 var(--nx-font-display);display:block;margin-bottom:3px}
 
 /* ========== WHAT HAPPENS ========== */
 .disc-steps{background:var(--nx-paper);padding:clamp(64px,8vw,104px) clamp(16px,4vw,44px)}
@@ -271,15 +310,135 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
           7+ years in GTM & RevOps
         </span>
       </div>
-      <a href="#booking" class="disc-hero-cta">
+      <a href="#intake-form" class="disc-hero-cta">
         Get your Revenue Diagnostic
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
       <span class="disc-hero-note">30 minutes · Free · No sales pitch at the end</span>
     </div>
-    <div class="disc-hero-cal">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad" style="min-width:280px;height:680px;"></div>
-      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    <div class="disc-hero-cal" id="intake-form">
+
+      <!-- Hidden form for Netlify build detection -->
+      <form name="discovery-intake" netlify netlify-honeypot="bot-field" hidden>
+        <input name="bot-field"><input name="full-name"><input name="email">
+        <input name="linkedin"><input name="industry"><input name="role">
+        <input name="growth-stage"><input name="pain-point">
+      </form>
+
+      <!-- Progressive intake form -->
+      <div class="disc-intake" id="disc-intake-card">
+        <div class="disc-intake-top">
+          <span class="disc-intake-step-label">Step <span id="cur-step">1</span> of 4</span>
+          <div class="disc-intake-progress-bar"><div class="disc-intake-progress-fill" id="progress-fill" style="width:25%"></div></div>
+        </div>
+
+        <!-- Step 1: Who are you? -->
+        <div class="disc-intake-step is-active" data-step="1">
+          <h3 class="disc-intake-title">Who are you?</h3>
+          <div class="disc-intake-fields">
+            <div class="disc-intake-field">
+              <label class="disc-intake-label">Full name <span class="req">*</span></label>
+              <input type="text" class="disc-intake-input" id="f-name" placeholder="Jane Smith">
+            </div>
+            <div class="disc-intake-field">
+              <label class="disc-intake-label">Company email <span class="req">*</span></label>
+              <input type="email" class="disc-intake-input" id="f-email" placeholder="jane@company.com">
+            </div>
+            <div class="disc-intake-field">
+              <label class="disc-intake-label">LinkedIn <span class="opt">(optional)</span></label>
+              <input type="text" class="disc-intake-input" id="f-linkedin" placeholder="linkedin.com/in/jane">
+            </div>
+          </div>
+          <div class="disc-intake-nav">
+            <button type="button" class="disc-intake-btn-next" onclick="intakeNext(1)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Your company -->
+        <div class="disc-intake-step" data-step="2">
+          <h3 class="disc-intake-title">Your company</h3>
+          <div class="disc-intake-fields">
+            <div class="disc-intake-field">
+              <label class="disc-intake-label">Industry <span class="req">*</span></label>
+              <input type="text" class="disc-intake-input" id="f-industry" placeholder="SaaS, Fintech, E-commerce…">
+            </div>
+            <div class="disc-intake-field">
+              <label class="disc-intake-label">Your role <span class="req">*</span></label>
+              <input type="text" class="disc-intake-input" id="f-role" placeholder="CEO, Head of Sales, RevOps…">
+            </div>
+          </div>
+          <div class="disc-intake-nav">
+            <button type="button" class="disc-intake-btn-prev" onclick="intakePrev(2)">← Back</button>
+            <button type="button" class="disc-intake-btn-next" onclick="intakeNext(2)">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Business stage -->
+        <div class="disc-intake-step" data-step="3">
+          <h3 class="disc-intake-title">Where are you?</h3>
+          <p class="disc-intake-subtitle">What stage of growth is your business?</p>
+          <div class="disc-intake-cards">
+            <button type="button" class="disc-intake-card" data-group="stage" data-value="Pre-revenue / Early traction">
+              <span class="disc-intake-card-label">Pre-revenue / Early traction</span>
+              <span class="disc-intake-card-desc">A handful of sporadic customers</span>
+            </button>
+            <button type="button" class="disc-intake-card" data-group="stage" data-value="Early traction">
+              <span class="disc-intake-card-label">Early traction</span>
+              <span class="disc-intake-card-desc">Achieved product-market-fit, happy customers</span>
+            </button>
+            <button type="button" class="disc-intake-card" data-group="stage" data-value="Scale-up">
+              <span class="disc-intake-card-label">Scale-up</span>
+              <span class="disc-intake-card-desc">Consistent revenue with established GTM motions</span>
+            </button>
+          </div>
+          <div class="disc-intake-nav">
+            <button type="button" class="disc-intake-btn-prev" onclick="intakePrev(3)">← Back</button>
+            <button type="button" class="disc-intake-btn-next" id="next-3" onclick="intakeNext(3)" disabled>Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 4: Pain point -->
+        <div class="disc-intake-step" data-step="4">
+          <h3 class="disc-intake-title">What's broken?</h3>
+          <p class="disc-intake-subtitle">What is your main pain point?</p>
+          <div class="disc-intake-cards">
+            <button type="button" class="disc-intake-card" data-group="pain" data-value="My CRM is a mess">
+              <span class="disc-intake-card-label">My CRM is a mess</span>
+            </button>
+            <button type="button" class="disc-intake-card" data-group="pain" data-value="We need more sales meetings">
+              <span class="disc-intake-card-label">We need more sales meetings</span>
+            </button>
+            <button type="button" class="disc-intake-card" data-group="pain" data-value="We can't make data-driven decisions">
+              <span class="disc-intake-card-label">We can't make data-driven decisions</span>
+            </button>
+            <button type="button" class="disc-intake-card" data-group="pain" data-value="We want to leverage AI and Automations">
+              <span class="disc-intake-card-label">We want to leverage AI & Automations</span>
+            </button>
+            <button type="button" class="disc-intake-card" data-group="pain" data-value="Other">
+              <span class="disc-intake-card-label">Other</span>
+            </button>
+          </div>
+          <div class="disc-intake-nav">
+            <button type="button" class="disc-intake-btn-prev" onclick="intakePrev(4)">← Back</button>
+            <button type="button" class="disc-intake-btn-next" id="next-4" onclick="intakeSubmit()" disabled>Pick your slot →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Calendly revealed after form submission -->
+      <div class="disc-intake-cal-reveal" id="intake-calendly" style="display:none">
+        <div class="disc-intake-cal-msg">
+          <div class="disc-intake-cal-msg-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <div>
+            <strong>Got it, <span id="cal-name-display"></span>!</strong>
+            <p>Now pick the time that works for you.</p>
+          </div>
+        </div>
+        <div id="calendly-widget-wrap"></div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -480,9 +639,83 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 </footer>
 
 <div class="sticky-cta">
-  <a href="#booking">Get your Revenue Diagnosis ↗</a>
+  <a href="#intake-form">Get your Revenue Diagnosis ↗</a>
 </div>
 
+<script>
+(function(){
+  var sel={};
+  var pct=[25,50,75,100];
+
+  document.querySelectorAll('.disc-intake-card').forEach(function(card){
+    card.addEventListener('click',function(){
+      var g=this.dataset.group;
+      document.querySelectorAll('.disc-intake-card[data-group="'+g+'"]').forEach(function(c){c.classList.remove('is-selected');});
+      this.classList.add('is-selected');
+      sel[g]=this.dataset.value;
+      var nb=this.closest('.disc-intake-step').querySelector('.disc-intake-btn-next');
+      if(nb) nb.disabled=false;
+    });
+  });
+
+  document.querySelectorAll('.disc-intake-input').forEach(function(inp){
+    inp.addEventListener('input',function(){this.classList.remove('is-error');});
+  });
+
+  function showStep(n){
+    document.querySelectorAll('.disc-intake-step').forEach(function(s){s.classList.remove('is-active');});
+    document.querySelector('.disc-intake-step[data-step="'+n+'"]').classList.add('is-active');
+    document.getElementById('cur-step').textContent=n;
+    document.getElementById('progress-fill').style.width=pct[n-1]+'%';
+  }
+
+  window.intakeNext=function(step){
+    if(step===1){
+      var nm=document.getElementById('f-name').value.trim();
+      var em=document.getElementById('f-email').value.trim();
+      if(!nm){document.getElementById('f-name').classList.add('is-error');document.getElementById('f-name').focus();return;}
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){document.getElementById('f-email').classList.add('is-error');document.getElementById('f-email').focus();return;}
+    }
+    if(step===2){
+      var ind=document.getElementById('f-industry').value.trim();
+      var rl=document.getElementById('f-role').value.trim();
+      if(!ind){document.getElementById('f-industry').classList.add('is-error');document.getElementById('f-industry').focus();return;}
+      if(!rl){document.getElementById('f-role').classList.add('is-error');document.getElementById('f-role').focus();return;}
+    }
+    showStep(step+1);
+  };
+
+  window.intakePrev=function(step){showStep(step-1);};
+
+  window.intakeSubmit=function(){
+    var name=document.getElementById('f-name').value.trim();
+    var email=document.getElementById('f-email').value.trim();
+    fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:new URLSearchParams({'form-name':'discovery-intake','full-name':name,'email':email,
+        'linkedin':document.getElementById('f-linkedin').value.trim(),
+        'industry':document.getElementById('f-industry').value.trim(),
+        'role':document.getElementById('f-role').value.trim(),
+        'growth-stage':sel.stage||'','pain-point':sel.pain||''}).toString()
+    }).catch(function(){});
+
+    document.getElementById('disc-intake-card').style.display='none';
+    var calSection=document.getElementById('intake-calendly');
+    calSection.style.display='flex';
+    document.getElementById('cal-name-display').textContent=name.split(' ')[0];
+
+    var wrap=document.getElementById('calendly-widget-wrap');
+    var div=document.createElement('div');
+    div.className='calendly-inline-widget';
+    div.dataset.url='https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad&name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email);
+    div.style.cssText='min-width:280px;height:680px;';
+    wrap.appendChild(div);
+    var sc=document.createElement('script');
+    sc.src='https://assets.calendly.com/assets/external/widget.js';
+    sc.async=true;
+    document.body.appendChild(sc);
+  };
+})();
+</script>
 
 </body>
 </html>
