@@ -164,7 +164,7 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 .disc-steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .disc-step{background:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);box-shadow:var(--nx-drop-sm);padding:28px 24px 32px;display:flex;flex-direction:column;gap:18px;transition:transform .1s ease,box-shadow .1s ease}
 .disc-step:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
-.disc-step-num{width:44px;height:44px;border-radius:50%;background:var(--nx-navy);display:flex;align-items:center;justify-content:center;font:900 18px/1 var(--nx-font-display);color:#fff;flex-shrink:0;box-shadow:3px 3px 0 var(--nx-ink)}
+.disc-step-icon{width:64px;height:64px;object-fit:contain;flex-shrink:0;display:block}
 .disc-step-label{font:800 10px/1 var(--nx-font-display);letter-spacing:var(--nx-track-label);text-transform:uppercase;color:var(--nx-pink)}
 .disc-step h3{font:800 clamp(16px,1.4vw,19px)/1.3 var(--nx-font-display);color:var(--nx-navy);letter-spacing:var(--nx-track-display)}
 .disc-step p{font:400 14px/1.65 var(--nx-font-text);color:var(--nx-navy)}
@@ -294,7 +294,7 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
     </div>
     <div class="disc-steps-grid">
       <div class="disc-step">
-        <div class="disc-step-num">1</div>
+        <img src="images/step-icon-1.webp" alt="" class="disc-step-icon">
         <div>
           <div class="disc-step-label" style="margin-bottom:10px">Before the call</div>
           <h3>Help us know you</h3>
@@ -302,7 +302,7 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
         <p>Fill a quick form about your current setup and where things feel off — then pick your slot on the calendar. I come prepared so we don't waste call time on context.</p>
       </div>
       <div class="disc-step">
-        <div class="disc-step-num">2</div>
+        <img src="images/step-icon-2.webp" alt="" class="disc-step-icon">
         <div>
           <div class="disc-step-label" style="margin-bottom:10px">During the call</div>
           <h3>We map your stack together</h3>
@@ -310,7 +310,7 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
         <p>CRM, outbound, pipeline visibility, reporting. We find the real bottlenecks, not the symptoms you've been chasing.</p>
       </div>
       <div class="disc-step">
-        <div class="disc-step-num">3</div>
+        <img src="images/step-icon-3.webp" alt="" class="disc-step-icon">
         <div>
           <div class="disc-step-label" style="margin-bottom:10px">After the call</div>
           <h3>You get your fix list</h3>
