@@ -132,15 +132,18 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 
 
 /* ========== HERO ========== */
-.disc-hero{padding:clamp(72px,10vw,120px) clamp(16px,4vw,44px) clamp(80px,10vw,128px)}
-.disc-hero-inner{max-width:1200px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:28px}
-.disc-hero h1{color:#fff;font:900 clamp(36px,5.5vw,64px)/1.04 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
+.disc-hero{padding:clamp(56px,8vw,96px) clamp(16px,4vw,44px)}
+.disc-hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+.disc-hero-left{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+.disc-hero h1{color:#fff;font:900 clamp(32px,4.5vw,58px)/1.04 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
 .disc-hero h1 mark{background:none;color:var(--nx-yellow)}
-.disc-hero p{color:#fff;font:400 clamp(16px,1.6vw,20px)/1.6 var(--nx-font-text);max-width:560px}
+.disc-hero p{color:#fff;font:400 clamp(15px,1.4vw,18px)/1.6 var(--nx-font-text)}
 .disc-hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--nx-pink);color:#fff;border:2.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);padding:14px 24px;font:800 15px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);transition:transform .08s ease,box-shadow .08s ease}
 .disc-hero-cta:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
 .disc-hero-cta:active{transform:translate(3px,3px);box-shadow:none}
 .disc-hero-note{color:#fff;font:400 13px/1 var(--nx-font-text)}
+.disc-hero-cal{background:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-md);box-shadow:var(--nx-drop-md);overflow:hidden}
+@media(max-width:860px){.disc-hero-inner{grid-template-columns:1fr}.disc-hero-cal{margin-top:8px}}
 
 /* ========== WHAT HAPPENS ========== */
 .disc-steps{background:var(--nx-paper);padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px)}
@@ -168,13 +171,6 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 .disc-fit-item p{font:400 15px/1.55 var(--nx-font-text);color:var(--nx-navy)}
 @media(max-width:860px){.disc-fit-list{grid-template-columns:1fr}}
 
-/* ========== BOOKING ========== */
-.disc-book{padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px) clamp(80px,10vw,120px)}
-.disc-book-inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:40px}
-.disc-book-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.disc-book-head h2{font:900 clamp(28px,3.6vw,42px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display);color:#fff}
-.disc-book-head p{font:400 17px/1.5 var(--nx-font-text);color:#fff;max-width:480px}
-.disc-cal-wrap{width:100%;overflow:hidden}
 </style>
 </head>
 <body>
@@ -217,19 +213,21 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 <main>
 
 <!-- 1. HERO -->
-<section class="disc-hero nx-grid-bg">
+<section class="disc-hero nx-grid-bg" id="booking">
   <div class="disc-hero-inner">
-    <span class="eyebrow-pill" style="background:var(--nx-pink)">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>
-      30-min Revenue Diagnostic
-    </span>
-    <h1>You'll leave knowing<br>exactly <mark>what to fix first.</mark></h1>
-    <p>Tell me what's broken. We'll map your GTM stack, find the real leaks, and you'll walk away with a prioritized fix list. Free. No pitch. No commitment.</p>
-    <a href="#booking" class="disc-hero-cta">
-      Get your Revenue Diagnosis
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </a>
-    <span class="disc-hero-note">30 minutes · Free · No sales pitch at the end</span>
+    <div class="disc-hero-left">
+      <span class="eyebrow-pill" style="background:var(--nx-pink)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>
+        30-min Revenue Diagnostic
+      </span>
+      <h1>You'll leave knowing<br>exactly <mark>what to fix first.</mark></h1>
+      <p>Tell me what's broken. We'll map your GTM stack, find the real leaks, and you'll walk away with a prioritized fix list. Free. No pitch. No commitment.</p>
+      <span class="disc-hero-note">30 minutes · Free · No sales pitch at the end</span>
+    </div>
+    <div class="disc-hero-cal">
+      <div class="calendly-inline-widget" data-url="https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad" style="min-width:280px;height:680px;"></div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </div>
   </div>
 </section>
 
@@ -300,23 +298,6 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
   </div>
 </section>
 
-<!-- 4. CALENDLY EMBED -->
-<section class="disc-book nx-grid-bg" id="booking">
-  <div class="disc-book-inner">
-    <div class="disc-book-head">
-      <span class="eyebrow-pill" style="background:var(--nx-pink)">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
-        Pick your slot
-      </span>
-      <h2>Book your Revenue Diagnostic</h2>
-      <p>30 minutes. Free. You pick the time that works.</p>
-    </div>
-    <div class="disc-cal-wrap">
-      <div class="calendly-inline-widget" data-url="https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad" style="min-width:320px;height:700px;"></div>
-      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-    </div>
-  </div>
-</section>
 
 </main>
 
