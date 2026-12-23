@@ -596,37 +596,45 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 #mv-final-cta p{margin:0 0 32px;font-size:clamp(15px,1.7vw,21px);line-height:1.6;font-weight:400;color:#fff}
 #mv-final-cta .cta-note{margin-top:20px;font-family:var(--mv-font-display);font-size:clamp(13px,1.4vw,19px);font-weight:900;color:#fff}
 .cta-photo-ph{width:clamp(160px,22vw,300px);aspect-ratio:1;border-radius:999px;background:#fff;border:3px solid #000;box-shadow:var(--mv-shadow-lg);display:flex;align-items:center;justify-content:center;font-size:clamp(13px,1.2vw,17px);font-weight:500;color:#16145b;text-align:center;padding:24px;box-sizing:border-box;flex-shrink:0}
-/* Blog */
+/* Blog preview — same design system as blog.html */
 #mv-blog .mv-inner{display:flex;flex-direction:column;gap:36px}
-#mv-blog h2{margin:0;font-family:var(--mv-font-display);font-size:clamp(28px,4vw,54px);line-height:1.15;font-weight:900}
-.blog-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
-.blog-card-main{background:#fff;border:3px solid #000;box-shadow:var(--mv-shadow-sm);overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
-.blog-card-main:hover{transform:translate(-2px,-2px);box-shadow:var(--mv-shadow-md)}
-.blog-card-main .blog-img-ph{width:100%;aspect-ratio:16/9;min-height:200px;background:#eaf3ff;border-bottom:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#9490ab}
-.blog-card-main .blog-card-body{padding:24px;display:flex;flex-direction:column;gap:12px}
-.blog-card-sm{background:#fff;border:3px solid #000;box-shadow:var(--mv-shadow-sm);overflow:hidden;display:flex;flex-direction:row;transition:transform .15s,box-shadow .15s}
-.blog-card-sm:hover{transform:translate(-2px,-2px);box-shadow:var(--mv-shadow-md)}
-.blog-card-sm .blog-img-ph{width:200px;min-height:150px;flex-shrink:0;background:#eaf3ff;border-right:3px solid #000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#9490ab;text-align:center;padding:8px;box-sizing:border-box}
-.blog-card-sm .blog-card-body{padding:20px 22px;display:flex;flex-direction:column;gap:10px;justify-content:center;flex:1;min-width:0}
-.blog-tag{align-self:flex-start;background:#fa4aad;color:#fff;border:3px solid #000;border-radius:999px;padding:4px 14px;font-family:var(--mv-font-display);font-size:clamp(10px,1vw,14px);font-weight:800}
-.blog-h3{margin:0;font-family:var(--mv-font-display);font-size:clamp(14px,1.5vw,21px);line-height:1.3;font-weight:900;color:#16145b}
+#mv-blog h2{margin:0;font-family:var(--nx-font-display);font-size:clamp(28px,4vw,54px);line-height:1.15;font-weight:900}
+.hblog-featured{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-lg);box-shadow:var(--nx-drop-lg);overflow:hidden;background:#fff;text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+.hblog-featured:hover{transform:translate(-3px,-3px);box-shadow:20px 16px 0 #000}
+.hblog-feat-thumb{position:relative;overflow:hidden;min-height:280px;display:flex;align-items:center;justify-content:center}
+.hblog-feat-label{position:absolute;top:20px;left:20px;background:var(--nx-yellow);color:var(--nx-ink);border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:5px 14px;font:800 11px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--nx-drop-sm)}
+.hblog-feat-body{padding:clamp(28px,3.5vw,48px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.hblog-post-tag{display:inline-flex;align-items:center;width:fit-content;color:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:4px 12px;font:800 10px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;box-shadow:2px 2px 0 #000}
+.hblog-feat-title{color:var(--nx-navy);font:900 clamp(20px,2.4vw,30px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display);margin:0}
+.hblog-feat-excerpt{color:var(--nx-navy);font:400 16px/1.6 var(--nx-font-text);margin:0}
+.hblog-post-meta{display:flex;align-items:center;gap:8px;color:var(--nx-ink);font:400 13px/1 var(--nx-font-text);flex-wrap:wrap}
+.hblog-feat-cta{display:inline-flex;align-items:center;gap:8px;background:var(--nx-ink);color:#fff;border-radius:var(--nx-radius-sm);padding:12px 20px;font:800 13px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);align-self:flex-start;transition:transform .08s ease,box-shadow .08s ease}
+.hblog-posts-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.hblog-card{border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
+.hblog-card:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+.hblog-card-thumb{width:100%;aspect-ratio:16/9;flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hblog-card-thumb .hblog-post-tag{position:absolute;bottom:12px;left:12px}
+.hblog-card-thumb-icon{opacity:.15;position:relative;z-index:1}
+.hblog-card-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hblog-card-title{color:var(--nx-navy);font:800 clamp(14px,1.4vw,17px)/1.3 var(--nx-font-display);letter-spacing:-.01em;margin:0}
+.hblog-card-excerpt{color:var(--nx-ink);font:400 14px/1.55 var(--nx-font-text);flex:1;margin:0}
+.hblog-card-meta{margin-top:auto;padding-top:12px;border-top:1.5px solid rgba(0,0,0,.1);display:flex;align-items:center;gap:6px;color:var(--nx-ink);font:400 12px/1 var(--nx-font-text);flex-wrap:wrap}
 .blog-link{text-align:right}
 .blog-link a{font-size:clamp(14px,1.5vw,19px);font-weight:800;color:#16145b;text-decoration:none}
 .blog-link a:hover{text-decoration:underline}
-.blog-sm-col{display:flex;flex-direction:column;gap:16px}
 /* Responsive */
 @media(max-width:900px){
   #mv-hero .mv-inner,#mv-who .mv-inner,#mv-benefits .mv-inner,#mv-final-cta .mv-inner{grid-template-columns:1fr}
   #mv-hero{min-height:auto}
   .testi-grid{grid-template-columns:1fr}
   .svc-cards{grid-template-columns:1fr 1fr}
-  .blog-grid{grid-template-columns:1fr}
+  .hblog-featured{grid-template-columns:1fr}
+  .hblog-feat-thumb{min-height:200px}
+  .hblog-posts-grid{grid-template-columns:1fr}
   .tech-grid{grid-template-columns:1fr 1fr}
   #mv-faq .mv-inner{grid-template-columns:1fr}
   #mv-faq .faq-img{display:none}
   .cta-photo-ph{display:none}
-  .blog-card-sm{flex-direction:column}
-  .blog-card-sm .blog-img-ph{width:100%;aspect-ratio:16/9;min-height:160px;border-right:none;border-bottom:3px solid #000}
   .benefit-kv{display:none}
   .svc-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
   .svc-tabs::-webkit-scrollbar{display:none}
@@ -1232,31 +1240,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section id="mv-blog" class="mv-sec mv-bg-paper">
   <div class="mv-inner">
     <h2>Field notes on fixing <mark class="mv-hl">pipeline</mark></h2>
-    <div class="blog-grid" id="blog-grid-home">
-      <div class="blog-card-main">
-        <div class="blog-img-ph">Loading...</div>
-        <div class="blog-card-body">
-          <span class="blog-tag"></span>
-          <h3 class="blog-h3"></h3>
-        </div>
-      </div>
-      <div class="blog-sm-col">
-        <div class="blog-card-sm">
-          <div class="blog-img-ph"></div>
-          <div class="blog-card-body">
-            <span class="blog-tag"></span>
-            <h3 class="blog-h3"></h3>
-          </div>
-        </div>
-        <div class="blog-card-sm">
-          <div class="blog-img-ph"></div>
-          <div class="blog-card-body">
-            <span class="blog-tag"></span>
-            <h3 class="blog-h3"></h3>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div id="blog-grid-home"></div>
     <div class="blog-link"><a href="blog.html">Read the blog &#8594;</a></div>
   </div>
 </section>
@@ -1828,29 +1812,66 @@ setLang(currentLang);
   var SUPABASE_KEY='sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP';
   var grid=document.getElementById('blog-grid-home');
   if(!grid)return;
-  fetch(SUPABASE_URL+'/rest/v1/articles?status=eq.published&order=date_published.desc&limit=3&select=slug,title,category,read_time_min',{
+  var CAT={
+    'CRM':       {bg:'#d0e6ff',accent:'#0474fc',icon:'M4 4h16v16H4z M4 9h16 M9 9v11'},
+    'Outbound':  {bg:'#ccfbff',accent:'#00b8cc',icon:'M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z'},
+    'RevOps':    {bg:'#e8e7f8',accent:'#16145b',icon:'M3 3h18v18H3z M3 9h18 M3 15h18 M9 3v18 M15 3v18'},
+    'Automation':{bg:'#fed7ed',accent:'#c0007a',icon:'M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z M12 8v4l3 3'},
+    'Analytics': {bg:'#fffacc',accent:'#b89000',icon:'M18 20V10 M12 20V4 M6 20v-6'},
+    'AI':        {bg:'#e8e7f8',accent:'#16145b',icon:'M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z M12 8v4l3 3'}
+  };
+  function catBg(c){return (CAT[c]||{bg:'#f0f0f0'}).bg}
+  function catAccent(c){return (CAT[c]||{accent:'#000'}).accent}
+  function thumbIcon(cat,size){
+    var path=(CAT[cat]||{icon:'M4 4h16v16H4z'}).icon;
+    var col=catAccent(cat);
+    return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="opacity:.15;position:relative;z-index:1"><path d="'+path+'"/></svg>';
+  }
+  function fmtDate(d){
+    var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var dt=new Date(d+'T12:00:00Z');
+    return months[dt.getUTCMonth()]+' '+dt.getUTCDate()+', '+dt.getUTCFullYear();
+  }
+  function renderFeatured(a){
+    var bg=catBg(a.category);var col=catAccent(a.category);
+    return '<a href="blog/'+a.slug+'.html" class="hblog-featured">'+
+      '<div class="hblog-feat-thumb" style="background:'+bg+'">'+
+        '<span class="hblog-feat-label">Latest</span>'+
+        thumbIcon(a.category,80)+
+      '</div>'+
+      '<div class="hblog-feat-body">'+
+        '<span class="hblog-post-tag" style="background:'+col+'">'+a.category+'</span>'+
+        '<h2 class="hblog-feat-title">'+a.title+'</h2>'+
+        '<p class="hblog-feat-excerpt">'+a.excerpt+'</p>'+
+        '<div class="hblog-post-meta"><span>David Berrocal</span><span>·</span><span>'+fmtDate(a.date_published)+'</span><span>·</span><span>'+a.read_time_min+' min read</span></div>'+
+        '<span class="hblog-feat-cta">Read article <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'+
+      '</div>'+
+    '</a>';
+  }
+  function renderCard(a){
+    var bg=catBg(a.category);var col=catAccent(a.category);
+    return '<a href="blog/'+a.slug+'.html" class="hblog-card">'+
+      '<div class="hblog-card-thumb" style="background:'+bg+'">'+
+        thumbIcon(a.category,36)+
+        '<span class="hblog-post-tag" style="background:'+col+'">'+a.category+'</span>'+
+      '</div>'+
+      '<div class="hblog-card-body">'+
+        '<h3 class="hblog-card-title">'+a.title+'</h3>'+
+        '<p class="hblog-card-excerpt">'+a.excerpt+'</p>'+
+        '<div class="hblog-card-meta"><span>'+fmtDate(a.date_published)+'</span><span>·</span><span>'+a.read_time_min+' min</span></div>'+
+      '</div>'+
+    '</a>';
+  }
+  fetch(SUPABASE_URL+'/rest/v1/articles?status=eq.published&order=date_published.desc&limit=3&select=slug,title,category,excerpt,date_published,read_time_min',{
     headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}
   }).then(function(r){return r.json()}).then(function(articles){
     if(!articles||!articles.length)return;
-    function card(a,isMain){
-      var url='blog/'+a.slug+'.html';
-      var tag='<span class="blog-tag">'+a.category+'</span>';
-      var h3='<h3 class="blog-h3">'+a.title+'</h3>';
-      if(isMain){
-        return '<a href="'+url+'" style="text-decoration:none;display:contents"><div class="blog-card-main" style="cursor:pointer" onclick="location.href=\''+url+'\'">'+
-          '<div class="blog-img-ph" style="font-size:0"><img src="images/blog/'+a.slug+'.webp" onerror="this.parentNode.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy" alt="'+a.title+'"></div>'+
-          '<div class="blog-card-body">'+tag+h3+'</div></div></a>';
-      }
-      return '<div class="blog-card-sm" style="cursor:pointer" onclick="location.href=\''+url+'\'">'+
-        '<div class="blog-img-ph" style="font-size:0"><img src="images/blog/'+a.slug+'.webp" onerror="this.parentNode.style.display=\'none\'" style="width:100%;height:100%;object-fit:cover;display:block" loading="lazy" alt="'+a.title+'"></div>'+
-        '<div class="blog-card-body">'+tag+h3+'</div></div>';
-    }
     var html='';
-    if(articles[0]) html+=card(articles[0],true);
-    var smHtml='';
-    if(articles[1]) smHtml+=card(articles[1],false);
-    if(articles[2]) smHtml+=card(articles[2],false);
-    if(smHtml) html+='<div class="blog-sm-col">'+smHtml+'</div>';
+    if(articles[0]) html+=renderFeatured(articles[0]);
+    var cards='';
+    if(articles[1]) cards+=renderCard(articles[1]);
+    if(articles[2]) cards+=renderCard(articles[2]);
+    if(cards) html+='<div class="hblog-posts-grid">'+cards+'</div>';
     grid.innerHTML=html;
   }).catch(function(){});
 })();
