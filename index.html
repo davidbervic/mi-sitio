@@ -606,7 +606,7 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 .hblog-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .hblog-card{border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
 .hblog-card:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
-.hblog-card-thumb{width:100%;aspect-ratio:16/9;flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hblog-card-thumb{width:100%;aspect-ratio:4/3;flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
 /* Bento grid (home) */
 .hblog-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .hblog-card-wide{grid-column:span 2;flex-direction:row}
@@ -622,7 +622,10 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 .hblog-card-thumb .hblog-post-tag{position:absolute;bottom:12px;left:12px}
 .hblog-card-body{padding:28px 28px 32px;display:flex;flex-direction:column;gap:20px;flex:1}
 .hblog-card-title{color:var(--nx-navy);font:800 clamp(15px,1.4vw,18px)/1.3 var(--nx-font-display);letter-spacing:-.01em;margin:0}
-.hblog-card-meta{margin-top:auto;padding-top:18px;border-top:1.5px solid rgba(0,0,0,.08);display:flex;align-items:center;gap:6px;color:rgba(0,0,0,.5);font:400 12px/1 var(--nx-font-text);flex-wrap:wrap}
+.hblog-card-meta{margin-top:auto;padding-top:18px;border-top:1.5px solid #ebebeb;display:flex;align-items:center;gap:6px;color:var(--nx-ink-muted);font:400 12px/1 var(--nx-font-text);flex-wrap:wrap}
+.hblog-card-eyebrow{font:800 10px/1 var(--nx-font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--nx-ink-muted)}
+.hblog-card-read{margin-top:auto;padding-top:16px;border-top:1.5px solid #ebebeb;font:700 13px/1 var(--nx-font-display);color:var(--nx-navy);display:inline-flex;align-items:center;gap:5px}
+.hblog-action-card-icon{width:40px;height:40px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
 /* Responsive */
 @media(max-width:900px){
   #mv-hero .mv-inner,#mv-who .mv-inner,#mv-benefits .mv-inner,#mv-final-cta .mv-inner{grid-template-columns:1fr}
@@ -1855,18 +1858,23 @@ setLang(currentLang);
   function renderCard(a,wide){
     var bg=catBg(a.category);var col=catAccent(a.category);
     var cls='hblog-card'+(wide?' hblog-card-wide':'');
-    var ico=thumbIcon(a.category,wide?48:36);
+    var ico=thumbIcon(a.category,wide?48:40);
     return '<a href="blog/'+a.slug+'.html" class="'+cls+'">'+
       '<div class="hblog-card-thumb" style="background:'+bg+'">'+
         ico+'<span class="hblog-post-tag" style="background:'+col+'">'+a.category+'</span>'+
       '</div>'+
       '<div class="hblog-card-body">'+
+        '<span class="hblog-card-eyebrow">'+a.category+'</span>'+
         '<h3 class="hblog-card-title">'+a.title+'</h3>'+
+        '<span class="hblog-card-read">Read article <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'+
       '</div>'+
     '</a>';
   }
   var DISCOVERY_CARD=
     '<a href="discovery.html" class="hblog-action-card" style="background:var(--nx-pink)">'+
+      '<div class="hblog-action-card-icon">'+
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>'+
+      '</div>'+
       '<span class="hblog-action-card-eyebrow">Free · 30 min</span>'+
       '<span class="hblog-action-card-title">Get your Revenue Diagnostic</span>'+
       '<span class="hblog-action-card-sub">Walk away knowing exactly what to fix first. No pitch, no commitment.</span>'+
@@ -1874,6 +1882,9 @@ setLang(currentLang);
     '</a>';
   var COURSES_CARD=
     '<a href="https://muvap.davidbervic.com/" target="_blank" rel="noopener" class="hblog-action-card" style="background:var(--nx-navy)">'+
+      '<div class="hblog-action-card-icon">'+
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>'+
+      '</div>'+
       '<span class="hblog-action-card-eyebrow">Self-paced</span>'+
       '<span class="hblog-action-card-title">Learn the system</span>'+
       '<span class="hblog-action-card-sub">GTM & RevOps courses for B2B teams ready to scale.</span>'+
