@@ -1,0 +1,767 @@
+<!--
+  tutorials.html — Muvap Tutorials Index
+  Supabase-ready: set SUPABASE_URL + SUPABASE_ANON_KEY below.
+  Falls back to DEMO_TUTORIALS until Supabase is wired.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5GWJM2P9');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muvap Tutorials · Step-by-Step RevOps &amp; GTM Video Guides</title>
+<meta name="description" content="Step-by-step video tutorials on CRM, outbound, automation and analytics for B2B sales and marketing teams. Watch and implement, same day.">
+<link rel="canonical" href="https://davidbervic.com/tutorials.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muvap">
+<meta property="og:title" content="Muvap Tutorials · Step-by-Step RevOps &amp; GTM Guides">
+<meta property="og:description" content="Step-by-step video tutorials on CRM, outbound, automation and analytics for B2B revenue teams.">
+<meta property="og:url" content="https://davidbervic.com/tutorials.html">
+<meta property="og:image" content="https://davidbervic.com/images/og-default.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muvap Tutorials · Step-by-Step RevOps &amp; GTM Guides">
+<meta name="twitter:description" content="Step-by-step video tutorials on CRM, outbound, automation and analytics for B2B revenue teams.">
+<meta name="twitter:image" content="https://davidbervic.com/images/og-default.webp">
+<meta name="theme-color" content="#0574fd">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Muvap Tutorials",
+  "description": "Step-by-step video tutorials on revenue operations, CRM, outbound and automation for B2B teams.",
+  "url": "https://davidbervic.com/tutorials.html",
+  "author": {
+    "@type": "Person",
+    "name": "David Berrocal",
+    "sameAs": "https://www.linkedin.com/in/david-berrocal-vic/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Muvap",
+    "logo": { "@type": "ImageObject", "url": "https://davidbervic.com/images/muvap-logo.webp" }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Archivo Expanded";src:url('fonts/ArchivoExpanded.woff2') format('woff2');font-weight:400 900;font-display:swap}
+
+:root{
+  --nx-ink:#000000; --nx-ink-soft:#555555;
+  --nx-paper:#ffffff; --nx-paper-dim:#fcfcfc;
+  --nx-blue:#0474fc;
+  --nx-cyan:#00eeff; --nx-cyan-pale:#ccfbff;
+  --nx-pink:#fa4aad; --nx-pink-pale:#fed7ed;
+  --nx-yellow:#ffe100; --nx-yellow-pale:#fffacc;
+  --nx-navy:#16145b;
+  --nx-grid-line:rgba(255,255,255,.07); --nx-grid-cell:120px; --nx-grid-width:1px;
+  --nx-radius-sm:8px; --nx-radius-md:14px; --nx-radius-lg:20px; --nx-radius-xl:28px; --nx-radius-pill:999px;
+  --nx-drop-sm:3px 3px 0 #000; --nx-drop-md:6px 6px 0 #000; --nx-drop-lg:16px 12px 0 #000;
+  --nx-font-display:"Archivo Expanded","Archivo",'Helvetica Neue',Arial,sans-serif;
+  --nx-font-text:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --nx-track-display:-.01em; --nx-track-label:.10em;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--nx-font-text);color:var(--nx-ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;border:none;background:none;cursor:pointer}
+
+.nx-grid-bg{
+  background-color:var(--nx-blue);
+  background-image:linear-gradient(rgba(255,255,255,.07) var(--nx-grid-width),transparent var(--nx-grid-width)),
+                    linear-gradient(90deg,rgba(255,255,255,.07) var(--nx-grid-width),transparent var(--nx-grid-width));
+  background-size:var(--nx-grid-cell) var(--nx-grid-cell);
+}
+.eyebrow-pill{
+  display:inline-flex;align-items:center;gap:6px;border-radius:var(--nx-radius-pill);
+  padding:6px 14px;font:800 11px/1 var(--nx-font-display);letter-spacing:var(--nx-track-label);text-transform:uppercase;color:var(--nx-paper);
+}
+
+/* ---- nav ---- */
+.top-band{padding:0 clamp(16px,4vw,44px)}
+.site-nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);height:70px;margin-left:calc(-1 * clamp(16px,4vw,44px));margin-right:calc(-1 * clamp(16px,4vw,44px));display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:0 clamp(16px,3vw,36px);max-width:none}
+.logo{display:flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none}
+.logo img{height:44px !important;width:auto}
+.nav-right{flex:1;display:flex;align-items:center;justify-content:space-between;margin-left:24px}
+.nav-burger{display:none;cursor:pointer;background:none;border:none;padding:6px;flex-direction:column;gap:5px;flex-shrink:0;appearance:none;width:auto;height:auto;border-radius:0}
+.nav-burger span{display:block;width:20px;height:2px;background:#111827;border-radius:1px;transition:transform .2s,opacity .2s}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links{display:flex;align-items:center;gap:2px;background:rgba(235,235,255,.5);border-radius:999px;padding:3px;border:none;box-shadow:none}
+.nav-link{font:500 15px/1 var(--nx-font-text);color:#111827;padding:9px 18px;border-radius:999px;transition:color .12s,background .12s;text-decoration:none;white-space:nowrap}
+.nav-link:hover{color:#111827;background:#ebebff}
+.nav-link.is-current{color:#fff;font-weight:700;background:#0f1117}
+.resources-wrap{position:relative;padding-bottom:14px;margin-bottom:-14px}
+.resources-menu{position:absolute;top:100%;left:0;background:var(--nx-paper);border:1.5px solid var(--nx-ink);border-radius:14px;box-shadow:var(--nx-drop-sm);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:170px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease;pointer-events:none;z-index:20}
+.resources-wrap:hover .resources-menu,.resources-wrap:focus-within .resources-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.resources-menu a,.resources-menu span{display:block;white-space:nowrap;padding:9px 10px;border-radius:8px;font:700 14px/1.2 var(--nx-font-text);color:var(--nx-ink);text-decoration:none}
+.resources-menu a:hover{background:#f4f4f4}
+.resources-menu span{color:#666;cursor:default}
+.btn-pink,.btn-purple{border-radius:12px;font:800 14px/1 var(--nx-font-display);letter-spacing:var(--nx-track-tight);padding:12px 20px;white-space:nowrap;display:inline-flex;align-items:center;text-decoration:none}
+.btn-pink{background:var(--nx-pink);color:var(--nx-paper);border:2px solid var(--nx-ink);box-shadow:3px 3px 0 var(--nx-ink)}
+.btn-purple{background:#25D366;color:#ffffff}
+.nav-mob-icons{display:none;align-items:center;gap:8px}
+.mob-icon{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--nx-ink);box-shadow:3px 3px 0 var(--nx-ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mob-icon-wa{background:#25D366;color:#fff}
+.mob-icon-contact{background:var(--nx-pink);color:#fff}
+.lang-toggle{appearance:none;cursor:pointer;background:#fff;border:1.5px solid rgba(0,0,0,.12);border-radius:8px;padding:6px 12px;font:700 13px/1 var(--nx-font-text);color:#111827;flex-shrink:0;white-space:nowrap}
+.lang-toggle:hover{background:#f4f4f4}
+@media(max-width:860px){
+  .nav-right{flex:0 0 auto;margin-left:auto;gap:12px}
+  .nav-cta{display:none}
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#0f1117;border-bottom:1px solid rgba(255,255,255,.1);flex-direction:column;padding:8px;z-index:199;border-radius:0}
+  .site-nav.nav-open .nav-links{display:flex}
+  .nav-link{padding:10px 14px;font-size:14px;border-radius:10px;color:rgba(255,255,255,.85)}
+  .nav-link:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .nav-link.is-current{color:#fff;background:rgba(255,255,255,.15)}
+  .resources-wrap{padding-bottom:0;margin-bottom:0}
+  .resources-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;background:transparent;padding:0 0 4px 14px;pointer-events:auto;min-width:0}
+  .resources-menu a,.resources-menu span{color:rgba(255,255,255,.75)}
+  .resources-menu a:hover{background:rgba(255,255,255,.1)}
+  .lang-toggle{display:none}
+  .nav-mob-icons{display:flex!important}
+  .logo img{height:40px !important}
+  .site-nav{gap:10px}
+  .mob-icon{width:36px;height:36px;box-shadow:2px 2px 0 var(--nx-ink)}
+}
+@media(max-width:420px){.site-nav{gap:8px}.nav-right{gap:6px}.nav-mob-icons{gap:6px}}
+
+/* ---- footer ---- */
+footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px) 32px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-brand p{margin:10px 0 0;max-width:280px;color:rgba(255,255,255,.6);font:400 14px/1.6 var(--nx-font-text)}
+.footer-socials{display:flex;align-items:center;gap:10px;margin-top:14px}
+.footer-socials a{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border-radius:10px;color:var(--nx-paper)}
+.footer-col{display:flex;flex-direction:column;gap:12px}
+.footer-col-label{font:800 11px/1 var(--nx-font-display);letter-spacing:var(--nx-track-label);color:rgba(255,255,255,.45);text-transform:uppercase}
+.footer-col a{color:rgba(255,255,255,.85);font:400 14px/1 var(--nx-font-text)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-bottom span{color:rgba(255,255,255,.45);font:400 13px/1 var(--nx-font-text)}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}footer{padding-bottom:calc(32px + 68px)}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---- sticky mobile CTA ---- */
+.sticky-cta{display:none}
+@media(max-width:860px){
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nx-paper);border-top:1.5px solid var(--nx-ink);padding:12px 16px;box-shadow:0 -4px 12px rgba(0,0,0,.08)}
+  .sticky-cta a{width:100%;text-align:center;background:var(--nx-pink);color:#fff;border-radius:var(--nx-radius-sm);padding:13px;font:800 14px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm)}
+}
+
+/* ---- section helpers ---- */
+.mv-sec{padding:clamp(64px,9vw,112px) clamp(16px,4vw,44px)}
+.mv-inner{max-width:1200px;margin:0 auto}
+.section-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.section-head h2{margin:0 0 14px;color:var(--nx-ink);font:700 clamp(28px,3.6vw,42px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
+.section-head p{margin:0;color:var(--nx-ink-soft);font:400 17px/1.55 var(--nx-font-text)}
+
+/* ---- reveal animation ---- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .5s ease,transform .5s ease}
+.reveal.is-visible{opacity:1;transform:none}
+
+/* ========== TUTORIALS HERO ========== */
+.blog-hero{padding:clamp(72px,10vw,120px) clamp(16px,4vw,44px) clamp(64px,9vw,100px)}
+.blog-hero-inner{max-width:800px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:32px}
+.blog-hero h1{color:#fff;font:900 clamp(36px,5.5vw,66px)/1.06 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
+.blog-hero h1 mark{background:none;color:var(--nx-yellow)}
+.blog-hero p{color:#fff;font:400 clamp(16px,1.6vw,20px)/1.6 var(--nx-font-text);max-width:580px}
+
+/* ========== FILTER STRIP ========== */
+.filter-strip{background:var(--nx-paper-dim);border-bottom:1.5px solid var(--nx-ink);padding:0 clamp(16px,4vw,44px)}
+.filter-top{max-width:1200px;margin:0 auto;padding:16px 0;display:flex;flex-direction:column;gap:12px}
+.cat-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filter-actions{display:flex;align-items:center;gap:12px}
+.filter-count{font:700 11px/1 var(--nx-font-display);color:var(--nx-ink);white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;margin-right:auto}
+.cat-pill{flex-shrink:0;cursor:pointer;background:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:8px 14px;font:800 11px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--nx-ink);box-shadow:var(--nx-drop-sm);transition:transform .08s ease,box-shadow .08s ease,background .12s ease,color .12s ease;display:inline-flex;align-items:center;gap:6px;user-select:none;white-space:nowrap}
+.cat-pill:hover{transform:translate(-1px,-1px);box-shadow:var(--nx-drop-md)}
+.cat-pill.active{background:var(--cat-acc,var(--nx-pink));color:#fff;transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+.cat-count{font:700 10px/1.4 var(--nx-font-text);background:rgba(0,0,0,.12);border-radius:999px;padding:1px 7px;min-width:18px;text-align:center}
+.cat-pill.active .cat-count{background:rgba(255,255,255,.25)}
+.pill-x{display:none;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px;line-height:1;font-style:normal;cursor:pointer;flex-shrink:0;transition:background .12s}
+.pill-x:hover{background:rgba(255,255,255,.45)}
+.cat-pill.active .pill-x{display:inline-flex}
+.blog-search-wrap{position:relative;flex:1;max-width:360px}
+.blog-search{width:100%;padding:8px 12px 8px 34px;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);font:400 13px/1 var(--nx-font-text);color:var(--nx-ink);background:#fff;outline:none;transition:box-shadow .15s;box-shadow:var(--nx-drop-sm)}
+.blog-search:focus{box-shadow:var(--nx-drop-md)}
+.blog-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--nx-ink)}
+
+/* ========== TUTORIALS CONTENT ========== */
+.blog-content{background:#fff;padding:clamp(52px,7vw,88px) clamp(16px,4vw,44px) clamp(64px,9vw,112px)}
+.blog-content-inner{max-width:1200px;margin:0 auto}
+
+/* Featured post */
+.post-featured{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-lg);box-shadow:var(--nx-drop-lg);overflow:hidden;background:#fff;margin-bottom:52px;transition:transform .12s ease,box-shadow .12s ease}
+.post-featured:hover{transform:translate(-3px,-3px);box-shadow:20px 16px 0 #000}
+.featured-thumb{position:relative;overflow:hidden;min-height:320px;display:flex;align-items:center;justify-content:center}
+.featured-pattern{width:100%;height:100%;position:absolute;inset:0;opacity:.12}
+.featured-label{position:absolute;top:20px;left:20px;background:var(--nx-yellow);color:var(--nx-ink);border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:5px 14px;font:800 11px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--nx-drop-sm)}
+.featured-icon{position:relative;z-index:1;opacity:.18}
+.featured-body{padding:clamp(32px,4vw,52px);display:flex;flex-direction:column;gap:20px;justify-content:center}
+.post-tag{display:inline-flex;align-items:center;width:fit-content;background:var(--nx-pink);color:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:4px 12px;font:800 10px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;box-shadow:2px 2px 0 #000}
+.featured-title{color:var(--nx-navy);font:900 clamp(24px,2.8vw,36px)/1.08 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
+.featured-excerpt{color:var(--nx-navy);font:400 17px/1.65 var(--nx-font-text)}
+.post-meta{display:flex;align-items:center;gap:8px;color:var(--nx-ink);font:400 13px/1 var(--nx-font-text);flex-wrap:wrap}
+.post-meta-sep{color:var(--nx-ink)}
+.featured-body .post-meta{margin-top:0;padding-top:0;border-top:none}
+.featured-cta{display:inline-flex;align-items:center;gap:8px;background:var(--nx-pink);color:#fff;border-radius:var(--nx-radius-sm);padding:12px 20px;font:800 13px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);align-self:flex-start;margin-top:4px;transition:transform .08s ease,box-shadow .08s ease}
+.featured-cta:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+.featured-cta:active{transform:translate(3px,3px);box-shadow:none}
+@media(max-width:860px){.post-featured{grid-template-columns:1fr}.featured-thumb{min-height:200px}}
+
+/* Posts grid */
+.posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.post-card{border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);overflow:hidden;background:#fff;transition:transform .12s ease,box-shadow .12s ease;display:flex;flex-direction:column}
+.post-card:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+.post-card-link{display:flex;flex-direction:column;flex:1;color:inherit}
+.post-thumb{width:100%;aspect-ratio:16/9;flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.post-thumb .post-tag{position:absolute;bottom:12px;left:12px}
+.post-thumb-icon{opacity:.15;position:relative;z-index:1}
+.post-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+.post-title{color:var(--nx-navy);font:800 clamp(15px,1.4vw,18px)/1.3 var(--nx-font-display);letter-spacing:-.01em}
+.post-excerpt{color:var(--nx-ink);font:400 15px/1.6 var(--nx-font-text);flex:1}
+.post-meta{margin-top:auto;padding-top:14px;border-top:1.5px solid rgba(0,0,0,.1);display:flex;align-items:center;gap:6px;color:var(--nx-ink);font:400 12px/1 var(--nx-font-text)}
+@media(max-width:900px){.posts-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.posts-grid{grid-template-columns:1fr}}
+
+/* Play button overlay */
+.tut-play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #000;box-shadow:3px 3px 0 #000;display:flex;align-items:center;justify-content:center;color:#000;pointer-events:none;z-index:2}
+.post-card:hover .tut-play-btn{box-shadow:5px 5px 0 #000;transform:translate(calc(-50% - 2px),calc(-50% - 2px))}
+.featured-thumb .tut-play-btn{width:64px;height:64px}
+
+/* Watch time badge */
+.post-watch-badge{display:inline-flex;align-items:center;gap:5px;position:absolute;top:12px;right:12px;background:rgba(0,0,0,.72);color:#fff;border-radius:var(--nx-radius-pill);padding:4px 10px;font:700 11px/1 var(--nx-font-text);backdrop-filter:blur(4px)}
+
+/* Content fade transition on filter change */
+#featuredWrap,#postsGrid{transition:opacity .18s ease,transform .18s ease}
+#featuredWrap.filtering,#postsGrid.filtering{opacity:0;transform:translateY(8px)}
+
+/* Skeleton loading */
+.skel-featured{border:1.5px solid rgba(0,0,0,.08);border-radius:var(--nx-radius-lg);overflow:hidden;height:340px;margin-bottom:52px;display:grid;grid-template-columns:1fr 1fr}
+.skel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.skel-card{border:1px solid rgba(0,0,0,.08);border-radius:var(--nx-radius-sm);overflow:hidden;height:280px}
+.skel{background:linear-gradient(90deg,#f0f0f0 25%,#e0e0e0 50%,#f0f0f0 75%);background-size:400% 100%;animation:shimmer 1.5s infinite;width:100%;height:100%}
+@keyframes shimmer{0%{background-position:100% 0}100%{background-position:-100% 0}}
+@media(max-width:900px){.skel-grid{grid-template-columns:repeat(2,1fr)}.skel-featured{grid-template-columns:1fr;height:480px}}
+@media(max-width:560px){.skel-grid{grid-template-columns:1fr}}
+
+/* Empty state */
+.empty-state{text-align:center;padding:72px 24px;display:none;flex-direction:column;align-items:center;gap:16px}
+.empty-state.show{display:flex}
+.empty-icon{width:64px;height:64px;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);display:flex;align-items:center;justify-content:center;color:var(--nx-ink)}
+.empty-state h3{font:800 20px/1.2 var(--nx-font-display);color:var(--nx-ink)}
+.empty-state p{font:400 15px/1.5 var(--nx-font-text);color:var(--nx-ink);max-width:360px}
+.reset-btn{background:var(--nx-navy);color:#fff;border-radius:var(--nx-radius-sm);padding:11px 22px;font:800 13px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);cursor:pointer;border:none;margin-top:4px}
+.reset-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+
+/* ========== NEWSLETTER SECTION ========== */
+.newsletter-sec{padding:clamp(64px,9vw,100px) clamp(16px,4vw,44px)}
+.newsletter-wrap{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:28px}
+.newsletter-wrap h2{color:#fff;font:900 clamp(28px,3.6vw,42px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
+.newsletter-wrap p{color:#fff;font:400 17px/1.55 var(--nx-font-text)}
+.newsletter-form{width:100%;max-width:520px;display:flex;gap:10px;align-items:stretch}
+.newsletter-input{flex:1;padding:14px 18px;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);font:400 15px/1 var(--nx-font-text);background:#fff;color:var(--nx-ink);outline:none;min-width:0;box-shadow:var(--nx-drop-sm)}
+.newsletter-input:focus{box-shadow:var(--nx-drop-md)}
+.newsletter-btn{flex-shrink:0;background:var(--nx-pink);color:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);padding:14px 24px;font:800 14px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);cursor:pointer;white-space:nowrap;transition:transform .08s ease,box-shadow .08s ease}
+.newsletter-btn:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+.newsletter-btn:active{transform:translate(3px,3px);box-shadow:none}
+.newsletter-note{color:#fff;font:400 13px/1 var(--nx-font-text)}
+.newsletter-done{display:none;flex-direction:column;align-items:center;gap:10px;color:#fff}
+.newsletter-done.show{display:flex}
+.newsletter-done h3{font:900 22px/1.1 var(--nx-font-display)}
+.newsletter-done p{color:#fff;font:400 15px/1.4 var(--nx-font-text)}
+@media(max-width:560px){.newsletter-form{flex-direction:column}}
+</style>
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GWJM2P9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="nx-grid-bg top-band" data-grid-parallax>
+  <nav class="site-nav">
+    <a href="index.html" class="logo">
+      <img src="images/muvap-logo.webp" alt="Muvap" style="height:72px;width:auto;display:block">
+    </a>
+    <div class="nav-right">
+      <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="resources-wrap">
+          <a class="nav-link is-current" href="tutorials.html" style="display:inline-flex;align-items:center;gap:4px">Resources<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="resources-menu">
+            <a href="blog.html">Blog</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="https://muvap.davidbervic.com" target="_blank" rel="noopener">Courses</a>
+          </div>
+        </div>
+      </div>
+      <a href="discovery.html" class="btn-pink nav-cta">Free Revenue Diagnostic<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="margin-left:6px"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </nav>
+  <script>(function(){var b=document.querySelector(".nav-burger"),n=document.querySelector(".site-nav");if(!b||!n)return;function close(){n.classList.remove("nav-open");b.classList.remove("open")}b.addEventListener("click",function(e){e.stopPropagation();var open=n.classList.toggle("nav-open");b.classList.toggle("open",open)});document.addEventListener("click",function(e){if(!n.contains(e.target))close()})})();</script>
+</div>
+
+<main>
+
+<!-- 1. HERO -->
+<section class="blog-hero nx-grid-bg">
+  <div class="blog-hero-inner">
+    <span class="eyebrow-pill" style="background:var(--nx-cyan);color:var(--nx-navy)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Muvap Tutorials
+    </span>
+    <h1>Learn by doing.<br><mark>Step by step.</mark></h1>
+    <p>Video walkthroughs for CRM, outbound and automation. Watch once, implement the same day.</p>
+  </div>
+</section>
+
+<!-- 2. FILTER STRIP -->
+<div class="filter-strip">
+  <div class="filter-top">
+    <div class="cat-pills" id="catPills"></div>
+    <div class="filter-actions">
+      <span class="filter-count" id="filterCount"></span>
+      <div class="blog-search-wrap">
+        <svg class="blog-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="blog-search" type="search" placeholder="Search tutorials" aria-label="Search tutorials" id="blogSearchInput">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. TUTORIALS GRID -->
+<section class="blog-content">
+  <div class="blog-content-inner">
+
+    <!-- Loading skeleton -->
+    <div id="blogSkeleton">
+      <div class="skel-featured"><div class="skel"></div></div>
+      <div class="skel-grid">
+        <div class="skel-card"><div class="skel"></div></div>
+        <div class="skel-card"><div class="skel"></div></div>
+        <div class="skel-card"><div class="skel"></div></div>
+        <div class="skel-card"><div class="skel"></div></div>
+        <div class="skel-card"><div class="skel"></div></div>
+        <div class="skel-card"><div class="skel"></div></div>
+      </div>
+    </div>
+
+    <!-- Featured tutorial -->
+    <div id="featuredWrap"></div>
+
+    <!-- Tutorials grid -->
+    <div id="postsGrid" class="posts-grid"></div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <h3>No tutorials found</h3>
+      <p>Try a different category or clear the search.</p>
+      <button class="reset-btn" id="resetBtn">Clear filters</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- 4. NEWSLETTER CTA (blue) -->
+<section class="newsletter-sec nx-grid-bg reveal" aria-label="Newsletter signup">
+  <div class="newsletter-wrap">
+    <span class="eyebrow-pill" style="background:var(--nx-cyan);color:var(--nx-navy)">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z" fill="currentColor"/></svg>
+      Stay updated
+    </span>
+    <h2>Get notified when we drop a new tutorial.</h2>
+    <p>No weekly digests. When a new tutorial goes live, you get one email, one process, one implementation you can run the same day.</p>
+    <form class="newsletter-form" name="tutorials-newsletter" method="POST" data-netlify="true" id="newsletterForm">
+      <input type="hidden" name="form-name" value="tutorials-newsletter">
+      <input class="newsletter-input" type="email" name="email" placeholder="your@email.com" required autocomplete="email" aria-label="Email address">
+      <button type="submit" class="newsletter-btn">Notify me ★</button>
+    </form>
+    <div class="newsletter-done" id="newsletterDone">
+      <h3>You're in. ★</h3>
+      <p>Next tutorial coming your way. No noise, just implementation.</p>
+    </div>
+    <span class="newsletter-note">No spam. Unsubscribe anytime.</span>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <img src="images/muvap-logo.webp" alt="Muvap" style="height:34px;width:auto;display:block">
+      </a>
+      <p>For sales and marketing teams tired of losing deals to broken processes.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/david-berrocal-vic/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.7 8.65 23 11.1 23 14.8V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H11V9z"/></svg>
+        </a>
+        <a href="https://wa.me/51981785475" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Site</span>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="index.html#programs">Services</a>
+      <a href="discovery.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Resources</span>
+      <a href="blog.html">Blog</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="freebies.html">Freebies</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Get started</span>
+      <a href="index.html#services">Book a call</a>
+      <a href="downloads/lead-magnet-template.html">Free guide</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Muvap. All rights reserved.</span>
+    <span>Built with GTM systems that work.</span>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="discovery.html">Free Revenue Diagnostic</a>
+</div>
+
+<script>
+/* =============================================
+   CONFIGURATION
+   ============================================= */
+var SUPABASE_URL = 'https://nmtedxypnjmztnenmouy.supabase.co';
+var SUPABASE_ANON_KEY = 'sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP';
+
+/* =============================================
+   DEMO DATA (used when Supabase table is empty)
+   ============================================= */
+var DEMO_TUTORIALS = [
+  {slug:'build-lead-scoring-hubspot',title:'Build a Lead Scoring Model in HubSpot from Scratch',category:'CRM',excerpt:'Walk through every step of setting up a contact-based lead scoring model in HubSpot: creating properties, writing the scoring rules, and routing hot leads automatically.',date_published:'2026-12-10',watch_time_min:12,youtube_id:'dQw4w9WgXcQ',tags:['HubSpot','Lead Scoring','RevOps']},
+  {slug:'clay-enrichment-workflow',title:'Clay Enrichment Workflow: From Domain to Full Prospect Profile',category:'Outbound',excerpt:'Build a Clay table that starts from a company domain and auto-fills job title, LinkedIn URL, tech stack and company size without manual research.',date_published:'2026-12-03',watch_time_min:9,youtube_id:'dQw4w9WgXcQ',tags:['Clay','Enrichment','Outbound']},
+  {slug:'n8n-hubspot-deal-automation',title:'Automate HubSpot Deal Stages with n8n',category:'Automation',excerpt:'Connect n8n to HubSpot so deal stages update automatically when a Calendly meeting is booked or a proposal is opened, no manual updates needed.',date_published:'2026-11-25',watch_time_min:14,youtube_id:'dQw4w9WgXcQ',tags:['n8n','HubSpot','Automation']},
+  {slug:'hubspot-reporting-dashboard',title:'Build a Pipeline Health Dashboard in HubSpot Reports',category:'Analytics',excerpt:'Create a custom dashboard that shows deal velocity, stage conversion rates and forecast accuracy in a single view your team will actually check.',date_published:'2026-11-18',watch_time_min:11,youtube_id:'dQw4w9WgXcQ',tags:['HubSpot','Analytics','Dashboard']},
+  {slug:'apollo-sequence-setup',title:'Set Up a 5-Touch Cold Outbound Sequence in Apollo',category:'Outbound',excerpt:'Configure an Apollo sequence with the right send windows, reply detection and task steps so your reps spend time on responses, not follow-ups.',date_published:'2026-11-10',watch_time_min:8,youtube_id:'dQw4w9WgXcQ',tags:['Apollo','Outbound','Sequences']},
+  {slug:'ai-email-personalization-n8n',title:'AI-Powered Email Personalization with n8n and Claude',category:'Automation',excerpt:'Wire up n8n to pull LinkedIn activity and company news, pass it to Claude, and generate a personalized first line for every prospect in your list.',date_published:'2026-11-01',watch_time_min:16,youtube_id:'dQw4w9WgXcQ',tags:['AI','n8n','Personalization']}
+];
+
+/* =============================================
+   CATEGORY COLORS
+   ============================================= */
+var CAT = {
+  'CRM':        {bg:'#d0e6ff',accent:'#0474fc',icon:'M4 4h16v16H4z M4 9h16 M9 9v11'},
+  'Outbound':   {bg:'#ccfbff',accent:'#00b8cc',icon:'M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z'},
+  'RevOps':     {bg:'#e8e7f8',accent:'#16145b',icon:'M3 3h18v18H3z M3 9h18 M3 15h18 M9 3v18 M15 3v18'},
+  'Automation': {bg:'#fed7ed',accent:'#c0007a',icon:'M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z M12 8v4l3 3'},
+  'Analytics':  {bg:'#fffacc',accent:'#b89000',icon:'M18 20V10 M12 20V4 M6 20v-6'}
+};
+function catBg(c){return (CAT[c]||{bg:'#f0f0f0'}).bg}
+function catAccent(c){return (CAT[c]||{accent:'#000'}).accent}
+
+/* =============================================
+   DATE FORMATTER
+   ============================================= */
+function fmtDate(d){
+  var months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var dt=new Date(d+'T12:00:00Z');
+  return months[dt.getUTCMonth()]+' '+dt.getUTCDate()+', '+dt.getUTCFullYear();
+}
+
+/* =============================================
+   THUMBNAIL SVG ICONS
+   ============================================= */
+function thumbIcon(cat,size){
+  size=size||48;
+  var path=(CAT[cat]||{icon:'M4 4h16v16H4z'}).icon;
+  var col=catAccent(cat);
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="post-thumb-icon"><path d="'+path+'"/></svg>';
+}
+
+/* Play button SVG */
+function playBtn(size){
+  size=size||52;
+  return '<div class="tut-play-btn" aria-hidden="true" style="width:'+size+'px;height:'+size+'px"><svg width="'+(size/2.6|0)+'" height="'+(size/2.6|0)+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></div>';
+}
+
+/* Watch badge */
+function watchBadge(min){
+  return '<span class="post-watch-badge"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>'+min+' min</span>';
+}
+
+/* =============================================
+   RENDER FEATURED CARD
+   ============================================= */
+function renderFeatured(a){
+  if(!a)return '';
+  var bg=catBg(a.category);
+  var col=catAccent(a.category);
+  return '<article class="post-featured" data-category="'+a.category+'">'+
+    '<a href="tutorials/'+a.slug+'.html" style="display:contents">'+
+    '<div class="featured-thumb" style="background:'+bg+'">'+
+      '<span class="featured-label">Latest</span>'+
+      thumbIcon(a.category,80)+
+      playBtn(64)+
+      watchBadge(a.watch_time_min)+
+    '</div>'+
+    '<div class="featured-body">'+
+      '<span class="post-tag" style="background:'+col+'">'+a.category+'</span>'+
+      '<h2 class="featured-title">'+a.title+'</h2>'+
+      '<p class="featured-excerpt">'+a.excerpt+'</p>'+
+      '<div class="post-meta">'+
+        '<span>David Berrocal</span>'+
+        '<span class="post-meta-sep">·</span>'+
+        '<span>'+fmtDate(a.date_published)+'</span>'+
+        '<span class="post-meta-sep">·</span>'+
+        '<span>'+a.watch_time_min+' min watch</span>'+
+      '</div>'+
+      '<span class="featured-cta">Watch tutorial <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'+
+    '</div>'+
+    '</a>'+
+  '</article>';
+}
+
+/* =============================================
+   RENDER TUTORIAL CARD
+   ============================================= */
+function renderCard(a){
+  var bg=catBg(a.category);
+  var col=catAccent(a.category);
+  return '<article class="post-card reveal" data-category="'+a.category+'">'+
+    '<a href="tutorials/'+a.slug+'.html" class="post-card-link">'+
+    '<div class="post-thumb" style="background:'+bg+'">'+
+      thumbIcon(a.category,36)+
+      '<span class="post-tag" style="background:'+col+'">'+a.category+'</span>'+
+      playBtn(52)+
+      watchBadge(a.watch_time_min)+
+    '</div>'+
+    '<div class="post-body">'+
+      '<h2 class="post-title">'+a.title+'</h2>'+
+      '<p class="post-excerpt">'+a.excerpt+'</p>'+
+      '<div class="post-meta">'+
+        '<span>'+fmtDate(a.date_published)+'</span>'+
+        '<span class="post-meta-sep">·</span>'+
+        '<span>'+a.watch_time_min+' min</span>'+
+      '</div>'+
+    '</div>'+
+    '</a>'+
+  '</article>';
+}
+
+/* =============================================
+   FILTER + SEARCH STATE
+   ============================================= */
+var allTutorials = [];
+var activeCategory = 'all';
+var searchQuery = '';
+
+function getFiltered(){
+  return allTutorials.filter(function(a){
+    var catOk = activeCategory==='all' || a.category===activeCategory;
+    var q = searchQuery.trim().toLowerCase();
+    var searchOk = !q ||
+      a.title.toLowerCase().indexOf(q)>-1 ||
+      a.excerpt.toLowerCase().indexOf(q)>-1 ||
+      a.category.toLowerCase().indexOf(q)>-1 ||
+      (a.tags||[]).join(' ').toLowerCase().indexOf(q)>-1;
+    return catOk && searchOk;
+  });
+}
+
+function updateFilterCount(){
+  var filtered = getFiltered();
+  var countEl = document.getElementById('filterCount');
+  if(!countEl) return;
+  var n = filtered.length;
+  var label = activeCategory!=='all' ? activeCategory+' ' : '';
+  countEl.textContent = n + ' ' + label + (n===1?'tutorial':'tutorials');
+}
+
+function renderAll(){
+  var featured = document.getElementById('featuredWrap');
+  var grid = document.getElementById('postsGrid');
+  var empty = document.getElementById('emptyState');
+
+  featured.classList.add('filtering');
+  grid.classList.add('filtering');
+
+  setTimeout(function(){
+    var filtered = getFiltered();
+
+    if(filtered.length===0){
+      featured.innerHTML='';
+      grid.innerHTML='';
+      empty.classList.add('show');
+    } else {
+      empty.classList.remove('show');
+      var showFeatured = activeCategory==='all' && !searchQuery;
+      if(showFeatured){
+        featured.innerHTML = renderFeatured(filtered[0]);
+        grid.innerHTML = filtered.slice(1).map(renderCard).join('');
+      } else {
+        featured.innerHTML='';
+        grid.innerHTML = filtered.map(renderCard).join('');
+      }
+    }
+
+    featured.classList.remove('filtering');
+    grid.classList.remove('filtering');
+    updateFilterCount();
+
+    var rev = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.classList.add('is-visible');rev.unobserve(e.target)}
+      });
+    },{threshold:0.12});
+    document.querySelectorAll('.post-card.reveal:not(.is-visible)').forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight)el.classList.add('is-visible');
+      else rev.observe(el);
+    });
+  }, 160);
+}
+
+function buildFilters(){
+  var cats = {};
+  allTutorials.forEach(function(a){cats[a.category]=(cats[a.category]||0)+1});
+  var html = '<button class="cat-pill active" data-cat="all">All <span class="cat-count">'+allTutorials.length+'</span></button>';
+  Object.keys(cats).sort().forEach(function(c){
+    html += '<button class="cat-pill" data-cat="'+c+'" style="--cat-acc:'+catAccent(c)+'">'+c+' <span class="cat-count">'+cats[c]+'</span><i class="pill-x" aria-label="clear">&#xd7;</i></button>';
+  });
+  document.getElementById('catPills').innerHTML=html;
+
+  document.querySelectorAll('.cat-pill').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      if(e.target.closest('.pill-x')){
+        e.stopPropagation();
+        activeCategory='all';
+        document.querySelectorAll('.cat-pill').forEach(function(b){b.classList.toggle('active',b.dataset.cat==='all')});
+        var si0=document.getElementById('blogSearchInput');
+        if(si0) si0.placeholder='Search tutorials';
+        renderAll();
+        return;
+      }
+      activeCategory = btn.dataset.cat;
+      document.querySelectorAll('.cat-pill').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var si2=document.getElementById('blogSearchInput');
+      if(si2) si2.placeholder = activeCategory==='all' ? 'Search tutorials' : 'Search in '+activeCategory+'...';
+      renderAll();
+    });
+  });
+
+  var si = document.getElementById('blogSearchInput');
+  if(si){
+    si.addEventListener('input',function(){
+      searchQuery = si.value;
+      renderAll();
+    });
+  }
+  updateFilterCount();
+}
+
+/* =============================================
+   RESET BUTTON
+   ============================================= */
+document.getElementById('resetBtn').addEventListener('click',function(){
+  activeCategory='all';
+  searchQuery='';
+  document.querySelectorAll('.cat-pill').forEach(function(b){b.classList.toggle('active',b.dataset.cat==='all')});
+  var si=document.getElementById('blogSearchInput');
+  if(si){si.value='';si.placeholder='Search tutorials';}
+  renderAll();
+});
+
+/* =============================================
+   DATA FETCH
+   ============================================= */
+async function loadTutorials(){
+  document.getElementById('blogSkeleton').style.display='block';
+  var tutorials = DEMO_TUTORIALS;
+
+  if(SUPABASE_URL && SUPABASE_ANON_KEY){
+    try{
+      var res = await fetch(
+        SUPABASE_URL+'/rest/v1/tutorials?status=eq.published&order=date_published.desc&select=*',
+        {headers:{'apikey':SUPABASE_ANON_KEY,'Authorization':'Bearer '+SUPABASE_ANON_KEY}}
+      );
+      if(res.ok){
+        var data = await res.json();
+        if(data && data.length) tutorials = data;
+      }
+    }catch(e){}
+  }
+
+  allTutorials = tutorials;
+  document.getElementById('blogSkeleton').style.display='none';
+  buildFilters();
+  renderAll();
+}
+
+loadTutorials();
+
+/* =============================================
+   NEWSLETTER FORM
+   ============================================= */
+(function(){
+  var form = document.getElementById('newsletterForm');
+  if(!form) return;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var data = new FormData(form);
+    var btn = form.querySelector('.newsletter-btn');
+    btn.disabled=true;
+    btn.textContent='Sending...';
+    fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(data).toString()})
+      .then(function(){
+        form.style.display='none';
+        document.getElementById('newsletterDone').classList.add('show');
+      })
+      .catch(function(){
+        btn.disabled=false;
+        btn.textContent='Notify me ★';
+      });
+  });
+})();
+
+/* =============================================
+   REVEAL ON SCROLL (section-level)
+   ============================================= */
+(function(){
+  var obs = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}
+    });
+  },{threshold:0.15});
+  document.querySelectorAll('.reveal').forEach(function(el){
+    var r=el.getBoundingClientRect();
+    if(r.top<window.innerHeight && r.bottom>0)el.classList.add('is-visible');
+    else obs.observe(el);
+  });
+})();
+</script>
+
+<script src="assets/utm.js"></script>
+
+</body>
+</html>
