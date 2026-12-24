@@ -596,6 +596,49 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 #mv-final-cta p{margin:0 0 32px;font-size:clamp(15px,1.7vw,21px);line-height:1.6;font-weight:400;color:#fff}
 #mv-final-cta .cta-note{margin-top:20px;font-family:var(--mv-font-display);font-size:clamp(13px,1.4vw,19px);font-weight:900;color:#fff}
 .cta-photo-ph{width:clamp(160px,22vw,300px);aspect-ratio:1;border-radius:999px;background:#fff;border:3px solid #000;box-shadow:var(--mv-shadow-lg);display:flex;align-items:center;justify-content:center;font-size:clamp(13px,1.2vw,17px);font-weight:500;color:#16145b;text-align:center;padding:24px;box-sizing:border-box;flex-shrink:0}
+/* Intake form (shared with discovery.html) */
+.disc-book{padding:clamp(64px,8vw,104px) clamp(16px,4vw,44px) clamp(72px,9vw,112px)}
+.disc-book-inner{max-width:900px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:40px}
+.disc-book-head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.disc-book-head h2{font:900 clamp(26px,3.4vw,40px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display);color:#fff}
+.disc-book-head p{font:400 16px/1.5 var(--nx-font-text);color:#fff;max-width:480px}
+.disc-intake{background:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);box-shadow:var(--nx-drop-sm);padding:28px 28px 24px;display:flex;flex-direction:column;gap:22px}
+.disc-intake-top{display:flex;flex-direction:column;gap:8px}
+.disc-intake-step-label{font:600 11px/1 var(--nx-font-text);color:var(--nx-navy);letter-spacing:.08em;text-transform:uppercase}
+.disc-intake-progress-bar{height:5px;background:#ebebeb;border-radius:999px;overflow:hidden}
+.disc-intake-progress-fill{height:100%;background:var(--nx-pink);border-radius:999px;transition:width .35s ease}
+.disc-intake-step{display:none;flex-direction:column;gap:18px}
+.disc-intake-step.is-active{display:flex;animation:fadeSlide .22s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.disc-intake-title{font:800 20px/1.2 var(--nx-font-display);color:var(--nx-navy);letter-spacing:var(--nx-track-display)}
+.disc-intake-subtitle{font:400 14px/1.5 var(--nx-font-text);color:var(--nx-navy);margin-top:-10px}
+.disc-intake-fields{display:flex;flex-direction:column;gap:12px}
+.disc-intake-field{display:flex;flex-direction:column;gap:5px}
+.disc-intake-label{font:700 11px/1 var(--nx-font-display);color:var(--nx-navy);letter-spacing:.06em;text-transform:uppercase}
+.disc-intake-label .req{color:var(--nx-pink);font-weight:400;margin-left:2px}
+.disc-intake-label .opt{color:#999;font:400 10px/1 var(--nx-font-text);text-transform:none;letter-spacing:0;margin-left:3px}
+.disc-intake-input{border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:11px 14px;font:400 14px/1 var(--nx-font-text);color:var(--nx-navy);width:100%;transition:border-color .15s;background:#fff}
+.disc-intake-input:focus{outline:none;border-color:var(--nx-pink)}
+.disc-intake-input::placeholder{color:#b8b8b8}
+.disc-intake-input.is-error{border-color:#e53935}
+.disc-intake-cards{display:flex;flex-direction:column;gap:8px}
+.disc-intake-card{background:#fff;border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:12px 16px;text-align:left;cursor:pointer;transition:border-color .12s,box-shadow .1s,transform .08s;display:flex;flex-direction:column;gap:3px;width:100%}
+.disc-intake-card:hover{border-color:var(--nx-pink)}
+.disc-intake-card.is-selected{border-color:var(--nx-pink);box-shadow:3px 3px 0 var(--nx-pink);background:#fff9fc}
+.disc-intake-card-label{font:700 13px/1.3 var(--nx-font-display);color:var(--nx-navy)}
+.disc-intake-card-desc{font:400 12px/1.4 var(--nx-font-text);color:#777}
+.disc-intake-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:4px}
+.disc-intake-btn-next{background:var(--nx-pink);color:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);padding:11px 20px;font:800 13px/1 var(--nx-font-display);letter-spacing:.02em;box-shadow:3px 3px 0 var(--nx-ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.disc-intake-btn-next:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--nx-ink)}
+.disc-intake-btn-next:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
+.disc-intake-btn-next:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.disc-intake-btn-prev{background:transparent;color:var(--nx-navy);border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:10px 14px;font:600 12px/1 var(--nx-font-text);cursor:pointer;transition:border-color .12s}
+.disc-intake-btn-prev:hover{border-color:var(--nx-navy)}
+.disc-intake-cal-reveal{display:flex;flex-direction:column;gap:14px}
+.disc-intake-cal-msg{background:var(--nx-navy);border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:14px 18px;display:flex;align-items:center;gap:12px;color:#fff}
+.disc-intake-cal-msg-icon{width:28px;height:28px;background:var(--nx-pink);border-radius:50%;border:1.5px solid var(--nx-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.disc-intake-cal-msg p{font:400 13px/1.4 var(--nx-font-text)}
+.disc-intake-cal-msg strong{font:700 13px/1 var(--nx-font-display);display:block;margin-bottom:3px}
 /* Blog preview — same design system as blog.html */
 #mv-blog .mv-inner{display:flex;flex-direction:column;gap:48px}
 .hblog-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -1257,15 +1300,122 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 10. FINAL CTA -->
-<section id="mv-final-cta" class="mv-sec mv-bg-sky">
-  <div class="mv-inner">
-    <div>
-      <h2>Let's find your <mark class="mv-hl">biggest leak</mark></h2>
-      <p>In 30 minutes we'll look at how you get customers today, spot the biggest gap and tell you what we'd fix first. If we're not the right fit, we'll say so.</p>
-      <a href="discovery.html" class="mv-btn-primary">Free Revenue Diagnostic</a>
-      <p class="cta-note">Talk directly with our founder. No pressure.</p>
+<section id="mv-final-cta" class="disc-book nx-grid-bg">
+  <div class="disc-book-inner">
+    <div class="disc-book-head">
+      <span class="eyebrow-pill" style="background:var(--nx-pink)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+        Pick your slot
+      </span>
+      <h2>Book your Revenue Diagnostic</h2>
+      <p>30 minutes. Free. You pick the time that works.</p>
     </div>
-    <div class="cta-photo-ph">Photo of David</div>
+    <div style="width:100%;max-width:620px">
+      <div class="disc-intake-instance">
+        <div class="disc-intake">
+          <div class="disc-intake-top">
+            <span class="disc-intake-step-label">Step <span class="disc-intake-stepnum">1</span> of 4</span>
+            <div class="disc-intake-progress-bar"><div class="disc-intake-progress-fill" style="width:25%"></div></div>
+          </div>
+          <div class="disc-intake-step is-active" data-step="1">
+            <h3 class="disc-intake-title">Who are you?</h3>
+            <div class="disc-intake-fields">
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Full name <span class="req">*</span></label>
+                <input type="text" class="disc-intake-input" data-field="full-name" placeholder="Jane Smith">
+              </div>
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Company email <span class="req">*</span></label>
+                <input type="email" class="disc-intake-input" data-field="email" placeholder="jane@company.com">
+              </div>
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">LinkedIn <span class="opt">(optional)</span></label>
+                <input type="text" class="disc-intake-input" data-field="linkedin" placeholder="linkedin.com/in/jane">
+              </div>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-next" data-action="next" data-step="1">Continue →</button>
+            </div>
+          </div>
+          <div class="disc-intake-step" data-step="2">
+            <h3 class="disc-intake-title">Your company</h3>
+            <div class="disc-intake-fields">
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Industry <span class="req">*</span></label>
+                <input type="text" class="disc-intake-input" data-field="industry" placeholder="SaaS, Fintech, E-commerce…">
+              </div>
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Your role <span class="req">*</span></label>
+                <input type="text" class="disc-intake-input" data-field="role" placeholder="CEO, Head of Sales, RevOps…">
+              </div>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-prev" data-action="prev" data-step="2">← Back</button>
+              <button type="button" class="disc-intake-btn-next" data-action="next" data-step="2">Continue →</button>
+            </div>
+          </div>
+          <div class="disc-intake-step" data-step="3">
+            <h3 class="disc-intake-title">Where are you?</h3>
+            <p class="disc-intake-subtitle">What stage of growth is your business?</p>
+            <div class="disc-intake-cards">
+              <button type="button" class="disc-intake-card" data-group="stage" data-value="Pre-revenue / Early traction">
+                <span class="disc-intake-card-label">Pre-revenue / Early traction</span>
+                <span class="disc-intake-card-desc">A handful of sporadic customers</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="stage" data-value="Early traction">
+                <span class="disc-intake-card-label">Early traction</span>
+                <span class="disc-intake-card-desc">Achieved product-market-fit, happy customers</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="stage" data-value="Scale-up">
+                <span class="disc-intake-card-label">Scale-up</span>
+                <span class="disc-intake-card-desc">Consistent revenue with established GTM motions</span>
+              </button>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-prev" data-action="prev" data-step="3">← Back</button>
+              <button type="button" class="disc-intake-btn-next" data-action="next" data-step="3" disabled>Continue →</button>
+            </div>
+          </div>
+          <div class="disc-intake-step" data-step="4">
+            <h3 class="disc-intake-title">What's broken?</h3>
+            <p class="disc-intake-subtitle">What is your main pain point?</p>
+            <div class="disc-intake-cards">
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="My CRM is a mess">
+                <span class="disc-intake-card-label">My CRM is a mess</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="We need more sales meetings">
+                <span class="disc-intake-card-label">We need more sales meetings</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="We can't make data-driven decisions">
+                <span class="disc-intake-card-label">We can't make data-driven decisions</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="We want to leverage AI and Automations">
+                <span class="disc-intake-card-label">We want to leverage AI & Automations</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="Other">
+                <span class="disc-intake-card-label">Other</span>
+              </button>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-prev" data-action="prev" data-step="4">← Back</button>
+              <button type="button" class="disc-intake-btn-next" data-action="submit" disabled>Pick your slot →</button>
+            </div>
+          </div>
+        </div>
+        <div class="disc-intake-cal-reveal" style="display:none">
+          <div class="disc-intake-cal-msg">
+            <div class="disc-intake-cal-msg-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <strong>Got it, <span class="disc-intake-calname"></span>!</strong>
+              <p>Now pick the time that works for you.</p>
+            </div>
+          </div>
+          <div class="disc-intake-cal-wrap"></div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1907,5 +2057,86 @@ setLang(currentLang);
 })();
 </script>
 
+<script>
+(function(){
+  var pct=[25,50,75,100];
+  function initIntake(w){
+    var sel={};
+    var card=w.querySelector('.disc-intake');
+    var calReveal=w.querySelector('.disc-intake-cal-reveal');
+    function $f(name){return w.querySelector('[data-field="'+name+'"]');}
+    function showStep(n){
+      w.querySelectorAll('.disc-intake-step').forEach(function(s){s.classList.remove('is-active');});
+      w.querySelector('.disc-intake-step[data-step="'+n+'"]').classList.add('is-active');
+      w.querySelector('.disc-intake-stepnum').textContent=n;
+      w.querySelector('.disc-intake-progress-fill').style.width=pct[n-1]+'%';
+    }
+    w.querySelectorAll('.disc-intake-card').forEach(function(c){
+      c.addEventListener('click',function(){
+        var g=this.dataset.group;
+        w.querySelectorAll('.disc-intake-card[data-group="'+g+'"]').forEach(function(x){x.classList.remove('is-selected');});
+        this.classList.add('is-selected');
+        sel[g]=this.dataset.value;
+        var nb=this.closest('.disc-intake-step').querySelector('.disc-intake-btn-next');
+        if(nb) nb.disabled=false;
+      });
+    });
+    w.querySelectorAll('.disc-intake-input').forEach(function(inp){
+      inp.addEventListener('input',function(){this.classList.remove('is-error');});
+    });
+    w.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-action]');
+      if(!btn) return;
+      var action=btn.dataset.action;
+      var step=parseInt(btn.dataset.step)||0;
+      if(action==='next'){
+        if(step===1){
+          var nm=$f('full-name').value.trim();
+          var em=$f('email').value.trim();
+          if(!nm){$f('full-name').classList.add('is-error');$f('full-name').focus();return;}
+          if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$f('email').classList.add('is-error');$f('email').focus();return;}
+        }
+        if(step===2){
+          var ind=$f('industry').value.trim();
+          var rl=$f('role').value.trim();
+          if(!ind){$f('industry').classList.add('is-error');$f('industry').focus();return;}
+          if(!rl){$f('role').classList.add('is-error');$f('role').focus();return;}
+        }
+        showStep(step+1);
+      }
+      if(action==='prev') showStep(step-1);
+      if(action==='submit'){
+        var name=$f('full-name').value.trim();
+        var email=$f('email').value.trim();
+        fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+          body:new URLSearchParams({'form-name':'discovery-intake','full-name':name,'email':email,
+            'linkedin':$f('linkedin').value.trim(),'industry':$f('industry').value.trim(),
+            'role':$f('role').value.trim(),'growth-stage':sel.stage||'','pain-point':sel.pain||''
+          }).toString()
+        }).catch(function(){});
+        card.style.display='none';
+        calReveal.style.display='flex';
+        w.querySelector('.disc-intake-calname').textContent=name.split(' ')[0];
+        var wrap=w.querySelector('.disc-intake-cal-wrap');
+        var div=document.createElement('div');
+        div.className='calendly-inline-widget';
+        div.dataset.url='https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad&name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email);
+        div.style.cssText='min-width:280px;height:680px;';
+        wrap.appendChild(div);
+        if(!window._calLoaded){
+          window._calLoaded=true;
+          var sc=document.createElement('script');
+          sc.src='https://assets.calendly.com/assets/external/widget.js';
+          sc.async=true;
+          document.body.appendChild(sc);
+        } else if(window.Calendly){
+          window.Calendly.initInlineWidgets();
+        }
+      }
+    });
+  }
+  document.querySelectorAll('.disc-intake-instance').forEach(function(w){initIntake(w);});
+})();
+</script>
 </body>
 </html>
