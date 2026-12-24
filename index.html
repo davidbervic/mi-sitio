@@ -639,6 +639,10 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 .disc-intake-cal-msg-icon{width:28px;height:28px;background:var(--nx-pink);border-radius:50%;border:1.5px solid var(--nx-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .disc-intake-cal-msg p{font:400 13px/1.4 var(--nx-font-text)}
 .disc-intake-cal-msg strong{font:700 13px/1 var(--nx-font-display);display:block;margin-bottom:3px}
+/* Final CTA — 2-col layout */
+#mv-final-cta .disc-book-inner{flex-direction:row;align-items:center;gap:clamp(32px,5vw,80px);max-width:1100px}
+#mv-final-cta .disc-book-head{text-align:left;align-items:flex-start;flex:1;min-width:0}
+@media(max-width:860px){#mv-final-cta .disc-book-inner{flex-direction:column}#mv-final-cta .disc-book-head{text-align:center;align-items:center}}
 /* Blog preview — same design system as blog.html */
 #mv-blog .mv-inner{display:flex;flex-direction:column;gap:48px}
 .hblog-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
@@ -1310,7 +1314,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h2>Book your Revenue Diagnostic</h2>
       <p>30 minutes. Free. You pick the time that works.</p>
     </div>
-    <div style="width:100%;max-width:620px">
+    <div style="flex:1;min-width:0;max-width:580px">
       <div class="disc-intake-instance">
         <div class="disc-intake">
           <div class="disc-intake-top">
