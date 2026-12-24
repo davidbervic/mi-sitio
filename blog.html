@@ -201,10 +201,28 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 .blog-content{background:#fff;padding:clamp(52px,7vw,88px) clamp(16px,4vw,44px) clamp(64px,9vw,112px)}
 .blog-content-inner{max-width:1200px;margin:0 auto}
 
+/* Featured layout: card + sidebar */
+.featured-layout{display:grid;grid-template-columns:1fr 300px;gap:28px;align-items:stretch;margin-bottom:52px}
+@media(max-width:900px){.featured-layout{grid-template-columns:1fr}}
+
 /* Featured post */
-.post-featured{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-lg);box-shadow:var(--nx-drop-lg);overflow:hidden;background:#fff;margin-bottom:52px;transition:transform .12s ease,box-shadow .12s ease}
-.post-featured:hover{transform:translate(-3px,-3px);box-shadow:20px 16px 0 #000}
-.featured-thumb{position:relative;overflow:hidden;min-height:320px;display:flex;align-items:center;justify-content:center}
+.post-featured{display:flex;flex-direction:column;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-md);overflow:hidden;background:#fff;margin-bottom:0;transition:transform .12s ease,box-shadow .12s ease}
+.post-featured:hover{transform:translate(-3px,-3px);box-shadow:16px 12px 0 #000}
+.featured-thumb{position:relative;overflow:hidden;flex:1;min-height:180px;display:flex;align-items:center;justify-content:center}
+
+/* Latest sidebar */
+.latest-sidebar{background:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);overflow:hidden;display:flex;flex-direction:column}
+.latest-sidebar .latest-item:last-child{flex:1}
+.latest-sidebar-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid var(--nx-ink);background:var(--nx-blue)}
+.latest-sidebar-title{font:800 15px/1 var(--nx-font-display);letter-spacing:.06em;text-transform:uppercase;color:#fff;margin:0}
+.latest-sidebar-cta{font:700 11px/1 var(--nx-font-text);color:#fff;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:4px;opacity:.85}
+.latest-sidebar-cta:hover{opacity:1}
+.latest-item{display:block;padding:14px 20px;border-bottom:1.5px solid rgba(0,0,0,.08);text-decoration:none;transition:background .1s}
+.latest-item:last-child{border-bottom:none}
+.latest-item:hover{background:#f7f7f7}
+.latest-item-tag{display:inline-flex;align-items:center;border-radius:var(--nx-radius-pill);padding:3px 10px;font:800 9px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;border:1.5px solid var(--nx-ink);margin-bottom:7px}
+.latest-item-title{font:700 13px/1.35 var(--nx-font-text);color:var(--nx-navy);margin:0 0 5px}
+.latest-item-date{font:400 11px/1 var(--nx-font-text);color:var(--nx-ink-muted)}
 .featured-pattern{width:100%;height:100%;position:absolute;inset:0;opacity:.12}
 .featured-label{position:absolute;top:20px;left:20px;background:var(--nx-yellow);color:var(--nx-ink);border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:5px 14px;font:800 11px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--nx-drop-sm)}
 .featured-icon{position:relative;z-index:1;opacity:.18}
@@ -218,7 +236,7 @@ footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px
 .featured-cta{display:inline-flex;align-items:center;gap:8px;background:var(--nx-pink);color:#fff;border-radius:var(--nx-radius-sm);padding:12px 20px;font:800 13px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);align-self:flex-start;margin-top:4px;transition:transform .08s ease,box-shadow .08s ease}
 .featured-cta:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
 .featured-cta:active{transform:translate(3px,3px);box-shadow:none}
-@media(max-width:860px){.post-featured{grid-template-columns:1fr}.featured-thumb{min-height:200px}}
+@media(max-width:900px){.featured-thumb{height:160px}}
 
 /* Posts grid */
 .posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
@@ -358,7 +376,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
 
-    <!-- Featured article -->
+    <!-- Featured article + sidebar -->
     <div id="featuredWrap"></div>
 
     <!-- Posts grid -->
@@ -507,11 +525,13 @@ function renderFeatured(a){
   if(!a)return '';
   var bg=catBg(a.category);
   var col=catAccent(a.category);
+  var imgSrc = a.cover_image || 'images/blog-'+a.slug+'.webp';
+  var thumbContent = '<img src="'+imgSrc+'" alt="'+a.title+'" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display=\'none\';this.nextSibling&&(this.nextSibling.style.display=\'flex\')" /><div style="display:none;width:100%;height:100%;align-items:center;justify-content:center">'+thumbIcon(a.category,80)+'</div>';
   return '<article class="post-featured" data-category="'+a.category+'">'+
     '<a href="blog/'+a.slug+'.html" style="display:contents">'+
     '<div class="featured-thumb" style="background:'+bg+'">'+
       '<span class="featured-label">Latest</span>'+
-      thumbIcon(a.category,80)+
+      thumbContent+
     '</div>'+
     '<div class="featured-body">'+
       '<span class="post-tag" style="background:'+col+'">'+a.category+'</span>'+
@@ -536,15 +556,16 @@ function renderFeatured(a){
 function renderCard(a){
   var bg=catBg(a.category);
   var col=catAccent(a.category);
+  var cImgSrc = a.cover_image || 'images/blog-'+a.slug+'.webp';
+  var cardThumb = '<img src="'+cImgSrc+'" alt="'+a.title+'" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display=\'none\'" />'
+    +'<span class="post-tag" style="background:'+col+';position:absolute;bottom:10px;left:10px;z-index:1">'+a.category+'</span>';
   return '<article class="post-card reveal" data-category="'+a.category+'">'+
     '<a href="blog/'+a.slug+'.html" class="post-card-link">'+
-    '<div class="post-thumb" style="background:'+bg+'">'+
-      thumbIcon(a.category,36)+
-      '<span class="post-tag" style="background:'+col+'">'+a.category+'</span>'+
+    '<div class="post-thumb" style="background:'+bg+';position:relative;overflow:hidden">'+
+      cardThumb+
     '</div>'+
     '<div class="post-body">'+
       '<h2 class="post-title">'+a.title+'</h2>'+
-      '<p class="post-excerpt">'+a.excerpt+'</p>'+
       '<div class="post-meta">'+
         '<span>'+fmtDate(a.date_published)+'</span>'+
         '<span class="post-meta-sep">·</span>'+
@@ -584,6 +605,24 @@ function updateFilterCount(){
   countEl.textContent = n + ' ' + label + (n===1?'article':'articles');
 }
 
+function renderSidebar(articles){
+  var items = articles.slice(0,6).map(function(a){
+    var col = catAccent(a.category);
+    return '<a href="blog/'+a.slug+'.html" class="latest-item">'+
+      '<div class="latest-item-tag" style="background:'+col+';color:#fff">'+a.category+'</div>'+
+      '<div class="latest-item-title">'+a.title+'</div>'+
+      '<div class="latest-item-date">'+fmtDate(a.date_published)+'</div>'+
+    '</a>';
+  }).join('');
+  return '<aside class="latest-sidebar">'+
+    '<div class="latest-sidebar-head">'+
+      '<span class="latest-sidebar-title">The Latest</span>'+
+      '<a href="#" onclick="window.scrollTo({top:document.getElementById(\'postsGrid\').offsetTop-80,behavior:\'smooth\'});return false" class="latest-sidebar-cta">All articles →</a>'+
+    '</div>'+
+    items+
+  '</aside>';
+}
+
 function renderAll(){
   var featured = document.getElementById('featuredWrap');
   var grid = document.getElementById('postsGrid');
@@ -603,7 +642,8 @@ function renderAll(){
       empty.classList.remove('show');
       var showFeatured = activeCategory==='all' && !searchQuery;
       if(showFeatured){
-        featured.innerHTML = renderFeatured(filtered[0]);
+        var sidebarArticles = allArticles.filter(function(a){return a.slug !== filtered[0].slug}).slice(0,6);
+        featured.innerHTML = '<div class="featured-layout">'+renderFeatured(filtered[0])+renderSidebar(sidebarArticles)+'</div>';
         grid.innerHTML = filtered.slice(1).map(renderCard).join('');
       } else {
         featured.innerHTML='';
