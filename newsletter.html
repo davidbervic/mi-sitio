@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5GWJM2P9');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muvap Newsletter · Weekly RevOps tactics for B2B teams</title>
+<meta name="description" content="One email per week. CRM fixes, outbound plays and automation ideas your revenue team can actually use.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muvap">
+<meta property="og:title" content="Muvap Newsletter · Weekly RevOps tactics for B2B teams">
+<meta property="og:description" content="One email per week. CRM fixes, outbound plays and automation ideas your revenue team can actually use.">
+<meta property="og:url" content="https://davidbervic.com/newsletter.html">
+<meta property="og:image" content="https://davidbervic.com/images/og-default.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muvap Newsletter · Weekly RevOps tactics for B2B teams">
+<meta name="twitter:description" content="One email per week. CRM fixes, outbound plays and automation ideas your revenue team can actually use.">
+<meta name="twitter:image" content="https://davidbervic.com/images/og-default.webp">
+<meta name="theme-color" content="#0474fc">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --nx-ink:#000000; --nx-ink-soft:#555555;
+    --nx-paper:#ffffff; --nx-paper-dim:#fcfcfc;
+    --nx-blue:#0474fc;
+    --nx-cyan:#00eeff; --nx-pink:#fa4aad;
+    --nx-yellow:#ffe100; --nx-navy:#16145b;
+    --nx-grid-line:rgba(255,255,255,.07); --nx-grid-cell:120px; --nx-grid-width:1px;
+    --nx-radius-sm:8px; --nx-radius-md:14px; --nx-radius-lg:20px; --nx-radius-xl:28px; --nx-radius-pill:999px;
+    --nx-drop-sm:3px 3px 0 #000; --nx-drop-md:6px 6px 0 #000; --nx-drop-lg:16px 12px 0 #000;
+    --nx-font-display:"Archivo Expanded","Archivo",'Helvetica Neue',Arial,sans-serif;
+    --nx-font-text:'Archivo','Helvetica Neue',Arial,sans-serif;
+    --nx-track-display:-.01em; --nx-track-label:.10em;
+    --mv-font-display:var(--nx-font-display);
+    --mv-font-text:var(--nx-font-text);
+    --mv-shadow-sm:var(--nx-drop-sm); --mv-shadow-md:var(--nx-drop-md);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:var(--nx-font-text);color:var(--nx-ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  button{font:inherit;border:none;background:none;cursor:pointer}
+
+  @font-face{font-family:"Archivo Expanded";src:url('fonts/ArchivoExpanded.woff2') format('woff2');font-weight:400 900;font-display:swap}
+
+  .nx-grid-bg{
+    background-color:var(--nx-blue);
+    background-image:linear-gradient(rgba(255,255,255,.07) var(--nx-grid-width),transparent var(--nx-grid-width)),
+                      linear-gradient(90deg,rgba(255,255,255,.07) var(--nx-grid-width),transparent var(--nx-grid-width));
+    background-size:var(--nx-grid-cell) var(--nx-grid-cell);
+  }
+
+  /* ---- nav ---- */
+  .top-band{padding:0 clamp(16px,4vw,44px)}
+  .site-nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);height:70px;margin-left:calc(-1 * clamp(16px,4vw,44px));margin-right:calc(-1 * clamp(16px,4vw,44px));display:flex;align-items:center;gap:8px;padding:0 clamp(16px,3vw,36px)}
+  .logo{display:flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none}
+  .logo img{height:44px !important;width:auto}
+  .nav-right{flex:1;display:flex;align-items:center;justify-content:space-between;margin-left:24px}
+  .nav-burger{display:none;cursor:pointer;background:none;border:none;padding:6px;flex-direction:column;gap:5px;flex-shrink:0}
+  .nav-burger span{display:block;width:20px;height:2px;background:#111827;border-radius:1px;transition:transform .2s,opacity .2s}
+  .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav-burger.open span:nth-child(2){opacity:0}
+  .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .nav-links{display:flex;align-items:center;gap:2px;background:rgba(235,235,255,.5);border-radius:999px;padding:3px}
+  .nav-link{font:500 15px/1 var(--nx-font-text);color:#111827;padding:9px 18px;border-radius:999px;transition:color .12s,background .12s;text-decoration:none;white-space:nowrap}
+  .nav-link:hover{background:#ebebff}
+  .nav-link.is-current{color:#fff;font-weight:700;background:#0f1117}
+  .resources-wrap{position:relative;padding-bottom:14px;margin-bottom:-14px}
+  .resources-menu{position:absolute;top:100%;left:0;background:#fff;border:1.5px solid #000;border-radius:14px;box-shadow:var(--nx-drop-sm);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:170px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease;pointer-events:none;z-index:20}
+  .resources-wrap:hover .resources-menu,.resources-wrap:focus-within .resources-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+  .resources-menu a{display:block;white-space:nowrap;padding:9px 10px;border-radius:8px;font:700 14px/1.2 var(--nx-font-text);color:#000;text-decoration:none}
+  .resources-menu a:hover{background:#f4f4f4}
+  .btn-pink{border-radius:12px;font:800 14px/1 var(--nx-font-display);letter-spacing:var(--nx-track-display);padding:12px 20px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--nx-pink);color:#fff;border:2px solid #000;box-shadow:var(--nx-drop-sm)}
+  @media(max-width:860px){
+    .nav-right{flex:0 0 auto;margin-left:auto;gap:12px}
+    .nav-cta{display:none}
+    .nav-burger{display:flex}
+    .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#0f1117;border-bottom:1px solid rgba(255,255,255,.1);flex-direction:column;padding:8px;z-index:199;border-radius:0}
+    .site-nav.nav-open .nav-links{display:flex}
+    .nav-link{padding:10px 14px;font-size:14px;border-radius:10px;color:rgba(255,255,255,.85)}
+    .nav-link:hover{color:#fff;background:rgba(255,255,255,.1)}
+    .resources-wrap{padding-bottom:0;margin-bottom:0}
+    .resources-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;background:transparent;padding:0 0 4px 14px;pointer-events:auto}
+    .resources-menu a{color:rgba(255,255,255,.75)}
+    .resources-menu a:hover{background:rgba(255,255,255,.1)}
+    .logo img{height:40px !important}
+    .site-nav{gap:10px}
+  }
+
+  /* ---- shared section helpers ---- */
+  .mv-sec{padding:clamp(72px,9vw,128px) clamp(48px,7vw,120px)}
+  .mv-inner{max-width:1400px;margin:0 auto}
+  .mv-bg-blue{background:#16145b;background-image:linear-gradient(rgba(255,255,255,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.10) 1px,transparent 1px);background-size:120px 120px;color:#fff}
+  .mv-chip{display:inline-flex;align-items:center;text-transform:uppercase;letter-spacing:.1em;padding:6px 20px;border:3px solid #000;border-radius:999px;background:#fa4aad;color:#fff;font-family:var(--mv-font-display);font-weight:800;font-size:13px;box-shadow:var(--mv-shadow-sm);align-self:flex-start}
+  .mv-btn-primary{display:inline-block;background:#fa4aad;border:3px solid #000;box-shadow:var(--mv-shadow-sm);padding:14px 28px;font-family:var(--mv-font-display);font-size:16px;font-weight:800;color:#fff;text-decoration:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+  .mv-btn-primary:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #000;color:#fff}
+  .mv-btn-primary:active{transform:translate(3px,3px);box-shadow:none}
+  mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+  /* ---- hero ---- */
+  #nw-hero{padding:clamp(80px,11vw,128px) 0}
+  #nw-hero .mv-inner{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:640px;margin:0 auto}
+  .nw-newsletter-name{margin:0 0 24px;font:400 20px/1 'Press Start 2P',monospace;color:#fff;letter-spacing:.02em}
+  #nw-hero h1{margin:0;font-family:var(--mv-font-display);font-size:clamp(32px,4.5vw,56px);line-height:1.12;font-weight:900;letter-spacing:-.03em;color:#fff;max-width:600px}
+  #nw-hero .hero-cta-wrap{margin-top:48px;display:flex;flex-direction:column;align-items:center;width:100%}
+  .nw-subscribe-form{display:flex;width:100%;max-width:480px;border:3px solid #000;border-radius:var(--nx-radius-sm);overflow:hidden;box-shadow:5px 5px 0 #000}
+  .nw-email-input{flex:1;min-width:0;padding:17px 20px;border:none;outline:none;font:400 16px/1 var(--nx-font-text);color:var(--nx-ink);background:#fff}
+  .nw-email-input::placeholder{color:#aaa}
+  .nw-subscribe-btn{flex-shrink:0;padding:17px 28px;background:var(--nx-pink);border:none;border-left:3px solid #000;font:800 13px/1 var(--nx-font-display);letter-spacing:.06em;text-transform:uppercase;color:#fff;cursor:pointer;transition:background .15s;white-space:nowrap}
+  .nw-subscribe-btn:hover{background:#e0348e}
+  .nw-sep{width:100%;max-width:480px;height:1px;background:#2e2c7a;margin:56px 0 0}
+  .nw-logos-label{font:800 10px/1 var(--nx-font-display);letter-spacing:.14em;text-transform:uppercase;color:#fff;margin:24px 0 20px}
+  .nw-logo-strip{display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap;margin-top:32px}
+  .nw-logo-strip img{height:30px;width:auto;object-fit:contain}
+  .nw-sep2{width:100%;max-width:480px;height:1px;background:#2e2c7a;margin:52px 0 0}
+  .nw-bullets-label{font:700 16px/1 var(--nx-font-display);color:#fff;letter-spacing:-.01em;margin:28px 0 24px}
+  .nw-bullets{list-style:none;display:flex;flex-direction:column;gap:16px;width:100%;max-width:360px;margin:0 auto}
+  .nw-bullets li{display:flex;align-items:center;gap:12px;font:400 16px/1.5 var(--nx-font-text);color:#fff}
+  .nw-bullets li svg{flex-shrink:0}
+  /* preview card */
+  .nw-preview-card{background:#fff;border:3px solid #000;border-radius:var(--nx-radius-md);box-shadow:12px 12px 0 rgba(0,0,0,.35);overflow:hidden;width:100%;max-width:440px;transform:rotate(1.5deg)}
+  .nw-preview-topbar{display:flex;align-items:center;justify-content:space-between;background:#16145b;padding:12px 20px}
+  .nw-preview-badge{font:800 11px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;color:#fa4aad;background:rgba(250,74,173,.15);border:1.5px solid #fa4aad;border-radius:999px;padding:4px 10px}
+  .nw-preview-date{font:400 12px/1 var(--nx-font-text);color:rgba(255,255,255,.5)}
+  .nw-preview-body{padding:24px 24px 20px}
+  .nw-preview-eyebrow{font:800 9px/1 var(--nx-font-display);letter-spacing:.14em;text-transform:uppercase;color:#fa4aad;margin-bottom:10px}
+  .nw-preview-title{font:900 20px/1.15 var(--nx-font-display);color:#16145b;letter-spacing:-.01em;margin-bottom:16px}
+  .nw-preview-divider{height:2px;background:#f0f0f0;margin-bottom:16px}
+  .nw-preview-items{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+  .nw-preview-item{display:flex;align-items:flex-start;gap:12px}
+  .nw-preview-num{font:800 11px/1.6 var(--nx-font-display);color:#fa4aad;flex-shrink:0;min-width:20px}
+  .nw-preview-item p{font:400 13px/1.5 var(--nx-font-text);color:#555;margin:0}
+  .nw-preview-cta{display:inline-block;background:#fa4aad;color:#fff;border:2px solid #000;border-radius:var(--nx-radius-sm);box-shadow:3px 3px 0 #000;padding:10px 18px;font:800 12px/1 var(--nx-font-display);letter-spacing:.04em}
+  @media(max-width:900px){
+    #nw-hero .mv-inner{flex-direction:column}
+    #nw-hero{min-height:auto}
+    #nw-hero .hero-right{display:none}
+  }
+
+  /* ---- recent issues ---- */
+  .nw-dark-zone{background:#16145b;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:120px 120px}
+  .nw-arc-hero{padding:clamp(56px,8vw,96px) clamp(16px,4vw,44px) clamp(40px,5vw,64px)}
+  .nw-arc-hero-inner{max-width:720px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+  .nw-arc-hero-inner h2{font:900 clamp(28px,3.6vw,44px)/1.1 var(--nx-font-display);letter-spacing:-.025em;color:#fff}
+  .nw-arc-hero-inner p{font:400 17px/1.6 var(--nx-font-text);color:#fff;max-width:520px}
+  .eyebrow-pill{display:inline-flex;align-items:center;gap:6px;border-radius:var(--nx-radius-pill);padding:6px 16px;font:800 11px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;color:#fff}
+  .filter-strip{background:rgba(0,0,0,.25);border-top:1px solid rgba(255,255,255,.1);border-bottom:1px solid rgba(255,255,255,.1);padding:0 clamp(16px,4vw,44px)}
+  .filter-top{max-width:1200px;margin:0 auto;padding:16px 0;display:flex;flex-direction:column;gap:12px}
+  .cat-pills{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .filter-actions{display:flex;align-items:center;gap:12px}
+  .filter-count{font:700 11px/1 var(--nx-font-display);color:#fff;white-space:nowrap;letter-spacing:.06em;text-transform:uppercase;margin-right:auto}
+  .cat-pill{flex-shrink:0;cursor:pointer;background:#fff;border:2px solid #000;border-radius:var(--nx-radius-pill);padding:8px 14px;font:800 11px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;color:#000;box-shadow:var(--nx-drop-sm);transition:transform .08s,box-shadow .08s,background .12s,color .12s;display:inline-flex;align-items:center;gap:6px;user-select:none;white-space:nowrap}
+  .cat-pill:hover{transform:translate(-1px,-1px);box-shadow:var(--nx-drop-md)}
+  .cat-pill.active{background:var(--cat-acc,var(--nx-pink));color:#fff;border-color:#000;transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+  .cat-count{font:700 10px/1.4 var(--nx-font-text);background:rgba(0,0,0,.12);border-radius:999px;padding:1px 7px;min-width:18px;text-align:center}
+  .cat-pill.active .cat-count{background:rgba(255,255,255,.25)}
+  .pill-x{display:none;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px;line-height:1;font-style:normal;cursor:pointer;flex-shrink:0}
+  .cat-pill.active .pill-x{display:inline-flex}
+  .blog-search-wrap{position:relative;flex:1;max-width:360px}
+  .blog-search{width:100%;padding:8px 12px 8px 34px;border:2px solid #000;border-radius:var(--nx-radius-sm);font:400 13px/1 var(--nx-font-text);color:#000;background:#fff;outline:none;transition:box-shadow .15s;box-shadow:var(--nx-drop-sm)}
+  .blog-search:focus{box-shadow:var(--nx-drop-md)}
+  .blog-search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;color:#000}
+  .blog-content{background:transparent;padding:clamp(52px,7vw,88px) clamp(16px,4vw,44px) clamp(64px,9vw,112px)}
+  .blog-content-inner{max-width:1200px;margin:0 auto}
+  .post-featured{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-lg);box-shadow:var(--nx-drop-lg);overflow:hidden;background:#fff;margin-bottom:52px;transition:transform .12s,box-shadow .12s}
+  .post-featured:hover{transform:translate(-3px,-3px);box-shadow:20px 16px 0 #000}
+  .featured-thumb{position:relative;overflow:hidden;min-height:320px;display:flex;align-items:center;justify-content:center}
+  .featured-label{position:absolute;top:20px;left:20px;background:var(--nx-yellow);color:var(--nx-ink);border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:5px 14px;font:800 11px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;box-shadow:var(--nx-drop-sm)}
+  .post-tag{display:inline-flex;align-items:center;width:fit-content;background:var(--nx-pink);color:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:4px 12px;font:800 10px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;box-shadow:2px 2px 0 #000}
+  .featured-body{padding:clamp(32px,4vw,52px);display:flex;flex-direction:column;gap:20px;justify-content:center}
+  .featured-title{color:var(--nx-navy);font:900 clamp(24px,2.8vw,36px)/1.08 var(--nx-font-display);letter-spacing:-.01em}
+  .featured-excerpt{color:var(--nx-navy);font:400 17px/1.65 var(--nx-font-text)}
+  .featured-cta{display:inline-flex;align-items:center;gap:8px;background:var(--nx-pink);color:#fff;border-radius:var(--nx-radius-sm);padding:12px 20px;font:800 13px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);align-self:flex-start;transition:transform .08s,box-shadow .08s}
+  .featured-cta:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+  .posts-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .post-card{border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);overflow:hidden;background:#fff;transition:transform .12s,box-shadow .12s;display:flex;flex-direction:column}
+  .post-card:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+  .post-card-link{display:flex;flex-direction:column;flex:1;color:inherit}
+  .post-thumb{width:100%;aspect-ratio:16/9;flex:0 0 auto;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .post-thumb .post-tag{position:absolute;bottom:12px;left:12px}
+  .post-thumb-icon{opacity:.18;position:relative;z-index:1}
+  .post-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .post-title{color:var(--nx-navy);font:800 clamp(15px,1.4vw,18px)/1.3 var(--nx-font-display);letter-spacing:-.01em}
+  .post-excerpt{color:var(--nx-ink);font:400 15px/1.6 var(--nx-font-text);flex:1}
+  .post-meta{margin-top:auto;padding-top:14px;border-top:1.5px solid rgba(0,0,0,.1);display:flex;align-items:center;gap:6px;color:var(--nx-ink);font:400 12px/1 var(--nx-font-text)}
+  .post-meta-sep{color:var(--nx-ink)}
+  .empty-state{text-align:center;padding:72px 24px;display:none;flex-direction:column;align-items:center;gap:16px}
+  .empty-state.show{display:flex}
+  .empty-icon{width:64px;height:64px;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);display:flex;align-items:center;justify-content:center}
+  .empty-state h3{font:800 20px/1.2 var(--nx-font-display);color:var(--nx-ink)}
+  .reset-btn{background:var(--nx-pink);color:#fff;border:2px solid #000;border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:10px 20px;font:800 13px/1 var(--nx-font-display);cursor:pointer}
+  #nwFeaturedWrap,#nwPostsGrid{transition:opacity .18s,transform .18s}
+  #nwFeaturedWrap.filtering,#nwPostsGrid.filtering{opacity:0;transform:translateY(8px)}
+  @media(max-width:860px){.post-featured{grid-template-columns:1fr}.featured-thumb{min-height:200px}}
+  @media(max-width:900px){.posts-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.posts-grid{grid-template-columns:1fr}}
+
+  /* ---- why subscribe ---- */
+  .nw-why-bg{background:#fff;background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:120px 120px}
+  .nw-why-inner{display:grid;grid-template-columns:1fr 1fr;gap:clamp(48px,7vw,96px);align-items:start}
+  .nw-why-left{display:flex;flex-direction:column;gap:24px}
+  .nw-why-h2{font:900 clamp(28px,3vw,40px)/1.1 var(--nx-font-display);letter-spacing:-.02em;color:var(--nx-navy)}
+  .nw-why-desc{font:400 17px/1.6 var(--nx-font-text);color:var(--nx-ink)}
+  .nw-why-right{display:flex;flex-direction:column;gap:20px}
+  .nw-reason-card{display:flex;align-items:flex-start;gap:18px;background:#fff;border:2px solid #000;border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:24px;transition:transform .15s,box-shadow .15s}
+  .nw-reason-card:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+  .nw-reason-icon{flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--nx-pink);border:2px solid #000;border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm)}
+  .nw-reason-icon svg{color:#fff}
+  .nw-reason-icon svg path,.nw-reason-icon svg circle{stroke:#fff}
+  .nw-reason-title{font:800 16px/1.2 var(--nx-font-display);color:var(--nx-navy);margin-bottom:6px}
+  .nw-reason-desc{font:400 14px/1.6 var(--nx-font-text);color:var(--nx-ink)}
+  @media(max-width:860px){
+    .nw-why-inner{grid-template-columns:1fr}
+    .nw-why-left{position:static}
+  }
+
+  /* ---- footer ---- */
+  footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px) 32px}
+  .footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.14)}
+  .footer-brand p{margin:10px 0 0;max-width:280px;color:rgba(255,255,255,.6);font:400 14px/1.6 var(--nx-font-text)}
+  .footer-socials{display:flex;align-items:center;gap:10px;margin-top:14px}
+  .footer-socials a{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border-radius:10px;color:#fff}
+  .footer-col{display:flex;flex-direction:column;gap:12px}
+  .footer-col-label{font:800 11px/1 var(--nx-font-display);letter-spacing:var(--nx-track-label);color:rgba(255,255,255,.45);text-transform:uppercase}
+  .footer-col a{color:rgba(255,255,255,.85);font:400 14px/1 var(--nx-font-text)}
+  .footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .footer-bottom span{color:rgba(255,255,255,.45);font:400 13px/1 var(--nx-font-text)}
+  @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}footer{padding-bottom:32px}}
+  @media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GWJM2P9"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="nx-grid-bg top-band">
+  <nav class="site-nav">
+    <a href="index.html" class="logo">
+      <img src="images/muvap-logo.webp" alt="Muvap" style="height:72px;width:auto;display:block">
+    </a>
+    <div class="nav-right">
+      <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="resources-wrap">
+          <a class="nav-link" href="blog.html" style="display:inline-flex;align-items:center;gap:4px">Resources<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="resources-menu">
+            <a href="blog.html">Blog</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="newsletter.html" class="is-current">Newsletter</a>
+            <a href="https://muvap.davidbervic.com" target="_blank" rel="noopener">Courses</a>
+          </div>
+        </div>
+      </div>
+      <a href="discovery.html" class="btn-pink nav-cta">Free Revenue Diagnostic<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </nav>
+  <script>(function(){var b=document.querySelector(".nav-burger"),n=document.querySelector(".site-nav");if(!b||!n)return;function close(){n.classList.remove("nav-open");b.classList.remove("open")}b.addEventListener("click",function(e){e.stopPropagation();var open=n.classList.toggle("nav-open");b.classList.toggle("open",open)});document.addEventListener("click",function(e){if(!n.contains(e.target))close()})})();</script>
+</div>
+
+<main>
+
+<!-- 1. HERO -->
+<section id="nw-hero" class="mv-sec mv-bg-blue">
+  <div class="mv-inner">
+    <div class="hero-left">
+      <p class="nw-newsletter-name">The RevOps Theorem</p>
+      <h1>Get the systems, experiments, and news shaping the <mark class="mv-hl">future of revenue.</mark></h1>
+      <div class="nw-logo-strip">
+        <img src="images/logo-hubspot.webp" alt="HubSpot">
+        <img src="images/logo-clay.webp" alt="Clay">
+        <img src="images/logo-n8n.webp" alt="n8n">
+        <img src="images/logo-apollo.webp" alt="Apollo">
+        <img src="images/logo-salesforce.webp" alt="Salesforce">
+        <img src="images/logo-smartlead.webp" alt="Smartlead">
+      </div>
+      <div class="hero-cta-wrap">
+        <form class="nw-subscribe-form" onsubmit="return false">
+          <input type="email" placeholder="Your work email" class="nw-email-input" required>
+          <button type="submit" class="nw-subscribe-btn">Subscribe →</button>
+        </form>
+      </div>
+      <p class="nw-bullets-label">Twice a week you will get:</p>
+      <ul class="nw-bullets">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fa4aad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          The latest news about RevOps tech.
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fa4aad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Cutting-edge workflows from GTM Engineers.
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="#fa4aad" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Tutorials to implement in your projects.
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2. WHY SUBSCRIBE -->
+<section id="nw-why" class="mv-sec nw-why-bg">
+  <div class="mv-inner nw-why-inner">
+    <div class="nw-why-left">
+      <div class="mv-chip">★ Why subscribe</div>
+      <h2 class="nw-why-h2">The newsletter that treats you like an operator, not a reader.</h2>
+      <p class="nw-why-desc">Most RevOps content is surface-level. The RevOps Theorem goes deeper: real systems, actual workflows, and experiments worth running in your own stack.</p>
+    </div>
+    <div class="nw-why-right">
+      <div class="nw-reason-card">
+        <div class="nw-reason-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h3 class="nw-reason-title">Actionable, not theoretical</h3>
+          <p class="nw-reason-desc">Every issue ships with something you can test, deploy, or steal in your pipeline by Friday.</p>
+        </div>
+      </div>
+      <div class="nw-reason-card">
+        <div class="nw-reason-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="#000" stroke-width="2.5"/><path d="M12 6v6l4 2" stroke="#000" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <h3 class="nw-reason-title">Twice a week, no fluff</h3>
+          <p class="nw-reason-desc">Short, dense, and worth the two minutes. No sponsored content, no filler, no AI-generated summaries.</p>
+        </div>
+      </div>
+      <div class="nw-reason-card">
+        <div class="nw-reason-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h3 class="nw-reason-title">Built by a GTM practitioner</h3>
+          <p class="nw-reason-desc">David Berrocal runs RevOps engagements daily. What you read is what actually works in the field.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. RECENT ISSUES (dark zone) -->
+<div class="nw-dark-zone">
+<section class="nw-arc-hero">
+  <div class="nw-arc-hero-inner">
+    <span class="eyebrow-pill" style="background:var(--nx-pink)">★ Recent issues</span>
+    <h2>What you've been missing</h2>
+    <p>Browse the archive. Each issue ships with a system, a workflow, or an experiment worth running in your own stack.</p>
+  </div>
+</section>
+
+<!-- 3b. FILTER STRIP -->
+<div class="filter-strip">
+  <div class="filter-top">
+    <div class="cat-pills" id="nwCatPills"></div>
+    <div class="filter-actions">
+      <span class="filter-count" id="nwFilterCount"></span>
+      <div class="blog-search-wrap">
+        <svg class="blog-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input class="blog-search" type="search" placeholder="Search issues" aria-label="Search issues" id="nwSearchInput">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3c. ISSUES GRID -->
+<section class="blog-content">
+  <div class="blog-content-inner">
+    <div id="nwFeaturedWrap"></div>
+    <div id="nwPostsGrid" class="posts-grid"></div>
+    <div class="empty-state" id="nwEmptyState">
+      <div class="empty-icon">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <h3>No issues found</h3>
+      <p>Try a different category or clear the search.</p>
+      <button class="reset-btn" id="nwResetBtn">Clear filters</button>
+    </div>
+  </div>
+</section>
+</div><!-- /nw-dark-zone -->
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <img src="images/muvap-logo.webp" alt="Muvap" style="height:34px;width:auto;display:block">
+      </a>
+      <p>For sales and marketing teams tired of losing deals to broken processes.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/david-berrocal-vic/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.7 8.65 23 11.1 23 14.8V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H11V9z"/></svg>
+        </a>
+        <a href="https://wa.me/51981785475" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Site</span>
+      <a href="index.html">Home</a>
+      <a href="index.html#programs">Services</a>
+      <a href="discovery.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Resources</span>
+      <a href="blog.html">Blog</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="newsletter.html">Newsletter</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Get started</span>
+      <a href="discovery.html">Free Revenue Diagnostic</a>
+      <a href="https://muvap.davidbervic.com" target="_blank" rel="noopener">Courses</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Muvap. All rights reserved.</span>
+    <span>Built with GTM systems that work.</span>
+  </div>
+</footer>
+
+<script>
+var NW_ISSUES = [
+  {slug:'#',title:'3 HubSpot workflows that close pipeline gaps overnight',category:'CRM',excerpt:'Lead scoring automation, Clay enrichment sync, and rotten deal alerts. All in one issue, all ready to implement.',date_published:'2026-12-24',issue:42},
+  {slug:'#',title:'The outbound sequence that booked 14 meetings in 10 days',category:'Outbound',excerpt:'A Clay + Apollo + Smartlead play, broken down step by step with the exact templates and timings used.',date_published:'2026-12-20',issue:41},
+  {slug:'#',title:'How to build a RevOps tech stack from scratch in 2026',category:'GTM',excerpt:'What to buy first, what to defer, and the one integration most teams skip until it costs them a quarter.',date_published:'2026-12-17',issue:40},
+  {slug:'#',title:'n8n deal stage automation: the workflow your CRM needs',category:'Automation',excerpt:'Connect n8n to HubSpot so deal stages update when meetings are booked or proposals opened. Zero manual updates.',date_published:'2026-12-13',issue:39},
+  {slug:'#',title:'Pipeline health in one dashboard: the HubSpot setup',category:'CRM',excerpt:'Deal velocity, stage conversion rates, and forecast accuracy. One view, built in 20 minutes.',date_published:'2026-12-10',issue:38},
+  {slug:'#',title:'AI email personalization at scale with n8n and Claude',category:'Automation',excerpt:'Pull LinkedIn activity, pass it to Claude, and generate a personalized first line for every prospect in your list.',date_published:'2026-12-06',issue:37}
+];
+var NW_CAT = {
+  'CRM':        {bg:'#d0e6ff',accent:'#0474fc'},
+  'Outbound':   {bg:'#ccfbff',accent:'#00b8cc'},
+  'GTM':        {bg:'#e8e7f8',accent:'#16145b'},
+  'Automation': {bg:'#fed7ed',accent:'#c0007a'}
+};
+function nwBg(c){return(NW_CAT[c]||{bg:'#f0f0f0'}).bg}
+function nwAcc(c){return(NW_CAT[c]||{accent:'#000'}).accent}
+function nwFmtDate(d){var m=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],dt=new Date(d+'T12:00:00Z');return m[dt.getUTCMonth()]+' '+dt.getUTCDate()+', '+dt.getUTCFullYear()}
+function nwThumbIcon(c,size){
+  size=size||48;
+  var paths={CRM:'M4 4h16v16H4z M4 9h16 M9 9v11',Outbound:'M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z',GTM:'M3 3h18v18H3z M3 9h18 M3 15h18 M9 3v18 M15 3v18',Automation:'M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z M12 8v4l3 3'};
+  var col=nwAcc(c);
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="post-thumb-icon"><path d="'+(paths[c]||'M4 4h16v16H4z')+'"/></svg>';
+}
+function nwFeaturedCard(a){
+  return '<article class="post-featured" data-category="'+a.category+'"><a href="'+a.slug+'" style="display:contents">'+
+    '<div class="featured-thumb" style="background:'+nwBg(a.category)+'">'+
+      '<span class="featured-label">Issue #'+a.issue+'</span>'+
+      nwThumbIcon(a.category,80)+
+    '</div>'+
+    '<div class="featured-body">'+
+      '<span class="post-tag" style="background:'+nwAcc(a.category)+'">'+a.category+'</span>'+
+      '<h2 class="featured-title">'+a.title+'</h2>'+
+      '<p class="featured-excerpt">'+a.excerpt+'</p>'+
+      '<div class="post-meta"><span>David Berrocal</span><span class="post-meta-sep">·</span><span>'+nwFmtDate(a.date_published)+'</span></div>'+
+      '<span class="featured-cta">Read issue <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'+
+    '</div></a></article>';
+}
+function nwCard(a){
+  return '<article class="post-card" data-category="'+a.category+'"><a href="'+a.slug+'" class="post-card-link">'+
+    '<div class="post-thumb" style="background:'+nwBg(a.category)+'">'+
+      nwThumbIcon(a.category,36)+
+      '<span class="post-tag" style="background:'+nwAcc(a.category)+'">'+a.category+'</span>'+
+    '</div>'+
+    '<div class="post-body">'+
+      '<p class="post-title">'+a.title+'</p>'+
+      '<p class="post-excerpt">'+a.excerpt+'</p>'+
+      '<div class="post-meta"><span>Issue #'+a.issue+'</span><span class="post-meta-sep">·</span><span>'+nwFmtDate(a.date_published)+'</span></div>'+
+    '</div></a></article>';
+}
+var nwActiveCat='all', nwQuery='';
+function nwFiltered(){
+  return NW_ISSUES.filter(function(a){
+    var catOk=nwActiveCat==='all'||a.category===nwActiveCat;
+    var q=nwQuery.trim().toLowerCase();
+    var searchOk=!q||a.title.toLowerCase().indexOf(q)>-1||a.excerpt.toLowerCase().indexOf(q)>-1||a.category.toLowerCase().indexOf(q)>-1;
+    return catOk&&searchOk;
+  });
+}
+function nwRenderAll(){
+  var fw=document.getElementById('nwFeaturedWrap'),pg=document.getElementById('nwPostsGrid'),es=document.getElementById('nwEmptyState');
+  fw.classList.add('filtering'); pg.classList.add('filtering');
+  setTimeout(function(){
+    var f=nwFiltered();
+    if(!f.length){fw.innerHTML='';pg.innerHTML='';es.classList.add('show');}
+    else{
+      es.classList.remove('show');
+      var showFeat=nwActiveCat==='all'&&!nwQuery;
+      fw.innerHTML=showFeat?nwFeaturedCard(f[0]):'';
+      pg.innerHTML=(showFeat?f.slice(1):f).map(nwCard).join('');
+    }
+    fw.classList.remove('filtering'); pg.classList.remove('filtering');
+    var n=f.length,lbl=nwActiveCat!=='all'?nwActiveCat+' ':'';
+    document.getElementById('nwFilterCount').textContent=n+' '+lbl+(n===1?'issue':'issues');
+  },160);
+}
+function nwBuildFilters(){
+  var cats={};
+  NW_ISSUES.forEach(function(a){cats[a.category]=(cats[a.category]||0)+1});
+  var html='<button class="cat-pill active" data-cat="all">All <span class="cat-count">'+NW_ISSUES.length+'</span></button>';
+  Object.keys(cats).sort().forEach(function(c){
+    html+='<button class="cat-pill" data-cat="'+c+'" style="--cat-acc:'+nwAcc(c)+'">'+c+' <span class="cat-count">'+cats[c]+'</span><i class="pill-x" aria-label="clear">&#xd7;</i></button>';
+  });
+  document.getElementById('nwCatPills').innerHTML=html;
+  document.querySelectorAll('#nwCatPills .cat-pill').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      if(e.target.closest('.pill-x')){e.stopPropagation();nwActiveCat='all';}
+      else{nwActiveCat=btn.dataset.cat;}
+      document.querySelectorAll('#nwCatPills .cat-pill').forEach(function(b){b.classList.toggle('active',b.dataset.cat===nwActiveCat)});
+      nwRenderAll();
+    });
+  });
+}
+document.addEventListener('DOMContentLoaded',function(){
+  nwBuildFilters(); nwRenderAll();
+  document.getElementById('nwSearchInput').addEventListener('input',function(){nwQuery=this.value;nwRenderAll()});
+  var rb=document.getElementById('nwResetBtn');
+  if(rb)rb.addEventListener('click',function(){nwActiveCat='all';nwQuery='';document.getElementById('nwSearchInput').value='';document.querySelectorAll('#nwCatPills .cat-pill').forEach(function(b){b.classList.toggle('active',b.dataset.cat==='all')});nwRenderAll()});
+});
+</script>
+</body>
+</html>
