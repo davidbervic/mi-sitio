@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-5GWJM2P9');</script>
+<!-- End Google Tag Manager -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRM Architecture Service · Muvap</title>
+<meta name="description" content="We rebuild your CRM around the way you sell, with clean data, clear pipeline stages and lead scoring, so no deal slips through the cracks.">
+<link rel="canonical" href="https://davidbervic.com/crm-architecture.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muvap">
+<meta property="og:title" content="CRM Architecture Service · Muvap">
+<meta property="og:description" content="We rebuild your CRM around the way you sell, with clean data, clear pipeline stages and lead scoring, so no deal slips through the cracks.">
+<meta property="og:url" content="https://davidbervic.com/crm-architecture.html">
+<meta property="og:image" content="https://davidbervic.com/images/og-default.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CRM Architecture Service · Muvap">
+<meta name="twitter:description" content="We rebuild your CRM around the way you sell, with clean data, clear pipeline stages and lead scoring, so no deal slips through the cracks.">
+<meta name="twitter:image" content="https://davidbervic.com/images/og-default.webp">
+<meta name="theme-color" content="#0574fd">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Archivo Expanded";src:url('fonts/ArchivoExpanded.woff2') format('woff2');font-weight:400 900;font-display:swap}
+
+:root{
+  --nx-ink:#000000;
+  --nx-paper:#ffffff; --nx-paper-dim:#fcfcfc;
+  --nx-blue:#0474fc;
+  --nx-pink:#fa4aad;
+  --nx-yellow:#ffe100;
+  --nx-cyan:#00eeff;
+  --nx-navy:#16145b;
+  --nx-grid-cell:120px; --nx-grid-width:1px;
+  --nx-radius-sm:8px; --nx-radius-md:14px; --nx-radius-lg:20px; --nx-radius-pill:999px;
+  --nx-drop-sm:3px 3px 0 #000; --nx-drop-md:6px 6px 0 #000; --nx-drop-lg:16px 12px 0 #000;
+  --nx-font-display:"Archivo Expanded","Archivo",'Helvetica Neue',Arial,sans-serif;
+  --nx-font-text:'Archivo','Helvetica Neue',Arial,sans-serif;
+  --nx-track-display:-.01em; --nx-track-label:.10em;
+  --nx-ink-muted:#555555;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--nx-font-text);color:var(--nx-ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;border:none;background:none;cursor:pointer}
+
+.nx-grid-bg{
+  background-color:var(--nx-blue);
+  background-image:linear-gradient(rgba(255,255,255,.07) var(--nx-grid-width),transparent var(--nx-grid-width)),
+                    linear-gradient(90deg,rgba(255,255,255,.07) var(--nx-grid-width),transparent var(--nx-grid-width));
+  background-size:var(--nx-grid-cell) var(--nx-grid-cell);
+}
+.eyebrow-pill{
+  display:inline-flex;align-items:center;gap:6px;border-radius:var(--nx-radius-pill);
+  padding:7px 16px;font:800 11px/1 var(--nx-font-display);letter-spacing:var(--nx-track-label);text-transform:uppercase;color:#fff;
+  border:2px solid var(--nx-ink);box-shadow:3px 3px 0 var(--nx-ink);
+}
+
+/* ---- nav ---- */
+.top-band{padding:0 clamp(16px,4vw,44px)}
+.site-nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);height:70px;margin-left:calc(-1 * clamp(16px,4vw,44px));margin-right:calc(-1 * clamp(16px,4vw,44px));display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:0 clamp(16px,3vw,36px);max-width:none}
+.logo{display:flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none}
+.logo img{height:44px !important;width:auto}
+.nav-right{flex:1;display:flex;align-items:center;justify-content:space-between;margin-left:24px}
+.nav-burger{display:none;cursor:pointer;background:none;border:none;padding:6px;flex-direction:column;gap:5px;flex-shrink:0;appearance:none;width:auto;height:auto;border-radius:0}
+.nav-burger span{display:block;width:20px;height:2px;background:#111827;border-radius:1px;transition:transform .2s,opacity .2s}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links{display:flex;align-items:center;gap:2px;background:rgba(235,235,255,.5);border-radius:999px;padding:3px}
+.nav-link{font:500 15px/1 var(--nx-font-text);color:#111827;padding:9px 18px;border-radius:999px;transition:color .12s,background .12s;text-decoration:none;white-space:nowrap}
+.nav-link:hover{color:#111827;background:#ebebff}
+.nav-link.is-current{color:#fff;font-weight:700;background:#0f1117}
+.resources-wrap{position:relative;padding-bottom:14px;margin-bottom:-14px}
+.resources-menu{position:absolute;top:100%;left:0;background:var(--nx-paper);border:1.5px solid var(--nx-ink);border-radius:14px;box-shadow:var(--nx-drop-sm);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:170px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease;pointer-events:none;z-index:20}
+.resources-wrap:hover .resources-menu,.resources-wrap:focus-within .resources-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.resources-menu a{display:block;white-space:nowrap;padding:9px 10px;border-radius:8px;font:700 14px/1.2 var(--nx-font-text);color:var(--nx-ink);text-decoration:none}
+.resources-menu a:hover{background:#f4f4f4}
+.btn-pink{border-radius:12px;font:800 14px/1 var(--nx-font-display);letter-spacing:var(--nx-track-display);padding:12px 20px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--nx-pink);color:#fff;border:2px solid var(--nx-ink);box-shadow:3px 3px 0 var(--nx-ink)}
+.nav-mob-icons{display:none;align-items:center;gap:8px}
+.mob-icon{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--nx-ink);box-shadow:3px 3px 0 var(--nx-ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mob-icon-wa{background:#25D366;color:#fff}
+.mob-icon-contact{background:var(--nx-pink);color:#fff}
+@media(max-width:860px){
+  .nav-right{flex:0 0 auto;margin-left:auto;gap:12px}
+  .nav-cta{display:none}
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#0f1117;border-bottom:1px solid rgba(255,255,255,.1);flex-direction:column;padding:8px;z-index:199;border-radius:0}
+  .site-nav.nav-open .nav-links{display:flex}
+  .nav-link{padding:10px 14px;font-size:14px;border-radius:10px;color:#fff}
+  .nav-link:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .nav-link.is-current{color:#fff;background:rgba(255,255,255,.15)}
+  .resources-wrap{padding-bottom:0;margin-bottom:0}
+  .resources-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;background:transparent;padding:0 0 4px 14px;pointer-events:auto;min-width:0}
+  .resources-menu a{color:#fff}
+  .resources-menu a:hover{background:rgba(255,255,255,.1)}
+  .nav-mob-icons{display:flex!important}
+  .logo img{height:40px !important}
+  .site-nav{gap:10px}
+  .mob-icon{width:36px;height:36px;box-shadow:2px 2px 0 var(--nx-ink)}
+}
+@media(max-width:420px){.site-nav{gap:8px}.nav-right{gap:6px}.nav-mob-icons{gap:6px}}
+
+/* ---- footer ---- */
+footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px) 32px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-brand p{margin:10px 0 0;max-width:280px;color:#fff;font:400 14px/1.6 var(--nx-font-text)}
+.footer-socials{display:flex;align-items:center;gap:10px;margin-top:14px}
+.footer-socials a{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border-radius:10px;color:#fff}
+.footer-col{display:flex;flex-direction:column;gap:12px}
+.footer-col-label{font:800 11px/1 var(--nx-font-display);letter-spacing:var(--nx-track-label);color:var(--nx-pink);text-transform:uppercase}
+.footer-col a{color:#fff;font:400 14px/1 var(--nx-font-text)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-bottom span{color:#fff;font:400 13px/1 var(--nx-font-text)}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}footer{padding-bottom:calc(32px + 68px)}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---- sticky mobile CTA ---- */
+.sticky-cta{display:none}
+@media(max-width:860px){
+  .sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--nx-paper);border-top:1.5px solid var(--nx-ink);padding:12px 16px;box-shadow:0 -4px 12px rgba(0,0,0,.08)}
+  .sticky-cta a{width:100%;text-align:center;background:var(--nx-pink);color:#fff;border-radius:var(--nx-radius-sm);padding:13px;font:800 14px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm)}
+}
+
+/* ---- hero ---- */
+#crm-hero{padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px)}
+#crm-hero .hero-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center}
+#crm-hero .hero-left{display:flex;flex-direction:column;align-items:flex-start;gap:28px}
+#crm-hero h1{color:#fff;font:900 clamp(32px,4.4vw,56px)/1.04 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
+#crm-hero h1 mark{background:var(--nx-pink);color:#fff;padding:0 .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#crm-hero .hero-desc{color:#fff;font:400 clamp(17px,1.7vw,21px)/1.65 var(--nx-font-text);max-width:500px}
+#crm-hero .hero-cta-wrap{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+#crm-hero .hero-cta{display:inline-flex;align-items:center;gap:8px;background:var(--nx-pink);color:#fff;border:2.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);padding:14px 26px;font:800 15px/1 var(--nx-font-display);box-shadow:var(--nx-drop-sm);transition:transform .08s,box-shadow .08s}
+#crm-hero .hero-cta:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+#crm-hero .hero-cta:active{transform:translate(3px,3px);box-shadow:none}
+#crm-hero .hero-note{color:#fff;font:400 13px/1.4 var(--nx-font-text)}
+#crm-hero .hero-logo-strip{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:8px}
+#crm-hero .hero-logo-strip img{height:40px;width:auto;object-fit:contain}
+#crm-hero .hero-right{display:flex;align-items:center;justify-content:center}
+#crm-hero .hero-visual{width:100%;aspect-ratio:4/3;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:var(--nx-radius-lg);display:flex;align-items:center;justify-content:center;box-shadow:var(--nx-drop-lg)}
+#crm-hero .hero-visual svg{opacity:.35}
+@media(max-width:860px){
+  #crm-hero .hero-inner{grid-template-columns:1fr;gap:36px}
+  #crm-hero .hero-right{order:-1}
+  #crm-hero .hero-visual{aspect-ratio:16/9;max-width:100%}
+}
+
+/* ---- problem section ---- */
+#crm-problem{background:#fff;background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:120px 120px;padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px)}
+.problem-inner{max-width:1200px;margin:0 auto}
+.problem-head{text-align:center;max-width:760px;margin:0 auto 20px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.problem-head h2{font:900 clamp(44px,7vw,80px)/1.0 var(--nx-font-display);letter-spacing:-.02em;color:var(--nx-navy);text-transform:uppercase}
+.problem-head h2 mark{background:none;color:var(--nx-pink)}
+.problem-head p{font:700 clamp(16px,1.7vw,20px)/1.4 var(--nx-font-text);color:var(--nx-navy)}
+.problem-arrow{margin:8px 0 44px;color:var(--nx-pink)}
+.problem-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,80px);align-items:center}
+/* stacked blocks illustration */
+.crm-blocks-wrap{border:2px solid var(--nx-ink);box-shadow:var(--nx-drop-lg);overflow:hidden;border-radius:var(--nx-radius-sm);max-width:400px;margin:0 auto}
+.crm-block{background:#fff;border-bottom:2px solid var(--nx-ink);padding:16px 20px;display:flex;align-items:center;gap:12px;font:800 12px/1 var(--nx-font-display);letter-spacing:.06em;text-transform:uppercase;color:var(--nx-ink);transition:background .12s}
+.crm-block:last-child{border-bottom:none}
+.crm-block:hover{background:#f8f8ff}
+.crm-block-dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--nx-ink);flex-shrink:0}
+/* symptom list */
+.problem-list{display:flex;flex-direction:column;gap:16px}
+.symptom{display:flex;align-items:flex-start;gap:18px;background:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:20px 22px;transition:transform .15s,box-shadow .15s}
+.symptom:hover{transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+.symptom-icon{flex-shrink:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm)}
+.symptom-body{display:flex;flex-direction:column;gap:5px}
+.symptom-label{font:800 15px/1.2 var(--nx-font-display);color:var(--nx-navy);letter-spacing:-.01em}
+.symptom-desc{font:400 14px/1.6 var(--nx-font-text);color:var(--nx-ink)}
+@media(max-width:860px){
+  .problem-body{grid-template-columns:1fr}
+  .crm-blocks-wrap{max-width:100%}
+}
+
+/* ---- process section ---- */
+#crm-process{padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px);background:url('images/bg-crm-process.webp') center/cover no-repeat}
+/* testimonials */
+.section-head{max-width:720px;margin:0 auto 52px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px}
+.section-head h2{font:900 clamp(28px,3.6vw,42px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display);color:var(--nx-navy);margin:0}
+.section-head p{font:400 17px/1.55 var(--nx-font-text);color:var(--nx-navy);margin:0}
+#crm-testimonials{background:#fff;background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:120px 120px;padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px)}
+#crm-testimonials .mv-inner{max-width:1200px;margin:0 auto}
+.testi-cards{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:52px}
+.testi-card{background:#fff;border:2px solid var(--nx-ink);box-shadow:6px 6px 0 var(--nx-ink);padding:28px 28px 20px;display:flex;flex-direction:column;gap:20px}
+.testi-card-top{display:flex;align-items:center;gap:12px}
+.testi-badge{width:44px;height:44px;object-fit:contain;border-radius:10px;border:1.5px solid var(--nx-ink);flex-shrink:0}
+.testi-company{font:800 13px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--nx-navy)}
+.testi-blockquote{margin:0;font:italic 400 15px/1.7 var(--nx-font-text);color:var(--nx-navy);border-left:3px solid var(--nx-pink);padding-left:16px}
+.testi-metrics{display:flex;gap:28px}
+.testi-metric{display:flex;flex-direction:column;gap:4px}
+.testi-metric-num{font:800 20px/1 var(--nx-font-display);color:var(--nx-blue)}
+.testi-metric-desc{font:400 10px/1.3 var(--nx-font-text);color:#555;text-transform:uppercase;letter-spacing:.04em}
+.testi-person{display:flex;align-items:center;gap:12px}
+.testi-avatar{width:44px;height:44px;border-radius:50%;border:2px solid var(--nx-ink);object-fit:cover;flex-shrink:0}
+.testi-person-name{font:700 13px/1 var(--nx-font-text);color:var(--nx-navy)}
+.testi-person-role{font:400 11px/1 var(--nx-font-text);color:#555;margin-top:4px}
+@media(max-width:720px){.testi-cards{grid-template-columns:1fr}}
+/* step cards */
+.step-cards{display:flex;gap:16px;margin-top:52px;align-items:stretch;min-height:420px}
+.step-card{background:#fff;border:2px solid var(--nx-ink);box-shadow:6px 6px 0 var(--nx-ink);overflow:hidden;display:flex;flex-direction:column;cursor:default;flex:1;min-width:0;transition:flex .5s cubic-bezier(.4,0,.2,1)}
+.step-card:hover{flex:2.6}
+.step-card-top{padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.step-num{font:700 13px/1 var(--nx-font-text);letter-spacing:.10em;color:var(--nx-pink);text-transform:uppercase}
+.step-title{font:800 17px/1.2 var(--nx-font-display);color:var(--nx-navy);margin:0}
+.step-card-body{flex:1;position:relative;overflow:hidden;border-top:1.5px solid var(--nx-ink)}
+.step-img-placeholder{position:absolute;inset:0;background:var(--nx-blue);display:flex;align-items:center;justify-content:center;font:800 10px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;color:#fff}
+.step-desc-wrap{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:2px solid var(--nx-ink);padding:20px 22px 24px;transform:translateY(100%);transition:transform .38s cubic-bezier(.4,0,.2,1) .1s}
+.step-card:hover .step-desc-wrap{transform:translateY(0)}
+.step-desc{font:400 14px/1.65 var(--nx-font-text);color:var(--nx-navy);margin:0}
+@media(max-width:768px){.step-cards{flex-direction:column;min-height:auto}.step-card{flex:none;min-height:340px}.step-card:hover{flex:none}}
+/* scope */
+#crm-scope{background:var(--nx-blue);background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:120px 120px;padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px)}
+#crm-scope-2{background:#fcfcfc;background-image:linear-gradient(rgba(0,0,0,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.04) 1px,transparent 1px);background-size:120px 120px;padding:clamp(72px,9vw,112px) clamp(16px,4vw,44px)}
+#crm-scope .mv-inner,#crm-scope-2 .mv-inner{max-width:1200px;margin:0 auto}
+.scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:52px}
+.scope-card{background:#fff;border:2px solid var(--nx-ink);box-shadow:8px 8px 0 var(--nx-ink);overflow:hidden;display:flex;flex-direction:column}
+.scope-banner{display:flex;align-items:center;gap:16px;padding:22px 28px}
+.scope-banner-yes{background:#16a34a}
+.scope-banner-no{background:var(--nx-pink)}
+.scope-banner-icon{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.scope-banner-label{font:800 15px/1 var(--nx-font-display);letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.scope-banner-sub{font:400 11px/1 var(--nx-font-text);color:#fff;margin-top:5px;text-transform:uppercase;letter-spacing:.06em}
+.scope-list{margin:0;padding:0;list-style:none;flex:1}
+.scope-list li{display:flex;align-items:flex-start;gap:12px;padding:14px 24px;border-bottom:1px solid #f0f0f0;font:400 14px/1.5 var(--nx-font-text);color:var(--nx-navy)}
+.scope-list li:last-child{border-bottom:none}
+.scope-dot{flex-shrink:0;font:800 12px/1 var(--nx-font-display);margin-top:2px}
+.scope-dot-yes{color:#16a34a}
+.scope-dot-no{color:var(--nx-pink)}
+@media(max-width:720px){.scope-grid{grid-template-columns:1fr}}
+.process-inner{max-width:1200px;margin:0 auto}
+.process-head{max-width:720px;margin:0 auto 64px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
+.process-head h2{color:#fff;font:900 clamp(30px,4vw,52px)/1.08 var(--nx-font-display);letter-spacing:var(--nx-track-display)}
+.process-head p{color:#fff;font:400 17px/1.6 var(--nx-font-text)}
+.process-body{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,72px);align-items:start}
+.process-steps{display:flex;flex-direction:column;gap:12px}
+.process-step{background:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:20px 22px;cursor:pointer;border-left:2px solid var(--nx-ink);transition:transform .12s,box-shadow .12s}
+.process-step:hover:not(.is-active){transform:translate(-2px,-2px);box-shadow:var(--nx-drop-md)}
+.process-step-eyebrow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.process-step-num{font:400 11px/1 var(--nx-font-display);color:var(--nx-ink-muted);letter-spacing:.06em}
+.process-step-tag{font:800 11px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;color:var(--nx-ink-muted)}
+.process-step h3{color:var(--nx-navy);font:800 20px/1.2 var(--nx-font-display);letter-spacing:-.01em;margin-bottom:8px}
+.process-step p{color:var(--nx-ink);font:400 14px/1.6 var(--nx-font-text)}
+/* active step */
+.process-step.is-active{border-left:4px solid var(--nx-pink);box-shadow:var(--nx-drop-md)}
+.process-step.is-active .process-step-tag{color:var(--nx-pink)}
+/* visual panel */
+.process-visual-body{position:sticky;top:100px;transition:opacity .2s}
+.process-visual-body.fading{opacity:0}
+/* mini dashboard */
+.pv-dash{padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px}
+.pv-dash-top{display:flex;gap:12px;align-items:flex-start}
+.pv-dash-status{font:800 9px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:var(--nx-radius-pill);border:1.5px solid var(--nx-ink)}
+.pv-dash-status.ok{background:var(--nx-cyan);color:var(--nx-ink)}
+.pv-dash-status.warn{background:var(--nx-yellow);color:var(--nx-ink)}
+.pv-linechart-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.pv-linechart-label{font:800 9px/1 var(--nx-font-display);letter-spacing:.07em;text-transform:uppercase;color:#16145b}
+.pv-hbars{display:flex;flex-direction:column;gap:7px;border-top:1.5px solid #e8e8e8;padding-top:12px}
+.pv-hbar{display:flex;align-items:center;gap:8px}
+.pv-hbar-label{font:400 10px/1 var(--nx-font-text);color:var(--nx-navy);width:56px;flex-shrink:0}
+.pv-hbar-track{flex:1;height:9px;background:#fff;border:1.5px solid var(--nx-ink);border-radius:999px;overflow:hidden}
+.pv-hbar-fill{height:100%;border-radius:999px}
+.pv-hbar-val{font:700 10px/1 var(--nx-font-display);color:var(--nx-navy);width:28px;text-align:right;flex-shrink:0}
+/* kanban animation */
+@keyframes kanbanAppear{
+  0%   {opacity:0;transform:translateY(-8px)}
+  4%   {opacity:1;transform:translateY(0)}
+  20%  {opacity:1;transform:translateY(0)}
+  25%  {opacity:0;transform:translateY(0)}
+  100% {opacity:0}
+}
+.pv-kanban{display:flex;gap:8px;padding:14px 16px 18px}
+.pv-kb-col{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pv-kb-head{font:800 8px/1 var(--nx-font-display);letter-spacing:.08em;text-transform:uppercase;padding:5px 6px;border-radius:var(--nx-radius-pill);border:2px solid var(--nx-ink);text-align:center;white-space:nowrap}
+.pv-kb-card{background:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:8px 10px}
+.pv-kb-name{font:600 10px/1.3 var(--nx-font-text);color:var(--nx-navy);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-kb-amt{font:400 10px/1 var(--nx-font-text);color:#16145b;display:block;margin-top:3px}
+.pv-kb-active{opacity:0;background:var(--nx-yellow)!important;border-color:var(--nx-ink)!important;animation:kanbanAppear 8s ease-in-out infinite}
+.pv-kb-active .pv-kb-name{color:var(--nx-ink)!important;font-weight:800!important}
+/* lead routing animation */
+@keyframes leadSlide{
+  0%  {opacity:0;transform:translateY(-10px)}
+  15% {opacity:1;transform:translateY(0)}
+  72% {opacity:1;transform:translateY(0)}
+  88% {opacity:0;transform:translateY(10px)}
+  100%{opacity:0;transform:translateY(10px)}
+}
+.pv-route-header{display:flex;align-items:center;gap:8px;padding:8px 16px 6px;border-bottom:1.5px solid #e0e0e0}
+.pv-route-col{font:800 9px/1 var(--nx-font-display);letter-spacing:.06em;text-transform:uppercase;color:#555}
+.pv-route-col-lead{flex:1 1 100px}
+.pv-route-col-co{flex:1 1 80px}
+.pv-route-col-dest{flex:0 0 auto}
+.pv-route-row{display:flex;align-items:center;gap:10px;padding:9px 16px;border-bottom:1px solid #f5f5f5;opacity:0;animation:leadSlide 4.8s ease-in-out infinite}
+.pv-route-row:last-child{border-bottom:none}
+.pv-route-row:nth-child(2){animation-delay:0s}
+.pv-route-row:nth-child(3){animation-delay:1.2s}
+.pv-route-row:nth-child(4){animation-delay:2.4s}
+.pv-route-row:nth-child(5){animation-delay:3.6s}
+.pv-route-name{font:600 13px/1 var(--nx-font-text);color:var(--nx-navy);flex:1 1 100px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-route-co{font:400 11px/1 var(--nx-font-text);color:#16145b;flex:1 1 80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-route-dest{font:800 9px/1 var(--nx-font-display);letter-spacing:.05em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1.5px solid var(--nx-ink);white-space:nowrap;flex:0 0 auto}
+.pv-dest-sdr{background:var(--nx-pink);color:#fff}
+.pv-dest-nurt{background:var(--nx-cyan);color:var(--nx-ink)}
+.pv-dest-arch{background:var(--nx-paper-dim);color:var(--nx-navy);border-color:var(--nx-ink)}
+.pv-panel{background:#fcfcfc;border:1.5px solid #e0e0e0;border-radius:8px;margin-bottom:16px;overflow:hidden}
+.pv-panel:last-child{margin-bottom:0}
+.pv-panel-head{padding:12px 16px;border-bottom:1.5px solid #e0e0e0;display:flex;align-items:center;justify-content:space-between}
+.pv-panel-label{font:800 12px/1 var(--nx-font-display);color:var(--nx-navy);letter-spacing:.04em}
+.pv-panel-meta{font:400 10px/1 var(--nx-font-text);color:#555;letter-spacing:.04em;text-transform:uppercase}
+.pv-row{padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f0f0f0;gap:12px}
+.pv-row:last-child{border-bottom:none}
+.pv-row-left{display:flex;flex-direction:column;gap:3px}
+.pv-row-name{font:700 13px/1.2 var(--nx-font-text);color:var(--nx-navy)}
+.pv-row-sub{font:400 11px/1 var(--nx-font-text);color:#16145b}
+.pv-badge{font:700 10px/1 var(--nx-font-display);letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:2px solid var(--nx-ink);white-space:nowrap;flex-shrink:0;box-shadow:2px 2px 0 var(--nx-ink)}
+.pv-badge.keep{background:var(--nx-cyan);color:var(--nx-ink)}
+.pv-badge.fix{background:var(--nx-yellow);color:var(--nx-ink)}
+.pv-badge.done{background:var(--nx-pink);color:#fff}
+/* data model table */
+.pv-table{width:100%;border-collapse:collapse}
+.pv-table th{font:800 10px/1 var(--nx-font-display);text-transform:uppercase;letter-spacing:.06em;color:#16145b;padding:8px 14px;text-align:left;border-bottom:1.5px solid #e0e0e0;white-space:nowrap}
+.pv-table td{padding:8px 14px;border-bottom:1px solid #f0f0f0;font:400 12px/1.4 var(--nx-font-text);color:var(--nx-navy)}
+.pv-table tr:last-child td{border-bottom:none}
+.pv-table td:first-child{font-weight:600}
+.pvb{font:700 9px/1 var(--nx-font-display);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1.5px solid var(--nx-ink);white-space:nowrap}
+.pvb-native{background:var(--nx-cyan);color:var(--nx-ink)}
+.pvb-custom{background:var(--nx-pink);color:#fff}
+.pvb-ok{background:var(--nx-cyan);color:var(--nx-ink)}
+.pvb-warn{background:var(--nx-yellow);color:var(--nx-ink)}
+.pvb-bad{background:var(--nx-pink);color:#fff}
+/* panel-0 scan + row-in animations */
+@keyframes scanGrow{from{width:0}to{width:94%}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:translateX(0)}}
+.pv-scan{padding:0 16px 12px}
+.pv-scan-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.pv-scan-title{font:800 9px/1 var(--nx-font-display);letter-spacing:.07em;text-transform:uppercase;color:#555}
+.pv-scan-pct{font:800 10px/1 var(--nx-font-display);color:var(--nx-cyan)}
+.pv-scan-track{background:#fff;border:1.5px solid var(--nx-ink);border-radius:999px;height:6px;overflow:hidden}
+.pv-scan-fill{height:100%;background:var(--nx-cyan);border-radius:999px;width:0;animation:scanGrow 1.6s ease-out .15s forwards}
+.pv-table-anim tbody tr{opacity:0;animation:rowIn .3s ease-out forwards}
+.pv-table-anim tbody tr:nth-child(1){animation-delay:.4s}
+.pv-table-anim tbody tr:nth-child(2){animation-delay:.6s}
+.pv-table-anim tbody tr:nth-child(3){animation-delay:.8s}
+.pv-table-anim tbody tr:nth-child(4){animation-delay:1.0s}
+.pv-table-anim tbody tr:nth-child(5){animation-delay:1.2s}
+.pv-table-anim tbody tr:nth-child(6){animation-delay:1.4s}
+.pv-table-anim tbody tr:nth-child(7){animation-delay:1.6s}
+.pv-table-anim tbody tr:nth-child(8){animation-delay:1.8s}
+/* dashboard chart animations */
+@keyframes donutDraw{from{stroke-dasharray:0 194.8}to{stroke-dasharray:183.1 194.8}}
+@keyframes barGrow{to{transform:scaleX(1)}}
+@keyframes lineDraw{to{stroke-dashoffset:0}}
+@keyframes areaFade{to{opacity:1}}
+.pv-donut-arc{stroke-dasharray:0 194.8;animation:donutDraw 1.2s cubic-bezier(.4,0,.2,1) .3s forwards}
+.pv-bar-fill-anim{transform-origin:left center;transform:scaleX(0);animation:barGrow .55s ease-out forwards}
+.pv-line-anim{stroke-dasharray:155;stroke-dashoffset:155;animation:lineDraw 1s ease-out .4s forwards}
+.pv-area-anim{opacity:0;animation:areaFade .4s ease-out .95s forwards}
+@media(max-width:860px){
+  .process-body{grid-template-columns:1fr}
+  .process-visual{position:static}
+}
+
+/* ---- scroll reveal ---- */
+.reveal{opacity:0;transform:translateY(28px)}
+.reveal.is-visible{animation:nx-reveal .7s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes nx-reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* ---- final CTA / disc-intake ---- */
+.disc-book{padding:clamp(64px,8vw,104px) clamp(16px,4vw,44px) clamp(72px,9vw,112px)}
+.disc-book-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:row;align-items:center;gap:clamp(32px,5vw,80px)}
+.disc-book-head{text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:14px;flex:1;min-width:0}
+.disc-book-head h2{font:900 clamp(26px,3.4vw,40px)/1.1 var(--nx-font-display);letter-spacing:var(--nx-track-display);color:#fff;margin:0}
+.disc-book-head p{font:400 16px/1.5 var(--nx-font-text);color:#fff;max-width:480px;margin:0}
+.disc-intake{background:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-md);box-shadow:var(--nx-drop-sm);padding:28px 28px 24px;display:flex;flex-direction:column;gap:22px}
+.disc-intake-top{display:flex;flex-direction:column;gap:8px}
+.disc-intake-step-label{font:600 11px/1 var(--nx-font-text);color:var(--nx-navy);letter-spacing:.08em;text-transform:uppercase}
+.disc-intake-progress-bar{height:5px;background:#ebebeb;border-radius:999px;overflow:hidden}
+.disc-intake-progress-fill{height:100%;background:var(--nx-pink);border-radius:999px;transition:width .35s ease}
+.disc-intake-step{display:none;flex-direction:column;gap:18px}
+.disc-intake-step.is-active{display:flex;animation:fadeSlide .22s ease}
+@keyframes fadeSlide{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+.disc-intake-title{font:800 20px/1.2 var(--nx-font-display);color:var(--nx-navy);letter-spacing:var(--nx-track-display);margin:0}
+.disc-intake-subtitle{font:400 14px/1.5 var(--nx-font-text);color:var(--nx-navy);margin-top:-10px}
+.disc-intake-fields{display:flex;flex-direction:column;gap:12px}
+.disc-intake-field{display:flex;flex-direction:column;gap:5px}
+.disc-intake-label{font:700 11px/1 var(--nx-font-display);color:var(--nx-navy);letter-spacing:.06em;text-transform:uppercase}
+.disc-intake-label .req{color:var(--nx-pink);font-weight:400;margin-left:2px}
+.disc-intake-label .opt{color:#999;font:400 10px/1 var(--nx-font-text);text-transform:none;letter-spacing:0;margin-left:3px}
+.disc-intake-input{border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:11px 14px;font:400 14px/1 var(--nx-font-text);color:var(--nx-navy);width:100%;box-sizing:border-box;transition:border-color .15s;background:#fff}
+.disc-intake-input:focus{outline:none;border-color:var(--nx-pink)}
+.disc-intake-input::placeholder{color:#b8b8b8}
+.disc-intake-input.is-error{border-color:#e53935}
+.disc-intake-cards{display:flex;flex-direction:column;gap:8px}
+.disc-intake-card{background:#fff;border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:12px 16px;text-align:left;cursor:pointer;transition:border-color .12s,box-shadow .1s,transform .08s;display:flex;flex-direction:column;gap:3px;width:100%}
+.disc-intake-card:hover{border-color:var(--nx-pink)}
+.disc-intake-card.is-selected{border-color:var(--nx-pink);box-shadow:3px 3px 0 var(--nx-pink);background:#fff9fc}
+.disc-intake-card-label{font:700 13px/1.3 var(--nx-font-display);color:var(--nx-navy)}
+.disc-intake-card-desc{font:400 12px/1.4 var(--nx-font-text);color:#555}
+.disc-intake-nav{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding-top:4px}
+.disc-intake-btn-next{background:var(--nx-pink);color:#fff;border:2px solid var(--nx-ink);border-radius:var(--nx-radius-sm);padding:11px 20px;font:800 13px/1 var(--nx-font-display);letter-spacing:.02em;box-shadow:3px 3px 0 var(--nx-ink);cursor:pointer;transition:transform .08s,box-shadow .08s}
+.disc-intake-btn-next:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--nx-ink)}
+.disc-intake-btn-next:active:not(:disabled){transform:translate(2px,2px);box-shadow:none}
+.disc-intake-btn-next:disabled{opacity:.38;cursor:not-allowed;transform:none}
+.disc-intake-btn-prev{background:transparent;color:var(--nx-navy);border:1.5px solid #d4d4d4;border-radius:var(--nx-radius-sm);padding:10px 14px;font:600 12px/1 var(--nx-font-text);cursor:pointer;transition:border-color .12s}
+.disc-intake-btn-prev:hover{border-color:var(--nx-navy)}
+.disc-intake-cal-reveal{display:flex;flex-direction:column;gap:14px}
+.disc-intake-cal-msg{background:var(--nx-navy);border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);padding:14px 18px;display:flex;align-items:center;gap:12px;color:#fff}
+.disc-intake-cal-msg-icon{width:28px;height:28px;background:var(--nx-pink);border-radius:50%;border:1.5px solid var(--nx-ink);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.disc-intake-cal-msg p{font:400 13px/1.4 var(--nx-font-text);margin:0}
+.disc-intake-cal-msg strong{font:700 13px/1 var(--nx-font-display);display:block;margin-bottom:3px}
+@media(max-width:860px){.disc-book-inner{flex-direction:column!important}.disc-book-head{text-align:center;align-items:center}}
+</style>
+</head>
+<body>
+
+<!-- GTM noscript -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GWJM2P9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<div class="nx-grid-bg top-band">
+  <nav class="site-nav">
+    <a href="index.html" class="logo">
+      <img src="images/muvap-logo.webp" alt="Muvap" style="height:72px;width:auto;display:block">
+    </a>
+    <div class="nav-right">
+      <div class="nav-mob-icons">
+        <a href="https://wa.me/51981785475" target="_blank" rel="noopener" class="mob-icon mob-icon-wa" aria-label="WhatsApp">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+        </a>
+        <a href="discovery.html" class="mob-icon mob-icon-contact" aria-label="Book a call">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        </a>
+      </div>
+      <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="nav-links">
+        <a class="nav-link" href="index.html">Home</a>
+        <div class="resources-wrap">
+          <a class="nav-link" href="index.html#programs" style="display:inline-flex;align-items:center;gap:4px">Solutions<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="resources-menu">
+            <a href="crm-architecture.html" style="color:var(--nx-pink)">CRM Architecture</a>
+          </div>
+        </div>
+        <div class="resources-wrap">
+          <a class="nav-link" href="blog.html" style="display:inline-flex;align-items:center;gap:4px">Resources<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="resources-menu">
+            <a href="blog.html">Blog</a>
+            <a href="tutorials.html">Tutorials</a>
+            <a href="newsletter.html">Newsletter</a>
+            <a href="https://muvap.davidbervic.com" target="_blank" rel="noopener">Courses</a>
+          </div>
+        </div>
+      </div>
+      <a href="discovery.html" class="btn-pink nav-cta">Free Revenue Diagnostic<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </nav>
+  <script>(function(){var b=document.querySelector(".nav-burger"),n=document.querySelector(".site-nav");if(!b||!n)return;function close(){n.classList.remove("nav-open");b.classList.remove("open")}b.addEventListener("click",function(e){e.stopPropagation();var open=n.classList.toggle("nav-open");b.classList.toggle("open",open)});document.addEventListener("click",function(e){if(!n.contains(e.target))close()})})();</script>
+</div>
+
+<main>
+
+<!-- 1. HERO -->
+<section id="crm-hero" class="nx-grid-bg">
+  <div class="hero-inner">
+    <div class="hero-left reveal">
+      <span class="eyebrow-pill" style="background:var(--nx-pink)">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/></svg>
+        CRM Architecture Service
+      </span>
+      <h1>AI-powered CRM your team can <mark>trust and use.</mark></h1>
+      <p class="hero-desc">We rebuild your CRM around the way you sell, with clean data, clear pipeline stages and lead scoring, so no deal slips through the cracks.</p>
+      <div class="hero-cta-wrap">
+        <a href="discovery.html" class="hero-cta">
+          Free Revenue Diagnostic
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <p class="hero-note">You'll leave knowing what to fix first.</p>
+      </div>
+      <div class="hero-logo-strip">
+        <img src="images/logo-hubspot.webp" alt="HubSpot">
+        <img src="images/logo-salesforce.webp" alt="Salesforce">
+        <img src="images/logos/logo-zoho.webp" alt="Zoho">
+      </div>
+    </div>
+    <div class="hero-right reveal">
+      <div class="hero-visual">
+        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M7 8h3M7 11h3M14 8h3M14 11h3"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. PROBLEM -->
+<section id="crm-problem">
+  <div class="problem-inner">
+    <div class="problem-head reveal">
+      <h2>50% of CRMs <mark>fail.</mark></h2>
+      <p>And when they do, the symptoms show up everywhere else.</p>
+    </div>
+    <div class="problem-arrow reveal">
+      <svg width="28" height="36" viewBox="0 0 28 36" fill="none" aria-hidden="true"><path d="M14 2v28M2 18l12 14 12-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="problem-body">
+      <!-- Left: stacked blocks illustration -->
+      <div class="crm-blocks-wrap reveal">
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-pink)"></span>User Training</div>
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-blue)"></span>Customization</div>
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-cyan)"></span>Vendor Lock-in</div>
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-navy)"></span>Workflows</div>
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-yellow)"></span>Integrations</div>
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-pink)"></span>Adoption</div>
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-blue)"></span>Data Model</div>
+        <div class="crm-block"><span class="crm-block-dot" style="background:var(--nx-navy)"></span>Reporting</div>
+      </div>
+      <!-- Right: symptom list -->
+      <div class="problem-list">
+        <div class="symptom reveal">
+          <div class="symptom-icon" style="background:var(--nx-pink)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          </div>
+          <div class="symptom-body">
+            <span class="symptom-label">Unreliable Forecasting</span>
+            <span class="symptom-desc">Leaders lose confidence in the data used to make decisions.</span>
+          </div>
+        </div>
+        <div class="symptom reveal">
+          <div class="symptom-icon" style="background:var(--nx-blue)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+          </div>
+          <div class="symptom-body">
+            <span class="symptom-label">Operational Inefficiency</span>
+            <span class="symptom-desc">Manual processes create bottlenecks and missed opportunities.</span>
+          </div>
+        </div>
+        <div class="symptom reveal">
+          <div class="symptom-icon" style="background:var(--nx-navy)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/><circle cx="12" cy="16" r="1" fill="#fff"/></svg>
+          </div>
+          <div class="symptom-body">
+            <span class="symptom-label">AI Adoption Failure</span>
+            <span class="symptom-desc">Poor data quality makes automation unreliable and AI outputs untrustworthy.</span>
+          </div>
+        </div>
+        <div class="symptom reveal">
+          <div class="symptom-icon" style="background:var(--nx-blue)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </div>
+          <div class="symptom-body">
+            <span class="symptom-label">Limited Visibility</span>
+            <span class="symptom-desc">You don't know what's driving or stalling growth.</span>
+          </div>
+        </div>
+        <div class="symptom reveal">
+          <div class="symptom-icon" style="background:var(--nx-navy)">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="symptom-body">
+            <span class="symptom-label">Knowledge Silos</span>
+            <span class="symptom-desc">Critical knowledge disappears when people leave.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PROCESS -->
+<section id="crm-process">
+  <div class="process-inner">
+    <div class="process-head reveal">
+      <span class="eyebrow-pill" style="background:var(--nx-pink)">★ What We Build</span>
+      <h2>From a CRM nobody trusts to one every team uses.</h2>
+      <p>We audit, redesign and configure your CRM so deals don't fall through cracks, reports mean something, and your team stops working around the tool.</p>
+    </div>
+    <div class="process-body">
+      <!-- Left: steps -->
+      <div class="process-steps reveal">
+        <div class="process-step is-active">
+          <div class="process-step-eyebrow">
+            <span class="process-step-num">1 ·</span>
+            <span class="process-step-tag">Audit</span>
+          </div>
+          <h3>Understand what you have</h3>
+          <p>We map every object, field, property and integration. You'll see exactly what's there, what's broken and what's safe to remove.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-eyebrow">
+            <span class="process-step-num">2 ·</span>
+            <span class="process-step-tag">Clean</span>
+          </div>
+          <h3>Fix what is already there</h3>
+          <p>Duplicates merged, dead contacts removed, broken properties cleaned. Your reps inherit a CRM with nothing to work around.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-eyebrow">
+            <span class="process-step-num">3 ·</span>
+            <span class="process-step-tag">Build</span>
+          </div>
+          <h3>Set it up for every team</h3>
+          <p>Lifecycle stages, lead scoring, pipeline architecture, routing rules and up to 20 automations — built around how your team actually sells.</p>
+        </div>
+        <div class="process-step">
+          <div class="process-step-eyebrow">
+            <span class="process-step-num">4 ·</span>
+            <span class="process-step-tag">Keep Clean</span>
+          </div>
+          <h3>So it stays right over time</h3>
+          <p>Governance rules and automated alerts prevent data drift. Recurring enrichment keeps records fresh as your team grows.</p>
+        </div>
+      </div>
+      <!-- Right: visual mockup -->
+      <div class="process-visual-body reveal">
+          <div class="pv-panel">
+            <div class="pv-panel-head">
+              <span class="pv-panel-label">Data Model — Contacts</span>
+              <span class="pv-panel-meta">184 fields audited</span>
+            </div>
+            <div class="pv-scan">
+              <div class="pv-scan-head">
+                <span class="pv-scan-title">Field audit running</span>
+                <span class="pv-scan-pct">94 / 100</span>
+              </div>
+              <div class="pv-scan-track"><div class="pv-scan-fill"></div></div>
+            </div>
+            <table class="pv-table pv-table-anim">
+              <thead><tr><th>Field</th><th>Type</th><th>Source</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Email</td><td>Email</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-ok">Active</span></td></tr>
+                <tr><td>First Name</td><td>Text</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-ok">Active</span></td></tr>
+                <tr><td>Company</td><td>Text</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-ok">Active</span></td></tr>
+                <tr><td>Lead Source</td><td>Select</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-warn">Unused</span></td></tr>
+                <tr><td>Lead Score v2</td><td>Number</td><td><span class="pvb pvb-custom">Custom</span></td><td><span class="pvb pvb-ok">Active</span></td></tr>
+                <tr><td>ICP Fit</td><td>Select</td><td><span class="pvb pvb-custom">Custom</span></td><td><span class="pvb pvb-ok">Active</span></td></tr>
+                <tr><td>utm_source_raw</td><td>Text</td><td><span class="pvb pvb-custom">Custom</span></td><td><span class="pvb pvb-bad">Duplicate</span></td></tr>
+                <tr><td>hs_analytics_source</td><td>Text</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-warn">Unused</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ──────────────────────────────── -->
+<section id="crm-testimonials">
+  <div class="mv-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow-pill" style="background:var(--nx-pink)">★ Client Results</div>
+      <h2>Real teams. Real results.</h2>
+      <p>CRM Architecture has changed how these teams run revenue.</p>
+    </div>
+    <div class="testi-cards reveal">
+
+      <div class="testi-card">
+        <div class="testi-card-top">
+          <img src="images/cloudtask-badge-mini.webp" alt="CloudTask" class="testi-badge">
+          <span class="testi-company">CloudTask</span>
+        </div>
+        <blockquote class="testi-blockquote">"We were running a two-sided marketplace on a CRM that nobody fully understood. David came in and within weeks it made sense: lifecycle stages, scoring, attribution, automation, all connected. But the real change wasn't operational. It was that leadership started making decisions from data instead of instinct. We hired him to fix the CRM. We got a better way to run the company."</blockquote>
+        <div class="testi-metrics">
+          <div class="testi-metric"><span class="testi-metric-num">5 weeks</span><span class="testi-metric-desc">To optimize full CRM</span></div>
+          <div class="testi-metric"><span class="testi-metric-num">60+</span><span class="testi-metric-desc">Automations deployed</span></div>
+        </div>
+        <div class="testi-person">
+          <img src="images/dave-menjura.webp" alt="Dave Menjura" class="testi-avatar">
+          <div>
+            <div class="testi-person-name">Dave Menjura</div>
+            <div class="testi-person-role">Chief Revenue Officer · CloudTask</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-card-top">
+          <img src="images/medlife-badge-mini.webp" alt="MEDLIFE" class="testi-badge">
+          <span class="testi-company">MEDLIFE</span>
+        </div>
+        <blockquote class="testi-blockquote">"Thanks to David, our team stopped guessing which leads to chase. He built a lead scoring system that surfaces high-intent prospects automatically, and set up outreach automation that keeps us moving without missing any opportunity."</blockquote>
+        <div class="testi-metrics">
+          <div class="testi-metric"><span class="testi-metric-num">24h → 5min</span><span class="testi-metric-desc">Speed-to-lead with AI agents</span></div>
+          <div class="testi-metric"><span class="testi-metric-num">+20%</span><span class="testi-metric-desc">Conversion rate with lead scoring</span></div>
+        </div>
+        <div class="testi-person">
+          <img src="images/rosali-vela.webp" alt="Rosali Vela" class="testi-avatar">
+          <div>
+            <div class="testi-person-name">Rosali Vela</div>
+            <div class="testi-person-role">Marketing Team Lead · MEDLIFE</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SCOPE ──────────────────────────────────────── -->
+<section id="crm-scope">
+  <div class="mv-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow-pill" style="background:var(--nx-pink)">★ How it works</div>
+      <h2 style="color:#fff">Four steps. One functioning CRM.</h2>
+      <p style="color:#fff">Expand each card to see what happens at every step of the engagement.</p>
+    </div>
+    <div class="step-cards">
+
+      <div class="step-card">
+        <div class="step-card-top">
+          <span class="step-num">01</span>
+          <h3 class="step-title">Audit your data model</h3>
+        </div>
+        <div class="step-card-body">
+          <div class="step-img-placeholder">Image</div>
+          <div class="step-desc-wrap">
+            <p class="step-desc">We review every object, field and integration in your CRM to build a clear picture of what's there, what's broken and what can be removed.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-card-top">
+          <span class="step-num">02</span>
+          <h3 class="step-title">Fix what is already there</h3>
+        </div>
+        <div class="step-card-body">
+          <div class="step-img-placeholder">Image</div>
+          <div class="step-desc-wrap">
+            <p class="step-desc">Duplicates get merged, stale records removed and broken properties fixed or deleted. Your team inherits a clean baseline to build on.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-card-top">
+          <span class="step-num">03</span>
+          <h3 class="step-title">Build it for your team</h3>
+        </div>
+        <div class="step-card-body">
+          <div class="step-img-placeholder">Image</div>
+          <div class="step-desc-wrap">
+            <p class="step-desc">We configure lifecycle stages, lead scoring, pipeline architecture and routing rules that match how your team actually sells and markets.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="step-card">
+        <div class="step-card-top">
+          <span class="step-num">04</span>
+          <h3 class="step-title">Keep it right over time</h3>
+        </div>
+        <div class="step-card-body">
+          <div class="step-img-placeholder">Image</div>
+          <div class="step-desc-wrap">
+            <p class="step-desc">Governance rules, automated alerts and recurring enrichment keep the data accurate as your team and pipeline grow.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SCOPE 2 ─────────────────────────────────────── -->
+<section id="crm-scope-2">
+  <div class="mv-inner">
+    <div class="section-head reveal">
+      <div class="eyebrow-pill" style="background:var(--nx-pink)">★ Scope</div>
+      <h2 style="color:var(--nx-navy)">Everything in scope. Nothing hidden.</h2>
+      <p style="color:var(--nx-navy)">Here's exactly what you get — and what falls outside this engagement.</p>
+    </div>
+    <div class="scope-grid">
+
+      <div class="scope-card scope-yes">
+        <div class="scope-banner scope-banner-yes">
+          <div class="scope-banner-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div>
+            <div class="scope-banner-label">What's included</div>
+            <div class="scope-banner-sub">7 deliverables</div>
+          </div>
+        </div>
+        <ul class="scope-list">
+          <li><span class="scope-dot scope-dot-yes">✓</span>Full CRM audit: objects, fields and integrations</li>
+          <li><span class="scope-dot scope-dot-yes">✓</span>Data model redesign and cleanup</li>
+          <li><span class="scope-dot scope-dot-yes">✓</span>Contact lifecycle stage definition</li>
+          <li><span class="scope-dot scope-dot-yes">✓</span>Lead scoring model setup</li>
+          <li><span class="scope-dot scope-dot-yes">✓</span>Pipeline and deal stage architecture</li>
+          <li><span class="scope-dot scope-dot-yes">✓</span>Up to 20 workflow automations</li>
+          <li><span class="scope-dot scope-dot-yes">✓</span>30-day email support post-launch</li>
+        </ul>
+      </div>
+
+      <div class="scope-card scope-no">
+        <div class="scope-banner scope-banner-no">
+          <div class="scope-banner-icon">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </div>
+          <div>
+            <div class="scope-banner-label">Not included</div>
+            <div class="scope-banner-sub">Out of scope</div>
+          </div>
+        </div>
+        <ul class="scope-list">
+          <li><span class="scope-dot scope-dot-no">✗</span>CRM subscription or licensing fees</li>
+          <li><span class="scope-dot scope-dot-no">✗</span>Outbound sequence copywriting</li>
+          <li><span class="scope-dot scope-dot-no">✗</span>Ongoing campaign management</li>
+          <li><span class="scope-dot scope-dot-no">✗</span>Custom API or third-party integrations</li>
+          <li><span class="scope-dot scope-dot-no">✗</span>Data migration from legacy CRMs</li>
+          <li><span class="scope-dot scope-dot-no">✗</span>Paid ad setup or media buying</li>
+          <li><span class="scope-dot scope-dot-no">✗</span>Monthly CRM administration retainer</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ─────────────────────────────────────── -->
+<section id="crm-final-cta" class="disc-book nx-grid-bg">
+  <div class="disc-book-inner">
+    <div class="disc-book-head">
+      <span class="eyebrow-pill" style="background:var(--nx-pink)">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2"/><line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" stroke-width="2"/></svg>
+        Start here
+      </span>
+      <h2>Let's rebuild your CRM the right way.</h2>
+      <p>Book a free 30-minute diagnostic. We'll look at your data model, spot what's broken and tell you exactly where to start.</p>
+    </div>
+    <div style="flex:1;min-width:0;max-width:580px">
+      <div class="disc-intake-instance">
+        <div class="disc-intake">
+          <div class="disc-intake-top">
+            <span class="disc-intake-step-label">Step <span class="disc-intake-stepnum">1</span> of 4</span>
+            <div class="disc-intake-progress-bar"><div class="disc-intake-progress-fill" style="width:25%"></div></div>
+          </div>
+          <div class="disc-intake-step is-active" data-step="1">
+            <h3 class="disc-intake-title">Who are you?</h3>
+            <div class="disc-intake-fields">
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Full name <span class="req">*</span></label>
+                <input type="text" class="disc-intake-input" data-field="full-name" placeholder="Jane Smith">
+              </div>
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Company email <span class="req">*</span></label>
+                <input type="email" class="disc-intake-input" data-field="email" placeholder="jane@company.com">
+              </div>
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">LinkedIn <span class="opt">(optional)</span></label>
+                <input type="text" class="disc-intake-input" data-field="linkedin" placeholder="linkedin.com/in/jane">
+              </div>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-next" data-action="next" data-step="1">Continue →</button>
+            </div>
+          </div>
+          <div class="disc-intake-step" data-step="2">
+            <h3 class="disc-intake-title">Your company</h3>
+            <div class="disc-intake-fields">
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Industry <span class="req">*</span></label>
+                <input type="text" class="disc-intake-input" data-field="industry" placeholder="SaaS, Fintech, E-commerce…">
+              </div>
+              <div class="disc-intake-field">
+                <label class="disc-intake-label">Your role <span class="req">*</span></label>
+                <input type="text" class="disc-intake-input" data-field="role" placeholder="CEO, Head of Sales, RevOps…">
+              </div>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-prev" data-action="prev" data-step="2">← Back</button>
+              <button type="button" class="disc-intake-btn-next" data-action="next" data-step="2">Continue →</button>
+            </div>
+          </div>
+          <div class="disc-intake-step" data-step="3">
+            <h3 class="disc-intake-title">Where are you?</h3>
+            <p class="disc-intake-subtitle">What stage of growth is your business?</p>
+            <div class="disc-intake-cards">
+              <button type="button" class="disc-intake-card" data-group="stage" data-value="Pre-revenue / Early traction">
+                <span class="disc-intake-card-label">Pre-revenue / Early traction</span>
+                <span class="disc-intake-card-desc">A handful of sporadic customers</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="stage" data-value="Early traction">
+                <span class="disc-intake-card-label">Early traction</span>
+                <span class="disc-intake-card-desc">Achieved product-market-fit, happy customers</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="stage" data-value="Scale-up">
+                <span class="disc-intake-card-label">Scale-up</span>
+                <span class="disc-intake-card-desc">Consistent revenue with established GTM motions</span>
+              </button>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-prev" data-action="prev" data-step="3">← Back</button>
+              <button type="button" class="disc-intake-btn-next" data-action="next" data-step="3" disabled>Continue →</button>
+            </div>
+          </div>
+          <div class="disc-intake-step" data-step="4">
+            <h3 class="disc-intake-title">What's broken?</h3>
+            <p class="disc-intake-subtitle">What is your main pain point?</p>
+            <div class="disc-intake-cards">
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="My CRM is a mess">
+                <span class="disc-intake-card-label">My CRM is a mess</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="We need more sales meetings">
+                <span class="disc-intake-card-label">We need more sales meetings</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="We can't make data-driven decisions">
+                <span class="disc-intake-card-label">We can't make data-driven decisions</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="We want to leverage AI and Automations">
+                <span class="disc-intake-card-label">We want to leverage AI &amp; Automations</span>
+              </button>
+              <button type="button" class="disc-intake-card" data-group="pain" data-value="Other">
+                <span class="disc-intake-card-label">Other</span>
+              </button>
+            </div>
+            <div class="disc-intake-nav">
+              <button type="button" class="disc-intake-btn-prev" data-action="prev" data-step="4">← Back</button>
+              <button type="button" class="disc-intake-btn-next" data-action="submit" disabled>Pick your slot →</button>
+            </div>
+          </div>
+        </div>
+        <div class="disc-intake-cal-reveal" style="display:none">
+          <div class="disc-intake-cal-msg">
+            <div class="disc-intake-cal-msg-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+            </div>
+            <div>
+              <strong>Got it, <span class="disc-intake-calname"></span>!</strong>
+              <p>Now pick the time that works for you.</p>
+            </div>
+          </div>
+          <div class="disc-intake-cal-wrap"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <img src="images/muvap-logo.webp" alt="Muvap" style="height:34px;width:auto;display:block">
+      </a>
+      <p>For sales and marketing teams tired of losing deals to broken processes.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/david-berrocal-vic/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.7 8.65 23 11.1 23 14.8V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H11V9z"/></svg>
+        </a>
+        <a href="https://wa.me/51981785475" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Site</span>
+      <a href="index.html">Home</a>
+      <a href="index.html#programs">Services</a>
+      <a href="discovery.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Resources</span>
+      <a href="blog.html">Blog</a>
+      <a href="tutorials.html">Tutorials</a>
+      <a href="newsletter.html">Newsletter</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Get started</span>
+      <a href="discovery.html">Book a diagnostic</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Muvap. All rights reserved.</span>
+    <span>Built with GTM systems that work.</span>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="discovery.html">Free Revenue Diagnostic</a>
+</div>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!els.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+/* ---- process step interaction ---- */
+(function(){
+  var panels = [
+    // 0 - Audit
+    '<div class="pv-panel"><div class="pv-panel-head"><span class="pv-panel-label">Data Model — Contacts</span><span class="pv-panel-meta">184 fields audited</span></div><div class="pv-scan"><div class="pv-scan-head"><span class="pv-scan-title">Field audit running</span><span class="pv-scan-pct">94 / 100</span></div><div class="pv-scan-track"><div class="pv-scan-fill"></div></div></div><table class="pv-table pv-table-anim"><thead><tr><th>Field</th><th>Type</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td>Email</td><td>Email</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-ok">Active</span></td></tr><tr><td>First Name</td><td>Text</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-ok">Active</span></td></tr><tr><td>Company</td><td>Text</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-ok">Active</span></td></tr><tr><td>Lead Source</td><td>Select</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-warn">Unused</span></td></tr><tr><td>Lead Score v2</td><td>Number</td><td><span class="pvb pvb-custom">Custom</span></td><td><span class="pvb pvb-ok">Active</span></td></tr><tr><td>ICP Fit</td><td>Select</td><td><span class="pvb pvb-custom">Custom</span></td><td><span class="pvb pvb-ok">Active</span></td></tr><tr><td>utm_source_raw</td><td>Text</td><td><span class="pvb pvb-custom">Custom</span></td><td><span class="pvb pvb-bad">Duplicate</span></td></tr><tr><td>hs_analytics_source</td><td>Text</td><td><span class="pvb pvb-native">Native</span></td><td><span class="pvb pvb-warn">Unused</span></td></tr></tbody></table></div>',
+    // 1 - Clean
+    '<div class="pv-panel"><div class="pv-panel-head"><span class="pv-panel-label">Lead Routing</span><span class="pv-panel-meta">Live · 3 rules active</span></div><div style="padding:20px 16px 20px"><svg viewBox="0 0 380 190" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block"><defs><filter id="sh" x="-20%" y="-20%" width="160%" height="160%"><feDropShadow dx="3" dy="3" stdDeviation="0" flood-color="#000" flood-opacity="1"/></filter><pattern id="rtgrid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0 L0 0 0 12" fill="none" stroke="rgba(0,0,0,.04)" stroke-width="1"/></pattern></defs><rect width="380" height="190" fill="#fff" rx="0"/><rect width="380" height="190" fill="url(#rtgrid)"/><!-- NEW LEAD node with pulse --><circle cx="26" cy="95" r="24" fill="none" stroke="#0474fc" stroke-width="1"><animate attributeName="r" values="22;32;22" dur="2s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;0;0.3" dur="2s" begin="0.3s" repeatCount="indefinite"/></circle><circle cx="26" cy="95" r="22" fill="#0474fc" stroke="#000" stroke-width="2" filter="url(#sh)"/><text x="26" y="92" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="Archivo,sans-serif" letter-spacing="0.5">NEW</text><text x="26" y="103" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" font-family="Archivo,sans-serif" letter-spacing="0.5">LEAD</text><!-- input connector draws in --><path id="rt-in" d="M48,95 L91,95" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="43" stroke-dashoffset="43"><animate attributeName="stroke-dashoffset" from="43" to="0" dur="0.4s" begin="0.1s" fill="freeze"/></path><!-- router diamond appears --><polygon points="118,70 145,95 118,120 91,95" fill="#16145b" stroke="#000" stroke-width="2" filter="url(#sh)" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="0.5s" fill="freeze"/></polygon><text x="118" y="99" text-anchor="middle" font-size="7" font-weight="800" fill="#fff" font-family="Archivo,sans-serif" letter-spacing="0.6" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.25s" begin="0.5s" fill="freeze"/>ROUTER</text><!-- branch paths draw simultaneously after router --><path id="rt-sdr" d="M145,95 C190,95 220,42 294,42" fill="none" stroke="#fa4aad" stroke-width="2.5" stroke-dasharray="195" stroke-dashoffset="195"><animate attributeName="stroke-dashoffset" from="195" to="0" dur="0.6s" begin="0.75s" fill="freeze"/></path><path id="rt-nrt" d="M145,95 L294,95" fill="none" stroke="#00eeff" stroke-width="2.5" stroke-dasharray="149" stroke-dashoffset="149"><animate attributeName="stroke-dashoffset" from="149" to="0" dur="0.6s" begin="0.75s" fill="freeze"/></path><path id="rt-arc" d="M145,95 C190,95 220,148 294,148" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="6,3 195" stroke-dashoffset="195"><animate attributeName="stroke-dashoffset" from="195" to="0" dur="0.6s" begin="0.75s" fill="freeze"/></path><!-- destination pills appear after branches --><g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.5s" fill="freeze"/><rect x="297" y="29" width="62" height="26" rx="13" fill="#fa4aad" stroke="#000" stroke-width="2" filter="url(#sh)"/><text x="328" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" font-family="Archivo,sans-serif" letter-spacing="0.5">SDR</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.5s" fill="freeze"/><rect x="297" y="82" width="62" height="26" rx="13" fill="#00eeff" stroke="#000" stroke-width="2" filter="url(#sh)"/><text x="328" y="99" text-anchor="middle" font-size="7.5" font-weight="800" fill="#000" font-family="Archivo,sans-serif" letter-spacing="0.3">NURTURE</text></g><g opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" begin="1.5s" fill="freeze"/><rect x="297" y="135" width="62" height="26" rx="13" fill="#fff" stroke="#000" stroke-width="2" filter="url(#sh)"/><text x="328" y="152" text-anchor="middle" font-size="7.5" font-weight="800" fill="#16145b" font-family="Archivo,sans-serif" letter-spacing="0.3">ARCHIVE</text></g><!-- dots start after all structure is visible --><circle r="6" fill="#0474fc" stroke="#000" stroke-width="2"><animateMotion dur="1s" repeatCount="indefinite" begin="1.8s"><mpath href="#rt-in"/></animateMotion></circle><circle r="6" fill="#0474fc" stroke="#000" stroke-width="2"><animateMotion dur="1s" repeatCount="indefinite" begin="2.4s"><mpath href="#rt-in"/></animateMotion></circle><circle r="6" fill="#fa4aad" stroke="#000" stroke-width="2"><animateMotion dur="1.8s" repeatCount="indefinite" begin="2.0s"><mpath href="#rt-sdr"/></animateMotion></circle><circle r="6" fill="#fa4aad" stroke="#000" stroke-width="2"><animateMotion dur="1.8s" repeatCount="indefinite" begin="3.0s"><mpath href="#rt-sdr"/></animateMotion></circle><circle r="6" fill="#00eeff" stroke="#000" stroke-width="2"><animateMotion dur="1.5s" repeatCount="indefinite" begin="2.2s"><mpath href="#rt-nrt"/></animateMotion></circle><circle r="5" fill="#fff" stroke="#000" stroke-width="2"><animateMotion dur="2.2s" repeatCount="indefinite" begin="2.5s"><mpath href="#rt-arc"/></animateMotion></circle></svg></div></div>',
+    // 2 - Build
+    '<div class="pv-panel"><div class="pv-panel-head"><span class="pv-panel-label">Pipeline</span><span class="pv-panel-meta">New Business · 4 stages</span></div><div class="pv-kanban"><div class="pv-kb-col"><div class="pv-kb-head" style="background:#0474fc;color:#fff">QUALIFIED</div><div class="pv-kb-card"><span class="pv-kb-name">Lattice</span><span class="pv-kb-amt">$18K</span></div><div class="pv-kb-card"><span class="pv-kb-name">Workato</span><span class="pv-kb-amt">$31K</span></div><div class="pv-kb-card pv-kb-active" style="animation-delay:0s"><span class="pv-kb-name">Acme Corp</span><span class="pv-kb-amt">$52K</span></div></div><div class="pv-kb-col"><div class="pv-kb-head" style="background:#00eeff;color:#000">DEMO</div><div class="pv-kb-card"><span class="pv-kb-name">Rippling</span><span class="pv-kb-amt">$44K</span></div><div class="pv-kb-card pv-kb-active" style="animation-delay:2s"><span class="pv-kb-name">Acme Corp</span><span class="pv-kb-amt">$52K</span></div></div><div class="pv-kb-col"><div class="pv-kb-head" style="background:#ffe100;color:#000">PROPOSAL</div><div class="pv-kb-card"><span class="pv-kb-name">HiBob</span><span class="pv-kb-amt">$22K</span></div><div class="pv-kb-card"><span class="pv-kb-name">Deel</span><span class="pv-kb-amt">$67K</span></div><div class="pv-kb-card pv-kb-active" style="animation-delay:4s"><span class="pv-kb-name">Acme Corp</span><span class="pv-kb-amt">$52K</span></div></div><div class="pv-kb-col"><div class="pv-kb-head" style="background:#fa4aad;color:#fff">WON</div><div class="pv-kb-card"><span class="pv-kb-name">Notion</span><span class="pv-kb-amt">$29K</span></div><div class="pv-kb-card pv-kb-active" style="animation-delay:6s"><span class="pv-kb-name">Acme Corp</span><span class="pv-kb-amt">$52K</span></div></div></div></div>',
+    // 3 - Keep Clean
+    '<div class="pv-panel"><div class="pv-panel-head"><span class="pv-panel-label">CRM Health</span><span class="pv-panel-meta">Live · Daily</span></div><div class="pv-dash"><div class="pv-dash-top"><div style="display:flex;flex-direction:column;align-items:center;gap:7px;flex-shrink:0"><svg viewBox="0 0 90 90" width="88" height="88" xmlns="http://www.w3.org/2000/svg"><circle cx="45" cy="45" r="31" fill="none" stroke="#e8e8e8" stroke-width="11"/><circle cx="45" cy="45" r="31" fill="none" stroke="#00eeff" stroke-width="11" stroke-linecap="round" transform="rotate(-90 45 45)" class="pv-donut-arc"/><circle cx="45" cy="45" r="37" fill="none" stroke="#000" stroke-width="1.5"/><circle cx="45" cy="45" r="25" fill="none" stroke="#000" stroke-width="1.5"/><text x="45" y="42" text-anchor="middle" font-size="18" font-weight="900" fill="#16145b" font-family="Archivo,sans-serif">94</text><text x="45" y="53" text-anchor="middle" font-size="8" fill="#16145b" font-family="Archivo,sans-serif">/100</text></svg><span class="pv-dash-status ok">Healthy</span></div><div class="pv-linechart-wrap"><span class="pv-linechart-label">7-day trend</span><svg viewBox="0 0 150 72" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block"><polygon points="5,67 5,67 27,56 49,46 71,36 93,25 116,15 142,5 142,67" fill="#00eeff" fill-opacity="0.14" class="pv-area-anim"/><line x1="5" y1="5" x2="5" y2="67" stroke="#e0e0e0" stroke-width="1"/><line x1="5" y1="67" x2="145" y2="67" stroke="#000" stroke-width="1.5"/><polyline points="5,67 27,56 49,46 71,36 93,25 116,15 142,5" fill="none" stroke="#00eeff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" class="pv-line-anim"/><circle cx="142" cy="5" r="4" fill="#00eeff" stroke="#000" stroke-width="1.5"><animate attributeName="r" values="4;7;4" dur="1.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0.6;1" dur="1.5s" repeatCount="indefinite"/></circle><text x="2" y="71" font-size="7" fill="#16145b" font-family="Archivo,sans-serif">Mon</text><text x="122" y="71" font-size="7" fill="#16145b" font-family="Archivo,sans-serif">Sun</text><text x="134" y="13" font-size="8" font-weight="700" fill="#16145b" font-family="Archivo,sans-serif">94</text></svg></div></div><div class="pv-hbars"><div class="pv-hbar"><span class="pv-hbar-label">Email</span><div class="pv-hbar-track"><div class="pv-hbar-fill pv-bar-fill-anim" style="width:98%;background:#00eeff;animation-delay:.3s"></div></div><span class="pv-hbar-val">98%</span></div><div class="pv-hbar"><span class="pv-hbar-label">Company</span><div class="pv-hbar-track"><div class="pv-hbar-fill pv-bar-fill-anim" style="width:89%;background:#00eeff;animation-delay:.5s"></div></div><span class="pv-hbar-val">89%</span></div><div class="pv-hbar"><span class="pv-hbar-label">Job Title</span><div class="pv-hbar-track"><div class="pv-hbar-fill pv-bar-fill-anim" style="width:81%;background:#ffe100;animation-delay:.7s"></div></div><span class="pv-hbar-val">81%</span></div><div class="pv-hbar"><span class="pv-hbar-label">Phone</span><div class="pv-hbar-track"><div class="pv-hbar-fill pv-bar-fill-anim" style="width:72%;background:#ffe100;animation-delay:.9s"></div></div><span class="pv-hbar-val">72%</span></div></div></div></div>'
+  ];
+  var titles = ['CRM Audit Report','Record Cleanup','CRM Build Status','CRM Health Monitor'];
+  var steps = document.querySelectorAll('#crm-process .process-step');
+  var body = document.querySelector('#crm-process .process-visual-body');
+  if(!steps.length || !body) return;
+  steps.forEach(function(step, i){
+    step.addEventListener('click', function(){
+      steps.forEach(function(s){ s.classList.remove('is-active'); });
+      step.classList.add('is-active');
+      body.classList.add('fading');
+      setTimeout(function(){
+        body.innerHTML = panels[i];
+        body.classList.remove('fading');
+      }, 160);
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var pct=[25,50,75,100];
+  function initIntake(w){
+    var sel={};
+    var card=w.querySelector('.disc-intake');
+    var calReveal=w.querySelector('.disc-intake-cal-reveal');
+    function $f(name){return w.querySelector('[data-field="'+name+'"]');}
+    function showStep(n){
+      w.querySelectorAll('.disc-intake-step').forEach(function(s){s.classList.remove('is-active');});
+      w.querySelector('.disc-intake-step[data-step="'+n+'"]').classList.add('is-active');
+      w.querySelector('.disc-intake-stepnum').textContent=n;
+      w.querySelector('.disc-intake-progress-fill').style.width=pct[n-1]+'%';
+    }
+    w.querySelectorAll('.disc-intake-card').forEach(function(c){
+      c.addEventListener('click',function(){
+        var g=this.dataset.group;
+        w.querySelectorAll('.disc-intake-card[data-group="'+g+'"]').forEach(function(x){x.classList.remove('is-selected');});
+        this.classList.add('is-selected');
+        sel[g]=this.dataset.value;
+        var nb=this.closest('.disc-intake-step').querySelector('.disc-intake-btn-next');
+        if(nb) nb.disabled=false;
+      });
+    });
+    w.querySelectorAll('.disc-intake-input').forEach(function(inp){
+      inp.addEventListener('input',function(){this.classList.remove('is-error');});
+    });
+    w.addEventListener('click',function(e){
+      var btn=e.target.closest('[data-action]');
+      if(!btn) return;
+      var action=btn.dataset.action;
+      var step=parseInt(btn.dataset.step)||0;
+      if(action==='next'){
+        if(step===1){
+          var nm=$f('full-name').value.trim();
+          var em=$f('email').value.trim();
+          if(!nm){$f('full-name').classList.add('is-error');$f('full-name').focus();return;}
+          if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$f('email').classList.add('is-error');$f('email').focus();return;}
+        }
+        if(step===2){
+          var ind=$f('industry').value.trim();
+          var rl=$f('role').value.trim();
+          if(!ind){$f('industry').classList.add('is-error');$f('industry').focus();return;}
+          if(!rl){$f('role').classList.add('is-error');$f('role').focus();return;}
+        }
+        showStep(step+1);
+      }
+      if(action==='prev') showStep(step-1);
+      if(action==='submit'){
+        var name=$f('full-name').value.trim();
+        var email=$f('email').value.trim();
+        fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+          body:new URLSearchParams({'form-name':'discovery-intake','full-name':name,'email':email,
+            'linkedin':$f('linkedin').value.trim(),'industry':$f('industry').value.trim(),
+            'role':$f('role').value.trim(),'growth-stage':sel.stage||'','pain-point':sel.pain||''
+          }).toString()
+        }).catch(function(){});
+        card.style.display='none';
+        calReveal.style.display='flex';
+        w.querySelector('.disc-intake-calname').textContent=name.split(' ')[0];
+        var wrap=w.querySelector('.disc-intake-cal-wrap');
+        var div=document.createElement('div');
+        div.className='calendly-inline-widget';
+        div.dataset.url='https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad&name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email);
+        div.style.cssText='min-width:280px;height:680px;';
+        wrap.appendChild(div);
+        if(!window._calLoaded){
+          window._calLoaded=true;
+          var sc=document.createElement('script');
+          sc.src='https://assets.calendly.com/assets/external/widget.js';
+          sc.async=true;
+          document.body.appendChild(sc);
+        } else if(window.Calendly){
+          window.Calendly.initInlineWidgets();
+        }
+      }
+    });
+  }
+  document.querySelectorAll('.disc-intake-instance').forEach(function(w){initIntake(w);});
+})();
+</script>
+
+</body>
+</html>
