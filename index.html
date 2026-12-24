@@ -599,9 +599,10 @@ mark.mv-hl{background:#fa4aad;color:#fff;padding:0 .22em;-webkit-box-decoration-
 /* Blog preview — same design system as blog.html */
 #mv-blog .mv-inner{display:flex;flex-direction:column;gap:48px}
 .hblog-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
-.hblog-section-head h2{margin:0;font-family:var(--nx-font-display);font-size:clamp(28px,4vw,54px);line-height:1.1;font-weight:900}
-.hblog-see-all{display:inline-flex;align-items:center;gap:6px;font:800 15px/1 var(--nx-font-display);color:var(--nx-navy);text-decoration:none;white-space:nowrap;padding-bottom:4px;border-bottom:2px solid var(--nx-navy);transition:opacity .15s}
-.hblog-see-all:hover{opacity:.6}
+.hblog-section-head h2{margin:0;font-family:var(--nx-font-display);font-size:clamp(28px,4vw,54px);line-height:1.1;font-weight:900;color:#fff}
+.hblog-section-head h2 mark{background:var(--nx-pink);color:#fff;padding:0 .22em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hblog-see-all{display:inline-flex;align-items:center;gap:6px;font:800 15px/1 var(--nx-font-display);color:#fff;text-decoration:none;white-space:nowrap;padding-bottom:4px;border-bottom:2px solid #fff;transition:opacity .15s}
+.hblog-see-all:hover{opacity:.7}
 .hblog-post-tag{display:inline-flex;align-items:center;width:fit-content;color:#fff;border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-pill);padding:4px 12px;font:800 10px/1 var(--nx-font-display);letter-spacing:.10em;text-transform:uppercase;box-shadow:2px 2px 0 #000}
 .hblog-cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 .hblog-card{border:1.5px solid var(--nx-ink);border-radius:var(--nx-radius-sm);box-shadow:var(--nx-drop-sm);overflow:hidden;background:#fff;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .12s ease,box-shadow .12s ease}
@@ -1258,7 +1259,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 </section>
 
 <!-- 10. BLOG -->
-<section id="mv-blog" class="mv-sec mv-bg-paper">
+<section id="mv-blog" class="mv-sec mv-bg-blue">
   <div class="mv-inner">
     <div class="hblog-section-head">
       <h2>Field notes on fixing <mark class="mv-hl">pipeline</mark></h2>
