@@ -489,7 +489,8 @@ var CAT = {
   'Outbound':   {bg:'#ccfbff',accent:'#00b8cc',icon:'M22 2L11 13 M22 2l-7 20-4-9-9-4 20-7z'},
   'RevOps':     {bg:'#e8e7f8',accent:'#16145b',icon:'M3 3h18v18H3z M3 9h18 M3 15h18 M9 3v18 M15 3v18'},
   'Automation': {bg:'#fed7ed',accent:'#c0007a',icon:'M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z M12 8v4l3 3'},
-  'Analytics':  {bg:'#fffacc',accent:'#b89000',icon:'M18 20V10 M12 20V4 M6 20v-6'}
+  'Analytics':  {bg:'#fffacc',accent:'#b89000',icon:'M18 20V10 M12 20V4 M6 20v-6'},
+  'AI':         {bg:'#ede9fe',accent:'#7c3aed',icon:'M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z M8 12h8 M12 8l4 4-4 4'}
 };
 function catBg(c){return (CAT[c]||{bg:'#f0f0f0'}).bg}
 function catAccent(c){return (CAT[c]||{accent:'#000'}).accent}
@@ -724,7 +725,10 @@ async function loadArticles(){
     }catch(e){}
   }
 
-  allArticles = articles;
+  allArticles = articles.map(function(a){
+    if(a.category === 'AI Tools') a.category = 'AI';
+    return a;
+  });
   document.getElementById('blogSkeleton').style.display='none';
   buildFilters();
   renderAll();
