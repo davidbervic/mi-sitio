@@ -160,6 +160,8 @@ button{font:inherit;border:none;background:none;cursor:pointer}
 .art-stat-label{font:400 13px/1.4 var(--nx-font-text);color:var(--nx-ink-soft)}
 
 /* ── Comparison table ────────────────────────────────────── */
+.art-table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:28px 0}
+.art-table-wrap table{width:100%;border-collapse:collapse;margin:0;font:400 14px/1.5 var(--nx-font-text)}
 .art-body-inner table{width:100%;border-collapse:collapse;margin:28px 0;font:400 14px/1.5 var(--nx-font-text)}
 .art-body-inner th{background:var(--nx-navy);color:#fff;font:700 13px/1.2 var(--nx-font-display);padding:12px 16px;text-align:left;letter-spacing:.02em}
 .art-body-inner td{padding:11px 16px;border-bottom:1px solid #e8e8e8;color:var(--nx-ink);vertical-align:top}
