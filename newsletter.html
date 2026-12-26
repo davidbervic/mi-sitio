@@ -18,6 +18,7 @@
 <meta name="twitter:title" content="Muvap Newsletter · Weekly RevOps tactics for B2B teams">
 <meta name="twitter:description" content="One email per week. CRM fixes, outbound plays and automation ideas your revenue team can actually use.">
 <meta name="twitter:image" content="https://davidbervic.com/images/og-default.webp">
+<link rel="canonical" href="https://davidbervic.com/newsletter.html">
 <meta name="theme-color" content="#0474fc">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -288,8 +289,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <img src="images/logo-smartlead.webp" alt="Smartlead">
       </div>
       <div class="hero-cta-wrap">
-        <form class="nw-subscribe-form" onsubmit="return false">
-          <input type="email" placeholder="Your work email" class="nw-email-input" required>
+        <form class="nw-subscribe-form" name="newsletter-subscribe" netlify netlify-honeypot="bot-field" action="/newsletter.html" method="POST" id="newsletterForm">
+          <input type="hidden" name="form-name" value="newsletter-subscribe">
+          <input type="hidden" name="bot-field" style="display:none">
+          <input type="email" name="email" placeholder="Your work email" class="nw-email-input" required>
           <button type="submit" class="nw-subscribe-btn">Subscribe →</button>
         </form>
       </div>
