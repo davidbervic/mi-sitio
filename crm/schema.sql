@@ -107,3 +107,37 @@ create policy "auth_all_contacts"   on contacts   for all using (auth.role() = '
 create policy "auth_all_leads"      on leads      for all using (auth.role() = 'authenticated');
 create policy "auth_all_deals"      on deals      for all using (auth.role() = 'authenticated');
 create policy "auth_all_activities" on activities for all using (auth.role() = 'authenticated');
+
+-- ─── CUSTOM FIELDS ────────────────────────────────────────────────────────────
+
+-- Field definitions per object type
+create table if not exists custom_fields (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz default now(),
+  object_type text not null check (object_type in ('leads','contacts','companies','deals')),
+  field_label text not null,
+  field_name  text not null,
+  field_type  text not null check (field_type in ('text','number','date','select','boolean','email','phone','url')),
+  options     jsonb default '[]'::jsonb,
+  required    boolean default false,
+  sort_order  integer default 0
+);
+
+-- Values per record
+create table if not exists custom_field_values (
+  id         uuid primary key default gen_random_uuid(),
+  created_at timestamptz default now(),
+  field_id   uuid not null references custom_fields(id) on delete cascade,
+  record_id  uuid not null,
+  value      text,
+  unique(field_id, record_id)
+);
+
+create index if not exists idx_cfv_record on custom_field_values(record_id);
+create index if not exists idx_cf_object on custom_fields(object_type);
+
+alter table custom_fields       enable row level security;
+alter table custom_field_values enable row level security;
+
+create policy "auth_all_custom_fields"  on custom_fields       for all using (auth.role() = 'authenticated');
+create policy "auth_all_cfv"            on custom_field_values for all using (auth.role() = 'authenticated');
