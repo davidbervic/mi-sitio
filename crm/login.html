@@ -6,19 +6,22 @@
 <title>Muvap CRM — Acceso</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Archivo Expanded";src:url('../fonts/ArchivoExpanded.woff2') format('woff2');font-weight:400 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
   --blue:#0474fc;--pink:#fa4aad;--navy:#16145b;
   --ink:#000;--surface:#fcfcfc;--card:#fff;
   --shadow-sm:3px 3px 0 #000;--shadow-md:5px 5px 0 #000;
   --radius:8px;--stroke:2px;
+  --font-display:"Archivo Expanded","Archivo",'Helvetica Neue',Arial,sans-serif;
+  --font-text:'Archivo','Helvetica Neue',Arial,sans-serif;
 }
 body{
   min-height:100vh;background:var(--blue);
   display:flex;align-items:center;justify-content:center;
-  font-family:'Archivo',system-ui,sans-serif;
+  font-family:var(--font-text);
   background-image:
     linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),
     linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
@@ -29,16 +32,13 @@ body{
   border-radius:var(--radius);box-shadow:var(--shadow-md);
   padding:40px 36px;width:100%;max-width:400px;
 }
-.logo{
-  font-family:'Archivo Black',sans-serif;font-size:22px;
-  color:var(--navy);letter-spacing:-.02em;margin-bottom:6px;
-}
-.logo span{color:var(--blue)}
-.subtitle{font-size:14px;color:#555;margin-bottom:32px}
-label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.logo{margin-bottom:8px}
+.logo img{height:38px;width:auto}
+.subtitle{font-size:14px;color:#555;margin-bottom:32px;font-family:var(--font-text)}
+label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;font-family:var(--font-display);letter-spacing:.06em;text-transform:uppercase}
 input{
   width:100%;padding:11px 14px;border:var(--stroke) solid var(--ink);
-  border-radius:var(--radius);font-size:14px;font-family:inherit;
+  border-radius:var(--radius);font-size:14px;font-family:var(--font-text);
   background:#fff;color:var(--navy);margin-bottom:18px;
   transition:box-shadow .1s;
 }
@@ -46,8 +46,8 @@ input:focus{outline:none;box-shadow:var(--shadow-sm)}
 .btn{
   width:100%;padding:13px;background:var(--pink);color:#fff;
   border:var(--stroke) solid var(--ink);border-radius:var(--radius);
-  box-shadow:var(--shadow-sm);font:700 15px/1 'Archivo Black',sans-serif;
-  cursor:pointer;letter-spacing:.01em;transition:transform .08s,box-shadow .08s;
+  box-shadow:var(--shadow-sm);font:800 14px/1 var(--font-display);
+  cursor:pointer;letter-spacing:.04em;transition:transform .08s,box-shadow .08s;
 }
 .btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-md)}
 .btn:active{transform:translate(2px,2px);box-shadow:none}
@@ -60,7 +60,7 @@ input:focus{outline:none;box-shadow:var(--shadow-sm)}
 </head>
 <body>
 <div class="card">
-  <div class="logo">Muvap <span>CRM</span></div>
+  <div class="logo"><img src="../images/muvap-logo.webp" alt="Muvap"></div>
   <div class="subtitle">Accede con tu cuenta</div>
   <div class="error" id="err"></div>
   <form id="loginForm">
