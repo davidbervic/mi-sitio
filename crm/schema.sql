@@ -141,3 +141,22 @@ alter table custom_field_values enable row level security;
 
 create policy "auth_all_custom_fields"  on custom_fields       for all using (auth.role() = 'authenticated');
 create policy "auth_all_cfv"            on custom_field_values for all using (auth.role() = 'authenticated');
+
+-- Scoring rules (user-defined, not hardcoded)
+create table if not exists scoring_rules (
+  id          uuid primary key default gen_random_uuid(),
+  created_at  timestamptz default now(),
+  object_type text not null check (object_type in ('leads','deals')),
+  label       text,
+  field       text not null,
+  operator    text not null check (operator in ('not_empty','is_empty','equals','not_equals','greater_than','less_than','contains')),
+  value       text,
+  points      integer not null default 10,
+  active      boolean not null default true,
+  sort_order  integer default 0
+);
+
+create index if not exists idx_sr_object on scoring_rules(object_type, active);
+
+alter table scoring_rules enable row level security;
+create policy "auth_all_scoring_rules" on scoring_rules for all using (auth.role() = 'authenticated');
