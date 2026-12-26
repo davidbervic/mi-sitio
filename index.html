@@ -2123,6 +2123,19 @@ setLang(currentLang);
           var em=$f('email').value.trim();
           if(!nm){$f('full-name').classList.add('is-error');$f('full-name').focus();return;}
           if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$f('email').classList.add('is-error');$f('email').focus();return;}
+          if(!w._calPreDiv){
+            var preDiv=document.createElement('div');
+            preDiv.style.cssText='min-width:280px;height:680px;position:absolute;visibility:hidden;pointer-events:none;';
+            w.querySelector('.disc-intake-cal-wrap').appendChild(preDiv);
+            w._calPreDiv=preDiv;
+            var calUrl='https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad&name='+encodeURIComponent(nm)+'&email='+encodeURIComponent(em);
+            var tryInit=function(){
+              if(window.Calendly&&window.Calendly.initInlineWidget){
+                window.Calendly.initInlineWidget({parentElement:preDiv,url:calUrl});
+              }else{setTimeout(tryInit,300);}
+            };
+            tryInit();
+          }
         }
         if(step===2){
           var ind=$f('industry').value.trim();
@@ -2146,19 +2159,19 @@ setLang(currentLang);
         calReveal.style.display='flex';
         w.querySelector('.disc-intake-calname').textContent=name.split(' ')[0];
         var wrap=w.querySelector('.disc-intake-cal-wrap');
-        var div=document.createElement('div');
-        div.className='calendly-inline-widget';
-        div.dataset.url='https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad&name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email);
-        div.style.cssText='min-width:280px;height:680px;';
-        wrap.appendChild(div);
-        if(!window._calLoaded){
-          window._calLoaded=true;
-          var sc=document.createElement('script');
-          sc.src='https://assets.calendly.com/assets/external/widget.js';
-          sc.async=true;
-          document.body.appendChild(sc);
-        } else if(window.Calendly){
-          window.Calendly.initInlineWidgets();
+        var preloaded=w._calPreDiv||null;
+        if(preloaded){
+          preloaded.style.position='';
+          preloaded.style.visibility='visible';
+          preloaded.style.pointerEvents='';
+        } else {
+          var div=document.createElement('div');
+          div.className='calendly-inline-widget';
+          div.dataset.url='https://calendly.com/davidbervic/discovery-call?hide_gdpr_banner=1&primary_color=fa4aad&name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email);
+          div.style.cssText='min-width:280px;height:680px;';
+          wrap.appendChild(div);
+          if(window.Calendly){window.Calendly.initInlineWidgets();}
+          else{var sc=document.createElement('script');sc.src='https://assets.calendly.com/assets/external/widget.js';sc.async=true;document.body.appendChild(sc);}
         }
       }
     });
