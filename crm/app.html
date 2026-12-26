@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muvap CRM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#0474fc;--pink:#fa4aad;--navy:#16145b;
+  --ink:#000;--muted:#555;--surface:#f4f6f9;--card:#fff;
+  --cyan:#00eeff;--yellow:#ffe100;
+  --shadow-sm:3px 3px 0 #000;--shadow-md:5px 5px 0 #000;
+  --radius:8px;--stroke:2px;
+  --success:#15803d;--success-bg:#dcfce7;
+  --danger:#dc2626;--danger-bg:#fee2e2;
+  --warning:#d97706;--warning-bg:#fef3c7;
+}
+body{font-family:'Archivo',system-ui,sans-serif;background:var(--surface);color:var(--navy);font-size:14px;height:100vh;display:flex;overflow:hidden}
+
+/* SIDEBAR */
+.sidebar{
+  width:220px;flex-shrink:0;background:var(--blue);
+  display:flex;flex-direction:column;height:100vh;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.sb-logo{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sb-logo-text{font-family:'Archivo Black',sans-serif;font-size:18px;color:#fff;letter-spacing:-.02em}
+.sb-logo-text span{color:var(--yellow)}
+.sb-logo-sub{font-size:11px;color:rgba(255,255,255,.5);margin-top:2px}
+.sb-nav{flex:1;padding:12px 10px;overflow-y:auto}
+.sb-section{font-size:10px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;padding:14px 8px 6px}
+.sb-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;
+  border-radius:var(--radius);cursor:pointer;font-size:13px;
+  color:rgba(255,255,255,.75);font-weight:500;margin-bottom:2px;
+  transition:background .1s,color .1s;position:relative;
+}
+.sb-item:hover{background:rgba(255,255,255,.12);color:#fff}
+.sb-item.active{background:#fff;color:var(--blue);font-weight:700}
+.sb-item svg{width:17px;height:17px;flex-shrink:0;stroke-width:2;stroke:currentColor;fill:none}
+.sb-badge{margin-left:auto;background:var(--pink);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px}
+.sb-item.active .sb-badge{background:var(--pink);color:#fff}
+.sb-bottom{padding:12px 10px 20px;border-top:1px solid rgba(255,255,255,.12)}
+.sb-user{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--radius);cursor:pointer}
+.sb-user:hover{background:rgba(255,255,255,.1)}
+.sb-avatar{width:32px;height:32px;border-radius:50%;background:var(--pink);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.sb-user-name{font-size:13px;color:#fff;font-weight:600}
+.sb-user-role{font-size:11px;color:rgba(255,255,255,.5)}
+.sb-logout{font-size:11px;color:rgba(255,255,255,.4);margin-left:auto;cursor:pointer}
+.sb-logout:hover{color:#fff}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.topbar{
+  background:var(--card);border-bottom:var(--stroke) solid var(--ink);
+  padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;
+}
+.topbar-title{font-family:'Archivo Black',sans-serif;font-size:17px;color:var(--navy)}
+.topbar-actions{display:flex;gap:8px;align-items:center}
+.content{flex:1;overflow-y:auto;padding:24px}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 16px;border-radius:var(--radius);font:600 13px/1 'Archivo',sans-serif;
+  cursor:pointer;border:var(--stroke) solid var(--ink);transition:transform .08s,box-shadow .08s;
+}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-sm)}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn-primary{background:var(--pink);color:#fff;box-shadow:var(--shadow-sm)}
+.btn-secondary{background:var(--card);color:var(--navy)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-danger{background:var(--danger-bg);color:var(--danger);border-color:var(--danger)}
+
+/* CARDS */
+.card{background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
+.card-pad{padding:20px}
+
+/* GRID STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:18px 20px}
+.stat-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
+.stat-value{font-family:'Archivo Black',sans-serif;font-size:28px;color:var(--navy)}
+.stat-sub{font-size:12px;color:var(--muted);margin-top:4px}
+
+/* KANBAN */
+.kanban-wrap{display:flex;gap:16px;overflow-x:auto;padding-bottom:16px;min-height:400px}
+.k-col{min-width:200px;width:200px}
+.k-col-head{display:flex;align-items:center;justify-content:space-between;padding:0 2px 10px}
+.k-col-name{font-weight:700;font-size:13px;color:var(--navy)}
+.k-col-count{font-size:11px;background:rgba(0,0,0,.08);padding:2px 7px;border-radius:99px;color:var(--muted)}
+.k-cards{}
+.k-card{
+  background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:12px;margin-bottom:10px;cursor:pointer;
+  transition:transform .08s,box-shadow .08s;
+}
+.k-card:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-md)}
+.k-card-name{font-weight:700;font-size:13px;margin-bottom:2px;color:var(--navy)}
+.k-card-co{font-size:12px;color:var(--muted);margin-bottom:10px}
+.k-card-foot{display:flex;align-items:center;justify-content:space-between}
+.k-card-amt{font-size:13px;font-weight:700;color:var(--blue)}
+.k-card-days{font-size:11px;color:var(--muted)}
+.k-card-stale .k-card-days{color:var(--danger);font-weight:700}
+.k-add-btn{
+  width:100%;padding:8px;background:transparent;border:2px dashed rgba(0,0,0,.15);
+  border-radius:var(--radius);font-size:12px;color:var(--muted);cursor:pointer;text-align:center;
+  font-family:'Archivo',sans-serif;
+}
+.k-add-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* TABLE */
+.table-wrap{background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{padding:11px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;border-bottom:var(--stroke) solid var(--ink);background:var(--surface)}
+td{padding:12px 16px;border-bottom:1px solid rgba(0,0,0,.07);font-size:13px}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:700}
+.badge-new{background:#e0eaff;color:var(--blue)}
+.badge-contacted{background:var(--warning-bg);color:var(--warning)}
+.badge-qualified{background:var(--success-bg);color:var(--success)}
+.badge-converted{background:#ede9fe;color:#7c3aed}
+.badge-disc{background:rgba(0,0,0,.07);color:var(--muted)}
+.badge-won{background:var(--success-bg);color:var(--success)}
+.badge-lost{background:var(--danger-bg);color:var(--danger)}
+
+/* SCORE BAR */
+.score-wrap{display:flex;align-items:center;gap:8px}
+.score-track{flex:1;height:5px;background:rgba(0,0,0,.1);border-radius:3px;overflow:hidden;min-width:60px}
+.score-fill{height:100%;border-radius:3px;transition:width .3s}
+
+/* SECTION HEADER */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.section-title{font-family:'Archivo Black',sans-serif;font-size:15px;color:var(--navy)}
+
+/* TASK LIST */
+.task-item{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:8px}
+.task-cb{width:18px;height:18px;border:var(--stroke) solid var(--ink);border-radius:4px;flex-shrink:0;cursor:pointer;margin-top:1px;display:flex;align-items:center;justify-content:center;background:#fff}
+.task-cb.done{background:var(--success);border-color:var(--success)}
+.task-body{flex:1}
+.task-title{font-weight:600;font-size:13px;color:var(--navy)}
+.task-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.task-due{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.due-overdue{background:var(--danger-bg);color:var(--danger)}
+.due-today{background:var(--warning-bg);color:var(--warning)}
+.due-future{background:rgba(0,0,0,.06);color:var(--muted)}
+
+/* STALE DEAL */
+.stale-item{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:8px;cursor:pointer}
+.stale-item:hover{transform:translate(-2px,-2px);box-shadow:var(--shadow-md);transition:transform .08s,box-shadow .08s}
+.stale-info{flex:1}
+.stale-name{font-weight:700;font-size:13px;color:var(--navy)}
+.stale-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.stale-days{font-size:13px;font-weight:700;color:var(--danger)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:none;align-items:center;justify-content:center}
+.overlay.open{display:flex}
+.modal{background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:8px 8px 0 #000;width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal-header{padding:20px 24px;border-bottom:var(--stroke) solid var(--ink);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-family:'Archivo Black',sans-serif;font-size:16px;color:var(--navy)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--muted);line-height:1}
+.modal-close:hover{color:var(--ink)}
+.modal-body{padding:24px}
+.modal-footer{padding:16px 24px;border-top:1px solid rgba(0,0,0,.1);display:flex;justify-content:flex-end;gap:10px}
+
+/* FORM */
+.form-group{margin-bottom:18px}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.form-input,.form-select,.form-textarea{
+  width:100%;padding:10px 13px;border:var(--stroke) solid var(--ink);border-radius:var(--radius);
+  font:14px/1.5 'Archivo',sans-serif;color:var(--navy);background:#fff;
+  transition:box-shadow .1s;
+}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;box-shadow:var(--shadow-sm)}
+.form-textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+/* DETAIL PANEL */
+.detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;display:none}
+.detail-overlay.open{display:block}
+.detail-panel{
+  position:fixed;top:0;right:0;bottom:0;width:560px;
+  background:var(--card);border-left:var(--stroke) solid var(--ink);
+  box-shadow:-6px 0 0 #000;z-index:201;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .2s ease;overflow:hidden;
+}
+.detail-panel.open{transform:translateX(0)}
+.detail-head{padding:20px 24px;border-bottom:var(--stroke) solid var(--ink);display:flex;align-items:flex-start;justify-content:space-between;background:var(--blue);background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:60px 60px}
+.detail-head-info{flex:1}
+.detail-head-name{font-family:'Archivo Black',sans-serif;font-size:18px;color:#fff}
+.detail-head-sub{font-size:13px;color:rgba(255,255,255,.7);margin-top:3px}
+.detail-stage-pill{padding:4px 12px;border-radius:99px;font-size:11px;font-weight:700;background:rgba(255,255,255,.2);color:#fff;margin-top:8px;display:inline-block}
+.detail-close{background:rgba(255,255,255,.2);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;color:#fff;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.detail-close:hover{background:rgba(255,255,255,.35)}
+.detail-body{flex:1;overflow-y:auto;display:flex}
+.detail-main{flex:1;padding:20px 24px;overflow-y:auto}
+.detail-side{width:200px;border-left:1px solid rgba(0,0,0,.1);padding:16px;overflow-y:auto;background:var(--surface)}
+.detail-section-title{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:12px;margin-top:20px}
+.detail-section-title:first-child{margin-top:0}
+.detail-field{display:flex;justify-content:space-between;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(0,0,0,.07);font-size:13px}
+.detail-field-label{color:var(--muted)}
+.detail-field-val{font-weight:600;color:var(--navy);text-align:right;max-width:120px;word-break:break-word}
+.detail-actions{display:flex;gap:8px;padding:16px 24px;border-top:var(--stroke) solid var(--ink);flex-wrap:wrap}
+
+/* TIMELINE */
+.tl{padding:0}
+.tl-item{display:flex;gap:12px;margin-bottom:16px}
+.tl-line{display:flex;flex-direction:column;align-items:center}
+.tl-dot{width:10px;height:10px;border-radius:50%;border:var(--stroke) solid var(--ink);flex-shrink:0;margin-top:3px}
+.tl-dot-call{background:var(--success);border-color:var(--success)}
+.tl-dot-email{background:var(--blue);border-color:var(--blue)}
+.tl-dot-note{background:var(--muted);border-color:var(--muted)}
+.tl-dot-task{background:var(--warning);border-color:var(--warning)}
+.tl-dot-meeting{background:var(--pink);border-color:var(--pink)}
+.tl-connector{flex:1;width:2px;background:rgba(0,0,0,.1);margin-top:4px}
+.tl-content{flex:1;padding-bottom:4px}
+.tl-type{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.tl-text{font-size:13px;color:var(--navy);margin-top:3px;line-height:1.5}
+.tl-time{font-size:11px;color:var(--muted);margin-top:4px}
+
+/* STAGE SELECTOR */
+.stage-select{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.stage-btn{padding:5px 12px;border-radius:99px;border:var(--stroke) solid var(--ink);font-size:12px;font-weight:700;cursor:pointer;background:#fff;color:var(--navy);font-family:'Archivo',sans-serif;transition:.1s}
+.stage-btn:hover{background:var(--surface)}
+.stage-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* SEARCH / FILTER BAR */
+.filter-bar{display:flex;gap:10px;margin-bottom:20px;align-items:center;flex-wrap:wrap}
+.search-input{padding:9px 13px;border:var(--stroke) solid var(--ink);border-radius:var(--radius);font:14px 'Archivo',sans-serif;background:#fff;color:var(--navy);flex:1;min-width:180px;max-width:280px}
+.search-input:focus{outline:none;box-shadow:var(--shadow-sm)}
+.filter-select{padding:9px 13px;border:var(--stroke) solid var(--ink);border-radius:var(--radius);font:13px 'Archivo',sans-serif;background:#fff;color:var(--navy);cursor:pointer}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.empty-icon{font-size:40px;margin-bottom:12px;opacity:.3}
+.empty-text{font-size:14px}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
+
+/* TOAST */
+.toast-wrap{position:fixed;bottom:24px;right:24px;z-index:999;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--navy);color:#fff;padding:12px 20px;border-radius:var(--radius);font-size:13px;font-weight:600;border:var(--stroke) solid var(--ink);box-shadow:var(--shadow-sm);animation:slideIn .2s ease}
+.toast.success{background:var(--success)}
+.toast.error{background:var(--danger)}
+@keyframes slideIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* REPORTS */
+.report-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:24px}
+.chart-bar-wrap{background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:20px}
+.chart-title{font-weight:700;font-size:13px;color:var(--navy);margin-bottom:16px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bar-label{font-size:12px;color:var(--muted);width:80px;flex-shrink:0}
+.bar-track{flex:1;height:20px;background:rgba(0,0,0,.07);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:var(--blue);transition:width .4s}
+.bar-val{font-size:12px;font-weight:700;color:var(--navy);width:50px;text-align:right}
+
+/* SETTINGS */
+.settings-section{background:var(--card);border:var(--stroke) solid var(--ink);border-radius:var(--radius);box-shadow:var(--shadow-sm);margin-bottom:20px}
+.settings-section-head{padding:16px 20px;border-bottom:1px solid rgba(0,0,0,.1);font-weight:700;font-size:14px;color:var(--navy)}
+.settings-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(0,0,0,.07)}
+.settings-row:last-child{border-bottom:none}
+.settings-row-info .settings-row-title{font-size:13px;font-weight:600;color:var(--navy)}
+.settings-row-info .settings-row-sub{font-size:12px;color:var(--muted);margin-top:2px}
+
+/* LOADING */
+.loading-screen{display:flex;align-items:center;justify-content:center;height:100vh;width:100vw;background:var(--blue);position:fixed;inset:0;z-index:9999}
+.loading-logo{font-family:'Archivo Black',sans-serif;font-size:28px;color:#fff;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+</style>
+</head>
+<body>
+
+<div class="loading-screen" id="loadingScreen">
+  <div class="loading-logo">Muvap CRM</div>
+</div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-text">Muvap <span>CRM</span></div>
+    <div class="sb-logo-sub">Go-To-Market System</div>
+  </div>
+  <div class="sb-nav">
+    <div class="sb-section">Principal</div>
+    <div class="sb-item active" data-view="today" onclick="nav('today')">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Mi día
+      <span class="sb-badge" id="todayBadge" style="display:none">0</span>
+    </div>
+    <div class="sb-section">Ventas</div>
+    <div class="sb-item" data-view="pipeline" onclick="nav('pipeline')">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/><rect x="3" y="4" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="16" width="4" height="4" rx="1"/></svg>
+      Pipeline
+    </div>
+    <div class="sb-item" data-view="leads" onclick="nav('leads')">
+      <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Leads
+    </div>
+    <div class="sb-item" data-view="contacts" onclick="nav('contacts')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Contactos
+    </div>
+    <div class="sb-item" data-view="companies" onclick="nav('companies')">
+      <svg viewBox="0 0 24 24"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M9 21V11h6v10"/></svg>
+      Empresas
+    </div>
+    <div class="sb-section">Análisis</div>
+    <div class="sb-item" data-view="reports" onclick="nav('reports')">
+      <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+      Reportes
+    </div>
+    <div class="sb-section">Sistema</div>
+    <div class="sb-item" data-view="settings" onclick="nav('settings')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      Ajustes
+    </div>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar" id="userAvatar">DB</div>
+      <div>
+        <div class="sb-user-name" id="userName">David B.</div>
+        <div class="sb-user-role">Admin</div>
+      </div>
+      <div class="sb-logout" onclick="logout()" title="Cerrar sesión">↩</div>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="topbarTitle">Mi día</div>
+    <div class="topbar-actions" id="topbarActions"></div>
+  </div>
+  <div class="content" id="content"></div>
+</div>
+
+<!-- DETAIL PANEL -->
+<div class="detail-overlay" id="detailOverlay" onclick="closeDetail()"></div>
+<div class="detail-panel" id="detailPanel">
+  <div class="detail-head">
+    <div class="detail-head-info">
+      <div class="detail-head-name" id="dpName"></div>
+      <div class="detail-head-sub" id="dpSub"></div>
+      <div class="detail-stage-pill" id="dpStage"></div>
+    </div>
+    <button class="detail-close" onclick="closeDetail()">×</button>
+  </div>
+  <div class="detail-body">
+    <div class="detail-main" id="dpMain"></div>
+    <div class="detail-side" id="dpSide"></div>
+  </div>
+  <div class="detail-actions" id="dpActions"></div>
+</div>
+
+<!-- MODAL -->
+<div class="overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// ─── CONFIG ───────────────────────────────────────────────────────────────
+const SB_URL = 'https://nmtedxypnjmztnenmouy.supabase.co';
+const SB_KEY = 'sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP';
+const sb = supabase.createClient(SB_URL, SB_KEY);
+
+const DEAL_STAGES = ['contacted','discovery','proposal','negotiation','closed_won','closed_lost'];
+const STAGE_LABELS = {contacted:'Contactado',discovery:'Discovery',proposal:'Propuesta',negotiation:'Negociación',closed_won:'Cerrado Won',closed_lost:'Cerrado Lost'};
+const LEAD_STAGES = ['new','contacted','qualified','disqualified'];
+const LEAD_LABELS = {new:'Nuevo',contacted:'Contactado',qualified:'Calificado',disqualified:'Descartado'};
+
+let currentView = 'today';
+let currentUser = null;
+
+// ─── INIT ──────────────────────────────────────────────────────────────────
+async function init() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { window.location.href = 'login.html'; return; }
+  currentUser = session.user;
+  const email = currentUser.email || '';
+  const initials = email.substring(0,2).toUpperCase();
+  document.getElementById('userAvatar').textContent = initials;
+  document.getElementById('userName').textContent = email.split('@')[0];
+  document.getElementById('loadingScreen').style.display = 'none';
+  await updateTodayBadge();
+  nav('today');
+}
+
+// ─── NAVIGATION ───────────────────────────────────────────────────────────
+function nav(view) {
+  currentView = view;
+  document.querySelectorAll('.sb-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === view);
+  });
+  const titles = {today:'Mi día',pipeline:'Pipeline',leads:'Leads',contacts:'Contactos',companies:'Empresas',reports:'Reportes',settings:'Ajustes'};
+  document.getElementById('topbarTitle').textContent = titles[view] || view;
+  const actions = document.getElementById('topbarActions');
+  actions.innerHTML = '';
+  const views = {today:renderToday,pipeline:renderPipeline,leads:renderLeads,contacts:renderContacts,companies:renderCompanies,reports:renderReports,settings:renderSettings};
+  if (views[view]) views[view]();
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────
+function toast(msg, type='') {
+  const wrap = document.getElementById('toastWrap');
+  const t = document.createElement('div');
+  t.className = 'toast' + (type ? ' '+type : '');
+  t.textContent = msg;
+  wrap.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────────────
+function openModal(title, bodyHTML, footerHTML) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHTML;
+  document.getElementById('modalFooter').innerHTML = footerHTML;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// ─── DETAIL PANEL ─────────────────────────────────────────────────────────
+function openDetail(name, sub, stage, mainHTML, sideHTML, actionsHTML) {
+  document.getElementById('dpName').textContent = name;
+  document.getElementById('dpSub').textContent = sub;
+  document.getElementById('dpStage').textContent = stage;
+  document.getElementById('dpMain').innerHTML = mainHTML;
+  document.getElementById('dpSide').innerHTML = sideHTML;
+  document.getElementById('dpActions').innerHTML = actionsHTML;
+  document.getElementById('detailOverlay').classList.add('open');
+  document.getElementById('detailPanel').classList.add('open');
+}
+function closeDetail() {
+  document.getElementById('detailOverlay').classList.remove('open');
+  document.getElementById('detailPanel').classList.remove('open');
+}
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────
+function daysAgo(dateStr) {
+  if (!dateStr) return 0;
+  return Math.floor((Date.now() - new Date(dateStr)) / 86400000);
+}
+function formatDate(d) {
+  if (!d) return '—';
+  return new Date(d).toLocaleDateString('es-MX', {day:'numeric',month:'short',year:'numeric'});
+}
+function fmt(n) {
+  if (!n) return '—';
+  return '$' + Number(n).toLocaleString('es-MX');
+}
+function scoreColor(s) {
+  if (s >= 70) return '#15803d';
+  if (s >= 40) return '#d97706';
+  return '#dc2626';
+}
+function leadBadge(stage) {
+  const map = {new:'badge-new',contacted:'badge-contacted',qualified:'badge-qualified',disqualified:'badge-disc',converted:'badge-converted'};
+  return `<span class="badge ${map[stage]||'badge-disc'}">${LEAD_LABELS[stage]||stage}</span>`;
+}
+function dealStageBadge(stage) {
+  const map = {closed_won:'badge-won',closed_lost:'badge-lost'};
+  return `<span class="badge ${map[stage]||'badge-new'}">${STAGE_LABELS[stage]||stage}</span>`;
+}
+
+// ─── UPDATE TODAY BADGE ────────────────────────────────────────────────────
+async function updateTodayBadge() {
+  const { data } = await sb.from('activities').select('id').is('completed_at', null).not('due_at','is',null).lte('due_at', new Date().toISOString());
+  const count = data?.length || 0;
+  const badge = document.getElementById('todayBadge');
+  if (count > 0) { badge.textContent = count; badge.style.display = ''; }
+  else badge.style.display = 'none';
+}
+
+// ─── VIEW: MI DÍA ─────────────────────────────────────────────────────────
+async function renderToday() {
+  document.getElementById('content').innerHTML = '<div style="color:var(--muted);padding:40px;text-align:center">Cargando…</div>';
+  const now = new Date();
+  const today = now.toISOString().split('T')[0];
+
+  const [{ data: tasks }, { data: staleDeals }] = await Promise.all([
+    sb.from('activities').select('*,deals(title,stage),contacts(first_name,last_name)').is('completed_at',null).not('due_at','is',null).order('due_at').limit(20),
+    sb.from('deals').select('*,contacts(first_name,last_name),companies(name)').not('stage','in','("closed_won","closed_lost")').is('deleted_at',null).lt('stage_changed_at', new Date(Date.now()-14*86400000).toISOString()).limit(10)
+  ]);
+
+  const overdue = (tasks||[]).filter(t=>t.due_at<now.toISOString());
+  const todayTasks = (tasks||[]).filter(t=>t.due_at>=now.toISOString()&&t.due_at.split('T')[0]===today);
+  const upcoming = (tasks||[]).filter(t=>t.due_at.split('T')[0]>today);
+
+  function taskHTML(t) {
+    const d = new Date(t.due_at);
+    const isOverdue = d<now;
+    const isToday = d.toDateString()===now.toDateString();
+    const cls = isOverdue?'due-overdue':isToday?'due-today':'due-future';
+    const label = isOverdue?'Vencida':isToday?'Hoy':formatDate(t.due_at);
+    const ref = t.deals?.title || (t.contacts ? `${t.contacts.first_name||''} ${t.contacts.last_name||''}`.trim() : '—');
+    return `<div class="task-item">
+      <div class="task-cb ${t.completed_at?'done':''}" onclick="completeTask('${t.id}',this)"></div>
+      <div class="task-body">
+        <div class="task-title">${t.body||'Tarea sin descripción'}</div>
+        <div class="task-meta">${t.type||'task'} · ${ref}</div>
+      </div>
+      <span class="task-due ${cls}">${label}</span>
+    </div>`;
+  }
+
+  let html = '<div class="two-col">';
+  // Left: tasks
+  html += '<div>';
+  html += `<div class="section-header"><div class="section-title">Tareas</div><button class="btn btn-sm btn-primary" onclick="openNewTaskModal()">+ Tarea</button></div>`;
+  if (overdue.length) {
+    html += `<div style="font-size:11px;font-weight:700;color:var(--danger);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Vencidas (${overdue.length})</div>`;
+    overdue.forEach(t=>html+=taskHTML(t));
+  }
+  if (todayTasks.length) {
+    html += `<div style="font-size:11px;font-weight:700;color:var(--warning);text-transform:uppercase;letter-spacing:.07em;margin:12px 0 8px">Hoy (${todayTasks.length})</div>`;
+    todayTasks.forEach(t=>html+=taskHTML(t));
+  }
+  if (upcoming.length) {
+    html += `<div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin:12px 0 8px">Próximas</div>`;
+    upcoming.forEach(t=>html+=taskHTML(t));
+  }
+  if (!tasks?.length) html += '<div class="empty"><div class="empty-icon">✓</div><div class="empty-text">Sin tareas pendientes</div></div>';
+  html += '</div>';
+
+  // Right: stale deals
+  html += '<div>';
+  html += `<div class="section-header"><div class="section-title">Deals estancados <span style="font-size:12px;color:var(--danger)">+14 días</span></div></div>`;
+  if (staleDeals?.length) {
+    staleDeals.forEach(d=>{
+      const days = daysAgo(d.stage_changed_at);
+      const name = d.contacts ? `${d.contacts.first_name||''} ${d.contacts.last_name||''}`.trim() : d.title;
+      html += `<div class="stale-item" onclick="openDealDetail('${d.id}')">
+        <div class="stale-info">
+          <div class="stale-name">${name}</div>
+          <div class="stale-sub">${d.companies?.name||'—'} · ${fmt(d.amount)} · ${STAGE_LABELS[d.stage]||d.stage}</div>
+        </div>
+        <div class="stale-days">${days}d</div>
+      </div>`;
+    });
+  } else {
+    html += '<div class="empty"><div class="empty-icon">🎯</div><div class="empty-text">Sin deals estancados</div></div>';
+  }
+  html += '</div></div>';
+
+  document.getElementById('content').innerHTML = html;
+}
+
+// ─── VIEW: PIPELINE ────────────────────────────────────────────────────────
+async function renderPipeline() {
+  const actions = document.getElementById('topbarActions');
+  actions.innerHTML = `<button class="btn btn-primary" onclick="openNewDealModal()">+ Nuevo deal</button>`;
+  document.getElementById('content').innerHTML = '<div style="color:var(--muted);padding:40px;text-align:center">Cargando…</div>';
+
+  const { data: deals } = await sb.from('deals').select('*,contacts(first_name,last_name),companies(name)').is('deleted_at',null).order('created_at',{ascending:false});
+
+  const byStage = {};
+  DEAL_STAGES.forEach(s=>byStage[s]=[]);
+  (deals||[]).forEach(d=>{ if(byStage[d.stage]) byStage[d.stage].push(d); });
+
+  // Pipeline value
+  const active = (deals||[]).filter(d=>!['closed_won','closed_lost'].includes(d.stage));
+  const pipeVal = active.reduce((s,d)=>s+(d.amount||0),0);
+  const wonVal = (deals||[]).filter(d=>d.stage==='closed_won').reduce((s,d)=>s+(d.amount||0),0);
+
+  let html = `<div class="stats-grid" style="margin-bottom:20px">
+    <div class="stat-card"><div class="stat-label">Pipeline activo</div><div class="stat-value">${fmt(pipeVal)}</div><div class="stat-sub">${active.length} deals</div></div>
+    <div class="stat-card"><div class="stat-label">Cerrado Won</div><div class="stat-value" style="color:var(--success)">${fmt(wonVal)}</div><div class="stat-sub">${(deals||[]).filter(d=>d.stage==='closed_won').length} deals</div></div>
+  </div>
+  <div class="kanban-wrap">`;
+
+  DEAL_STAGES.forEach(stage=>{
+    const cards = byStage[stage]||[];
+    html += `<div class="k-col">
+      <div class="k-col-head"><span class="k-col-name">${STAGE_LABELS[stage]}</span><span class="k-col-count">${cards.length}</span></div>
+      <div class="k-cards" id="col-${stage}">`;
+    cards.forEach(d=>{
+      const days = daysAgo(d.stage_changed_at);
+      const name = d.contacts ? `${d.contacts.first_name||''} ${d.contacts.last_name||''}`.trim() : d.title;
+      const isStale = !['closed_won','closed_lost'].includes(stage) && days>14;
+      html += `<div class="k-card${isStale?' k-card-stale':''}" onclick="openDealDetail('${d.id}')">
+        <div class="k-card-name">${name}</div>
+        <div class="k-card-co">${d.companies?.name||d.title}</div>
+        <div class="k-card-foot">
+          <span class="k-card-amt">${fmt(d.amount)}</span>
+          <span class="k-card-days">${days}d${isStale?' ⚠':''}</span>
+        </div>
+      </div>`;
+    });
+    html += `</div><button class="k-add-btn" onclick="openNewDealModal('${stage}')">+ Agregar</button></div>`;
+  });
+  html += '</div>';
+  document.getElementById('content').innerHTML = html;
+}
+
+// ─── VIEW: LEADS ───────────────────────────────────────────────────────────
+async function renderLeads(filter='') {
+  const actions = document.getElementById('topbarActions');
+  actions.innerHTML = `<button class="btn btn-primary" onclick="openNewLeadModal()">+ Nuevo lead</button>`;
+
+  let q = sb.from('leads').select('*').is('deleted_at',null).is('converted_at',null).order('created_at',{ascending:false});
+  if(filter) q = q.ilike('first_name','%'+filter+'%');
+  const { data: leads } = await q;
+
+  let html = `<div class="filter-bar">
+    <input class="search-input" type="search" placeholder="Buscar leads…" oninput="renderLeads(this.value)" value="${filter}">
+    <select class="filter-select" onchange="renderLeadsByStage(this.value)">
+      <option value="">Todos los stages</option>
+      ${LEAD_STAGES.map(s=>`<option value="${s}">${LEAD_LABELS[s]}</option>`).join('')}
+    </select>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Nombre</th><th>Empresa</th><th>Fuente</th><th>Stage</th><th>Score</th><th>Creado</th></tr></thead>
+      <tbody>`;
+
+  if (!leads?.length) {
+    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin leads${filter?' para "'+filter+'"':''}</td></tr>`;
+  } else {
+    leads.forEach(l=>{
+      html += `<tr onclick="openLeadDetail('${l.id}')">
+        <td><strong>${l.first_name||''} ${l.last_name||''}</strong></td>
+        <td>${l.company_name||'—'}</td>
+        <td style="color:var(--muted)">${l.source||'—'}</td>
+        <td>${leadBadge(l.stage)}</td>
+        <td><div class="score-wrap"><div class="score-track"><div class="score-fill" style="width:${l.score||0}%;background:${scoreColor(l.score||0)}"></div></div><span style="font-size:11px;width:28px;text-align:right">${l.score||0}</span></div></td>
+        <td style="color:var(--muted)">${formatDate(l.created_at)}</td>
+      </tr>`;
+    });
+  }
+  html += '</tbody></table></div>';
+  document.getElementById('content').innerHTML = html;
+}
+
+// ─── VIEW: CONTACTS ────────────────────────────────────────────────────────
+async function renderContacts(filter='') {
+  const actions = document.getElementById('topbarActions');
+  actions.innerHTML = `<button class="btn btn-primary" onclick="openNewContactModal()">+ Nuevo contacto</button>`;
+  const { data: contacts } = await sb.from('contacts').select('*,companies(name)').is('deleted_at',null).order('created_at',{ascending:false});
+
+  let html = `<div class="filter-bar"><input class="search-input" type="search" placeholder="Buscar contactos…" value="${filter}"></div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Nombre</th><th>Email</th><th>Empresa</th><th>Fuente</th><th>Creado</th></tr></thead>
+    <tbody>`;
+  if (!contacts?.length) {
+    html += `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:40px">Sin contactos</td></tr>`;
+  } else {
+    contacts.forEach(c=>{
+      html += `<tr onclick="openContactDetail('${c.id}')">
+        <td><strong>${c.first_name||''} ${c.last_name||''}</strong></td>
+        <td style="color:var(--blue)">${c.email||'—'}</td>
+        <td>${c.companies?.name||'—'}</td>
+        <td style="color:var(--muted)">${c.source||'—'}</td>
+        <td style="color:var(--muted)">${formatDate(c.created_at)}</td>
+      </tr>`;
+    });
+  }
+  html += '</tbody></table></div>';
+  document.getElementById('content').innerHTML = html;
+}
+
+// ─── VIEW: COMPANIES ────────────────────────────────────────────────────────
+async function renderCompanies() {
+  const actions = document.getElementById('topbarActions');
+  actions.innerHTML = `<button class="btn btn-primary" onclick="openNewCompanyModal()">+ Nueva empresa</button>`;
+  const { data: companies } = await sb.from('companies').select('*').is('deleted_at',null).order('name');
+
+  let html = `<div class="table-wrap"><table>
+    <thead><tr><th>Empresa</th><th>Industria</th><th>Tamaño</th><th>Website</th><th>País</th></tr></thead>
+    <tbody>`;
+  if (!companies?.length) {
+    html += `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:40px">Sin empresas</td></tr>`;
+  } else {
+    companies.forEach(c=>{
+      html += `<tr>
+        <td><strong>${c.name}</strong></td>
+        <td style="color:var(--muted)">${c.industry||'—'}</td>
+        <td style="color:var(--muted)">${c.size_range||'—'}</td>
+        <td style="color:var(--blue)">${c.website?`<a href="${c.website}" target="_blank" style="color:var(--blue)">${c.website}</a>`:'—'}</td>
+        <td style="color:var(--muted)">${c.country||'—'}</td>
+      </tr>`;
+    });
+  }
+  html += '</tbody></table></div>';
+  document.getElementById('content').innerHTML = html;
+}
+
+// ─── VIEW: REPORTS ─────────────────────────────────────────────────────────
+async function renderReports() {
+  document.getElementById('content').innerHTML = '<div style="color:var(--muted);padding:40px;text-align:center">Cargando…</div>';
+  const [{ data: deals }, { data: leads }] = await Promise.all([
+    sb.from('deals').select('*').is('deleted_at',null),
+    sb.from('leads').select('*').is('deleted_at',null)
+  ]);
+
+  const totalPipeline = (deals||[]).filter(d=>!['closed_won','closed_lost'].includes(d.stage)).reduce((s,d)=>s+(d.amount||0),0);
+  const wonTotal = (deals||[]).filter(d=>d.stage==='closed_won').reduce((s,d)=>s+(d.amount||0),0);
+  const wonCount = (deals||[]).filter(d=>d.stage==='closed_won').length;
+  const lostCount = (deals||[]).filter(d=>d.stage==='closed_lost').length;
+  const convRate = (deals||[]).length ? Math.round(wonCount/((deals||[]).length)*100) : 0;
+
+  const byStage = {};
+  DEAL_STAGES.forEach(s=>byStage[s]=0);
+  (deals||[]).forEach(d=>{if(byStage[d.stage]!==undefined)byStage[d.stage]++;});
+  const maxStage = Math.max(...Object.values(byStage),1);
+
+  const bySource = {};
+  (leads||[]).forEach(l=>{bySource[l.source||'otros']=(bySource[l.source||'otros']||0)+1;});
+  const maxSource = Math.max(...Object.values(bySource),1);
+
+  let html = `<div class="stats-grid">
+    <div class="stat-card"><div class="stat-label">Pipeline activo</div><div class="stat-value">${fmt(totalPipeline)}</div></div>
+    <div class="stat-card"><div class="stat-label">Cerrado Won</div><div class="stat-value" style="color:var(--success)">${fmt(wonTotal)}</div></div>
+    <div class="stat-card"><div class="stat-label">Conversion rate</div><div class="stat-value">${convRate}%</div><div class="stat-sub">${wonCount} ganados · ${lostCount} perdidos</div></div>
+    <div class="stat-card"><div class="stat-label">Total leads</div><div class="stat-value">${(leads||[]).length}</div></div>
+  </div>
+  <div class="two-col">
+    <div class="chart-bar-wrap">
+      <div class="chart-title">Deals por stage</div>
+      ${DEAL_STAGES.map(s=>`<div class="bar-row"><div class="bar-label">${STAGE_LABELS[s]}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(byStage[s]/maxStage*100)}%"></div></div><div class="bar-val">${byStage[s]}</div></div>`).join('')}
+    </div>
+    <div class="chart-bar-wrap">
+      <div class="chart-title">Leads por fuente</div>
+      ${Object.entries(bySource).map(([src,cnt])=>`<div class="bar-row"><div class="bar-label">${src}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(cnt/maxSource*100)}%;background:var(--pink)"></div></div><div class="bar-val">${cnt}</div></div>`).join('')||'<div style="color:var(--muted);font-size:13px">Sin datos</div>'}
+    </div>
+  </div>`;
+  document.getElementById('content').innerHTML = html;
+}
+
+// ─── VIEW: SETTINGS ────────────────────────────────────────────────────────
+function renderSettings() {
+  document.getElementById('content').innerHTML = `
+    <div class="settings-section">
+      <div class="settings-section-head">Mi cuenta</div>
+      <div class="settings-row">
+        <div class="settings-row-info"><div class="settings-row-title">Email</div><div class="settings-row-sub">${currentUser?.email||''}</div></div>
+        <button class="btn btn-sm btn-secondary" onclick="openChangePasswordModal()">Cambiar contraseña</button>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-head">Pipeline</div>
+      <div class="settings-row">
+        <div class="settings-row-info"><div class="settings-row-title">Stages del pipeline</div><div class="settings-row-sub">${DEAL_STAGES.map(s=>STAGE_LABELS[s]).join(' → ')}</div></div>
+      </div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-head">Integración n8n</div>
+      <div class="settings-row">
+        <div class="settings-row-info"><div class="settings-row-title">Webhook URL para leads</div><div class="settings-row-sub">Configura en Supabase > Database > Webhooks → apunta a tu n8n</div></div>
+      </div>
+    </div>`;
+}
+
+// ─── DEAL DETAIL ───────────────────────────────────────────────────────────
+async function openDealDetail(id) {
+  const [{ data: deal }, { data: acts }] = await Promise.all([
+    sb.from('deals').select('*,contacts(*),companies(*)').eq('id',id).single(),
+    sb.from('activities').select('*').eq('deal_id',id).order('created_at',{ascending:false}).limit(20)
+  ]);
+  if (!deal) return;
+  const name = deal.contacts ? `${deal.contacts.first_name||''} ${deal.contacts.last_name||''}`.trim() : deal.title;
+  const sub = `${deal.companies?.name||''} · ${fmt(deal.amount)}`;
+  const stage = STAGE_LABELS[deal.stage]||deal.stage;
+
+  const main = `
+    <div class="detail-section-title">Mover stage</div>
+    <div class="stage-select">
+      ${DEAL_STAGES.map(s=>`<button class="stage-btn${s===deal.stage?' active':''}" onclick="changeDealStage('${id}','${s}',this)">${STAGE_LABELS[s]}</button>`).join('')}
+    </div>
+    <div class="detail-section-title" style="margin-top:16px">Actividad</div>
+    <div class="tl">
+      ${(acts||[]).length?acts.map(a=>`
+        <div class="tl-item">
+          <div class="tl-line"><div class="tl-dot tl-dot-${a.type}"></div><div class="tl-connector"></div></div>
+          <div class="tl-content">
+            <div class="tl-type">${a.type}</div>
+            <div class="tl-text">${a.body||'—'}</div>
+            <div class="tl-time">${formatDate(a.created_at)}</div>
+          </div>
+        </div>`).join(''):'<div style="color:var(--muted);font-size:13px">Sin actividad registrada</div>'}
+    </div>`;
+
+  const side = `
+    <div class="detail-section-title">Deal</div>
+    <div class="detail-field"><span class="detail-field-label">Valor</span><span class="detail-field-val" style="color:var(--blue)">${fmt(deal.amount)}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Probabilidad</span><span class="detail-field-val">${deal.probability||0}%</span></div>
+    <div class="detail-field"><span class="detail-field-label">Cierre esperado</span><span class="detail-field-val">${formatDate(deal.close_date)}</span></div>
+    <div class="detail-field"><span class="detail-field-label">En stage</span><span class="detail-field-val">${daysAgo(deal.stage_changed_at)}d</span></div>
+    ${deal.contacts?`
+    <div class="detail-section-title" style="margin-top:16px">Contacto</div>
+    <div class="detail-field"><span class="detail-field-label">Email</span><span class="detail-field-val" style="color:var(--blue)">${deal.contacts.email||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Teléfono</span><span class="detail-field-val">${deal.contacts.phone||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">LinkedIn</span><span class="detail-field-val">${deal.contacts.linkedin_url?'✓':'—'}</span></div>`:''}
+    ${deal.lost_reason?`<div class="detail-field"><span class="detail-field-label">Razón pérdida</span><span class="detail-field-val">${deal.lost_reason}</span></div>`:''}`;
+
+  const actions = `
+    <button class="btn btn-primary btn-sm" onclick="openLogActivityModal('deal','${id}')">+ Log actividad</button>
+    <button class="btn btn-secondary btn-sm" onclick="openEditDealModal('${id}')">Editar</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteDeal('${id}')">Eliminar</button>`;
+
+  openDetail(name, sub, stage, main, side, actions);
+}
+
+// ─── LEAD DETAIL ───────────────────────────────────────────────────────────
+async function openLeadDetail(id) {
+  const { data: lead } = await sb.from('leads').select('*').eq('id',id).single();
+  if (!lead) return;
+  const name = `${lead.first_name||''} ${lead.last_name||''}`.trim();
+
+  const main = `
+    <div class="detail-section-title">Stage</div>
+    <div class="stage-select">
+      ${LEAD_STAGES.map(s=>`<button class="stage-btn${s===lead.stage?' active':''}" onclick="changeLeadStage('${id}','${s}',this)">${LEAD_LABELS[s]}</button>`).join('')}
+    </div>
+    <div class="detail-section-title" style="margin-top:16px">Score</div>
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      <div class="score-track" style="flex:1;height:12px"><div class="score-fill" id="scoreBar" style="width:${lead.score||0}%;background:${scoreColor(lead.score||0)}"></div></div>
+      <span style="font-weight:700;font-size:16px;color:${scoreColor(lead.score||0)}">${lead.score||0}</span>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      ${[0,10,20,30,40,50,60,70,80,90,100].map(v=>`<button class="btn btn-sm btn-secondary" onclick="updateLeadScore('${id}',${v})">${v}</button>`).join('')}
+    </div>
+    ${lead.notes?`<div class="detail-section-title" style="margin-top:16px">Notas</div><div style="font-size:13px;line-height:1.6;color:var(--navy)">${lead.notes}</div>`:''}`;
+
+  const side = `
+    <div class="detail-section-title">Info</div>
+    <div class="detail-field"><span class="detail-field-label">Email</span><span class="detail-field-val" style="color:var(--blue)">${lead.email||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Teléfono</span><span class="detail-field-val">${lead.phone||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Empresa</span><span class="detail-field-val">${lead.company_name||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Fuente</span><span class="detail-field-val">${lead.source||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Creado</span><span class="detail-field-val">${formatDate(lead.created_at)}</span></div>`;
+
+  const actions = `
+    <button class="btn btn-primary btn-sm" onclick="convertLead('${id}')">Convertir a contacto</button>
+    <button class="btn btn-secondary btn-sm" onclick="openEditLeadModal('${id}')">Editar</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteLead('${id}')">Eliminar</button>`;
+
+  openDetail(name, lead.company_name||'Lead', LEAD_LABELS[lead.stage]||lead.stage, main, side, actions);
+}
+
+// ─── CONTACT DETAIL ────────────────────────────────────────────────────────
+async function openContactDetail(id) {
+  const [{ data: contact }, { data: deals }] = await Promise.all([
+    sb.from('contacts').select('*,companies(*)').eq('id',id).single(),
+    sb.from('deals').select('*').eq('contact_id',id).is('deleted_at',null)
+  ]);
+  if (!contact) return;
+  const name = `${contact.first_name||''} ${contact.last_name||''}`.trim();
+
+  const main = `
+    <div class="detail-section-title">Deals</div>
+    ${(deals||[]).length?(deals.map(d=>`
+      <div class="k-card" style="margin-bottom:8px" onclick="openDealDetail('${d.id}')">
+        <div class="k-card-name">${d.title}</div>
+        <div class="k-card-foot"><span class="k-card-amt">${fmt(d.amount)}</span>${dealStageBadge(d.stage)}</div>
+      </div>`).join('')):'<div style="color:var(--muted);font-size:13px">Sin deals</div>'}
+    <button class="btn btn-sm btn-secondary" style="margin-top:8px" onclick="openNewDealModal('','${id}')">+ Nuevo deal</button>`;
+
+  const side = `
+    <div class="detail-section-title">Contacto</div>
+    <div class="detail-field"><span class="detail-field-label">Email</span><span class="detail-field-val" style="color:var(--blue)">${contact.email||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Teléfono</span><span class="detail-field-val">${contact.phone||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">LinkedIn</span><span class="detail-field-val">${contact.linkedin_url||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Empresa</span><span class="detail-field-val">${contact.companies?.name||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Fuente</span><span class="detail-field-val">${contact.source||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Creado</span><span class="detail-field-val">${formatDate(contact.created_at)}</span></div>`;
+
+  const actions = `
+    <button class="btn btn-secondary btn-sm" onclick="openEditContactModal('${id}')">Editar</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteContact('${id}')">Eliminar</button>`;
+
+  openDetail(name, contact.companies?.name||'Contacto', contact.status||'prospect', main, side, actions);
+}
+
+// ─── STAGE CHANGES ─────────────────────────────────────────────────────────
+async function changeDealStage(id, stage, btn) {
+  const updates = { stage, stage_changed_at: new Date().toISOString() };
+  if (stage === 'closed_won') updates.won_at = new Date().toISOString();
+  if (stage === 'closed_lost') updates.lost_at = new Date().toISOString();
+  const { error } = await sb.from('deals').update(updates).eq('id',id);
+  if (error) { toast('Error al actualizar stage','error'); return; }
+  btn.closest('.stage-select').querySelectorAll('.stage-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('dpStage').textContent = STAGE_LABELS[stage]||stage;
+  toast('Stage actualizado','success');
+  if (currentView==='pipeline') renderPipeline();
+}
+
+async function changeLeadStage(id, stage, btn) {
+  const { error } = await sb.from('leads').update({stage}).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  btn.closest('.stage-select').querySelectorAll('.stage-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('dpStage').textContent = LEAD_LABELS[stage]||stage;
+  toast('Stage actualizado','success');
+}
+
+async function updateLeadScore(id, score) {
+  const { error } = await sb.from('leads').update({score}).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  const bar = document.getElementById('scoreBar');
+  if (bar) { bar.style.width=score+'%'; bar.style.background=scoreColor(score); bar.closest('.detail-side').querySelector('span')&&(bar.closest('.detail-panel').querySelector('.detail-head-sub').textContent=score); }
+  toast('Score actualizado','success');
+}
+
+// ─── NEW LEAD MODAL ────────────────────────────────────────────────────────
+function openNewLeadModal() {
+  openModal('Nuevo lead',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="lFn" placeholder="Juan"></div>
+      <div class="form-group"><label class="form-label">Apellido</label><input class="form-input" id="lLn" placeholder="Pérez"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="lEmail" type="email" placeholder="juan@empresa.com"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" id="lPhone" placeholder="+52 55 0000 0000"></div>
+      <div class="form-group"><label class="form-label">Empresa</label><input class="form-input" id="lCo" placeholder="Empresa SA"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Fuente</label>
+        <select class="form-select" id="lSrc">
+          <option value="website_form">Formulario web</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="referral">Referido</option>
+          <option value="outbound">Outbound</option>
+          <option value="other">Otro</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Score inicial</label><input class="form-input" id="lScore" type="number" min="0" max="100" value="0"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Notas</label><textarea class="form-textarea" id="lNotes" placeholder="Contexto, notas iniciales…"></textarea></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveLead()">Crear lead</button>`
+  );
+}
+
+async function saveLead() {
+  const data = {
+    first_name: document.getElementById('lFn').value.trim(),
+    last_name: document.getElementById('lLn').value.trim(),
+    email: document.getElementById('lEmail').value.trim(),
+    phone: document.getElementById('lPhone').value.trim(),
+    company_name: document.getElementById('lCo').value.trim(),
+    source: document.getElementById('lSrc').value,
+    score: parseInt(document.getElementById('lScore').value)||0,
+    notes: document.getElementById('lNotes').value.trim(),
+    owner_id: currentUser.id
+  };
+  if (!data.first_name) { toast('Nombre requerido','error'); return; }
+  const { error } = await sb.from('leads').insert(data);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); toast('Lead creado','success'); renderLeads();
+}
+
+// ─── NEW DEAL MODAL ────────────────────────────────────────────────────────
+function openNewDealModal(stage='discovery', contactId='') {
+  openModal('Nuevo deal',`
+    <div class="form-group"><label class="form-label">Título del deal</label><input class="form-input" id="dTitle" placeholder="Proyecto CRM · Empresa X"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Valor ($)</label><input class="form-input" id="dAmt" type="number" placeholder="10000"></div>
+      <div class="form-group"><label class="form-label">Probabilidad %</label><input class="form-input" id="dProb" type="number" value="20" min="0" max="100"></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Stage inicial</label>
+        <select class="form-select" id="dStage">
+          ${DEAL_STAGES.map(s=>`<option value="${s}"${s===stage?' selected':''}>${STAGE_LABELS[s]}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Fecha de cierre</label><input class="form-input" id="dClose" type="date"></div>
+    </div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveDeal('${contactId}')">Crear deal</button>`
+  );
+}
+
+async function saveDeal(contactId='') {
+  const title = document.getElementById('dTitle').value.trim();
+  if (!title) { toast('Título requerido','error'); return; }
+  const data = {
+    title,
+    amount: parseFloat(document.getElementById('dAmt').value)||null,
+    probability: parseInt(document.getElementById('dProb').value)||20,
+    stage: document.getElementById('dStage').value,
+    close_date: document.getElementById('dClose').value||null,
+    owner_id: currentUser.id,
+    stage_changed_at: new Date().toISOString()
+  };
+  if (contactId) data.contact_id = contactId;
+  const { error } = await sb.from('deals').insert(data);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); toast('Deal creado','success'); renderPipeline();
+}
+
+// ─── NEW CONTACT MODAL ─────────────────────────────────────────────────────
+function openNewContactModal() {
+  openModal('Nuevo contacto',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="cFn" placeholder="Juan"></div>
+      <div class="form-group"><label class="form-label">Apellido</label><input class="form-input" id="cLn" placeholder="Pérez"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="cEmail" type="email"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" id="cPhone"></div>
+      <div class="form-group"><label class="form-label">LinkedIn</label><input class="form-input" id="cLi" placeholder="linkedin.com/in/…"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Fuente</label>
+      <select class="form-select" id="cSrc">
+        <option value="website_form">Formulario web</option>
+        <option value="linkedin">LinkedIn</option>
+        <option value="referral">Referido</option>
+        <option value="outbound">Outbound</option>
+      </select>
+    </div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveContact()">Crear contacto</button>`
+  );
+}
+
+async function saveContact(extraData={}) {
+  const fn = document.getElementById('cFn')?.value.trim();
+  if (!fn) { toast('Nombre requerido','error'); return; }
+  const data = {
+    first_name: fn,
+    last_name: document.getElementById('cLn')?.value.trim()||'',
+    email: document.getElementById('cEmail')?.value.trim()||'',
+    phone: document.getElementById('cPhone')?.value.trim()||'',
+    linkedin_url: document.getElementById('cLi')?.value.trim()||'',
+    source: document.getElementById('cSrc')?.value||'other',
+    owner_id: currentUser.id,
+    ...extraData
+  };
+  const { error } = await sb.from('contacts').insert(data);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); toast('Contacto creado','success'); renderContacts();
+}
+
+// ─── NEW COMPANY MODAL ─────────────────────────────────────────────────────
+function openNewCompanyModal() {
+  openModal('Nueva empresa',`
+    <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="coName" placeholder="Empresa SA"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Industria</label><input class="form-input" id="coInd" placeholder="SaaS, Retail…"></div>
+      <div class="form-group"><label class="form-label">Tamaño</label>
+        <select class="form-select" id="coSize"><option value="">—</option><option>1-10</option><option>11-50</option><option>51-200</option><option>200+</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Website</label><input class="form-input" id="coWeb" placeholder="https://empresa.com"></div>
+      <div class="form-group"><label class="form-label">País</label><input class="form-input" id="coCountry" placeholder="México"></div>
+    </div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveCompany()">Crear empresa</button>`
+  );
+}
+
+async function saveCompany() {
+  const name = document.getElementById('coName').value.trim();
+  if (!name) { toast('Nombre requerido','error'); return; }
+  const { error } = await sb.from('companies').insert({name, industry:document.getElementById('coInd').value, size_range:document.getElementById('coSize').value, website:document.getElementById('coWeb').value, country:document.getElementById('coCountry').value});
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); toast('Empresa creada','success'); renderCompanies();
+}
+
+// ─── LOG ACTIVITY MODAL ────────────────────────────────────────────────────
+function openLogActivityModal(relType, relId) {
+  openModal('Registrar actividad',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Tipo</label>
+        <select class="form-select" id="actType">
+          <option value="note">Nota</option>
+          <option value="call">Llamada</option>
+          <option value="email">Email</option>
+          <option value="meeting">Reunión</option>
+          <option value="task">Tarea</option>
+        </select>
+      </div>
+      <div class="form-group"><label class="form-label">Fecha/hora vencimiento</label><input class="form-input" id="actDue" type="datetime-local"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Descripción</label><textarea class="form-textarea" id="actBody" placeholder="¿Qué pasó o qué hay que hacer?"></textarea></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveActivity('${relType}','${relId}')">Guardar</button>`
+  );
+}
+
+async function saveActivity(relType, relId) {
+  const body = document.getElementById('actBody').value.trim();
+  if (!body) { toast('Descripción requerida','error'); return; }
+  const data = {
+    type: document.getElementById('actType').value,
+    body,
+    user_id: currentUser.id,
+    due_at: document.getElementById('actDue').value ? new Date(document.getElementById('actDue').value).toISOString() : null
+  };
+  if (relType==='deal') data.deal_id = relId;
+  if (relType==='contact') data.contact_id = relId;
+  if (relType==='lead') data.lead_id = relId;
+  const { error } = await sb.from('activities').insert(data);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); toast('Actividad registrada','success');
+  await updateTodayBadge();
+  if (relType==='deal') openDealDetail(relId);
+}
+
+// ─── TASK MODAL ────────────────────────────────────────────────────────────
+function openNewTaskModal() {
+  openModal('Nueva tarea',`
+    <div class="form-group"><label class="form-label">Descripción</label><textarea class="form-textarea" id="taskBody" placeholder="¿Qué hay que hacer?"></textarea></div>
+    <div class="form-group"><label class="form-label">Fecha límite</label><input class="form-input" id="taskDue" type="datetime-local"></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveTask()">Crear tarea</button>`
+  );
+}
+
+async function saveTask() {
+  const body = document.getElementById('taskBody').value.trim();
+  if (!body) { toast('Descripción requerida','error'); return; }
+  const { error } = await sb.from('activities').insert({type:'task',body,user_id:currentUser.id,due_at:document.getElementById('taskDue').value?new Date(document.getElementById('taskDue').value).toISOString():null});
+  if (error) { toast('Error','error'); return; }
+  closeModal(); toast('Tarea creada','success'); await updateTodayBadge(); renderToday();
+}
+
+// ─── COMPLETE TASK ─────────────────────────────────────────────────────────
+async function completeTask(id, el) {
+  const { error } = await sb.from('activities').update({completed_at:new Date().toISOString()}).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  el.classList.add('done');
+  el.closest('.task-item').style.opacity='.5';
+  await updateTodayBadge();
+  toast('Tarea completada','success');
+}
+
+// ─── CONVERT LEAD ──────────────────────────────────────────────────────────
+async function convertLead(id) {
+  const { data: lead } = await sb.from('leads').select('*').eq('id',id).single();
+  if (!lead) return;
+  const { data: contact, error } = await sb.from('contacts').insert({
+    first_name: lead.first_name, last_name: lead.last_name,
+    email: lead.email, phone: lead.phone,
+    source: lead.source, owner_id: currentUser.id, status: 'prospect'
+  }).select().single();
+  if (error) { toast('Error al convertir','error'); return; }
+  await sb.from('leads').update({converted_at:new Date().toISOString(),contact_id:contact.id}).eq('id',id);
+  closeDetail(); toast('Lead convertido a contacto','success'); renderLeads();
+}
+
+// ─── DELETE ────────────────────────────────────────────────────────────────
+async function deleteDeal(id) {
+  if (!confirm('¿Eliminar este deal?')) return;
+  await sb.from('deals').update({deleted_at:new Date().toISOString()}).eq('id',id);
+  closeDetail(); toast('Deal eliminado'); renderPipeline();
+}
+async function deleteLead(id) {
+  if (!confirm('¿Eliminar este lead?')) return;
+  await sb.from('leads').update({deleted_at:new Date().toISOString()}).eq('id',id);
+  closeDetail(); toast('Lead eliminado'); renderLeads();
+}
+async function deleteContact(id) {
+  if (!confirm('¿Eliminar este contacto?')) return;
+  await sb.from('contacts').update({deleted_at:new Date().toISOString()}).eq('id',id);
+  closeDetail(); toast('Contacto eliminado'); renderContacts();
+}
+
+// ─── CHANGE PASSWORD ───────────────────────────────────────────────────────
+function openChangePasswordModal() {
+  openModal('Cambiar contraseña',`
+    <div class="form-group"><label class="form-label">Nueva contraseña</label><input class="form-input" id="newPw" type="password" placeholder="••••••••"></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="changePassword()">Guardar</button>`
+  );
+}
+async function changePassword() {
+  const pw = document.getElementById('newPw').value;
+  if (pw.length < 6) { toast('Mínimo 6 caracteres','error'); return; }
+  const { error } = await sb.auth.updateUser({ password: pw });
+  if (error) { toast('Error','error'); return; }
+  closeModal(); toast('Contraseña actualizada','success');
+}
+
+// ─── EDIT MODALS (simplified) ──────────────────────────────────────────────
+async function openEditDealModal(id) {
+  const { data: d } = await sb.from('deals').select('*').eq('id',id).single();
+  if (!d) return;
+  openModal('Editar deal',`
+    <div class="form-group"><label class="form-label">Título</label><input class="form-input" id="edTitle" value="${d.title}"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Valor ($)</label><input class="form-input" id="edAmt" type="number" value="${d.amount||''}"></div>
+      <div class="form-group"><label class="form-label">Probabilidad %</label><input class="form-input" id="edProb" type="number" value="${d.probability||20}"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Fecha de cierre</label><input class="form-input" id="edClose" type="date" value="${d.close_date||''}"></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="updateDeal('${id}')">Guardar</button>`
+  );
+}
+async function updateDeal(id) {
+  const { error } = await sb.from('deals').update({
+    title: document.getElementById('edTitle').value,
+    amount: parseFloat(document.getElementById('edAmt').value)||null,
+    probability: parseInt(document.getElementById('edProb').value)||20,
+    close_date: document.getElementById('edClose').value||null
+  }).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  closeModal(); toast('Deal actualizado','success'); openDealDetail(id); if(currentView==='pipeline') renderPipeline();
+}
+
+async function openEditLeadModal(id) {
+  const { data: l } = await sb.from('leads').select('*').eq('id',id).single();
+  if (!l) return;
+  openModal('Editar lead',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="elFn" value="${l.first_name||''}"></div>
+      <div class="form-group"><label class="form-label">Apellido</label><input class="form-input" id="elLn" value="${l.last_name||''}"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="elEmail" value="${l.email||''}"></div>
+    <div class="form-group"><label class="form-label">Empresa</label><input class="form-input" id="elCo" value="${l.company_name||''}"></div>
+    <div class="form-group"><label class="form-label">Notas</label><textarea class="form-textarea" id="elNotes">${l.notes||''}</textarea></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="updateLead('${id}')">Guardar</button>`
+  );
+}
+async function updateLead(id) {
+  const { error } = await sb.from('leads').update({
+    first_name: document.getElementById('elFn').value,
+    last_name: document.getElementById('elLn').value,
+    email: document.getElementById('elEmail').value,
+    company_name: document.getElementById('elCo').value,
+    notes: document.getElementById('elNotes').value
+  }).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  closeModal(); toast('Lead actualizado','success'); openLeadDetail(id);
+}
+
+async function openEditContactModal(id) {
+  const { data: c } = await sb.from('contacts').select('*').eq('id',id).single();
+  if (!c) return;
+  openModal('Editar contacto',`
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="ecFn" value="${c.first_name||''}"></div>
+      <div class="form-group"><label class="form-label">Apellido</label><input class="form-input" id="ecLn" value="${c.last_name||''}"></div>
+    </div>
+    <div class="form-group"><label class="form-label">Email</label><input class="form-input" id="ecEmail" value="${c.email||''}"></div>
+    <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" id="ecPhone" value="${c.phone||''}"></div>
+    <div class="form-group"><label class="form-label">LinkedIn</label><input class="form-input" id="ecLi" value="${c.linkedin_url||''}"></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="updateContact('${id}')">Guardar</button>`
+  );
+}
+async function updateContact(id) {
+  const { error } = await sb.from('contacts').update({
+    first_name: document.getElementById('ecFn').value,
+    last_name: document.getElementById('ecLn').value,
+    email: document.getElementById('ecEmail').value,
+    phone: document.getElementById('ecPhone').value,
+    linkedin_url: document.getElementById('ecLi').value
+  }).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  closeModal(); toast('Contacto actualizado','success'); openContactDetail(id);
+}
+
+// ─── LOGOUT ────────────────────────────────────────────────────────────────
+async function logout() {
+  await sb.auth.signOut();
+  window.location.href = 'login.html';
+}
+
+// ─── START ─────────────────────────────────────────────────────────────────
+init();
+</script>
+</body>
+</html>
