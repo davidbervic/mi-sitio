@@ -1,0 +1,351 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5GWJM2P9');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How to Set Up HubSpot Breeze Customer Agent: Step-by-Step Guide | Muvap</title>
+<link rel="canonical" href="https://davidbervic.com/blog/how-to-set-up-hubspot-breeze-customer-agent.html">
+<meta name="description" content="To set up HubSpot Breeze Customer Agent, you need a Professional or Enterprise plan, a configured knowledge base, and a specific system prompt.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Muvap">
+<meta property="og:title" content="How to Set Up HubSpot Breeze Customer Agent: Step-by-Step Guide">
+<meta property="og:description" content="To set up HubSpot Breeze Customer Agent, you need a Professional or Enterprise plan, a configured knowledge base, and a specific system prompt.">
+<meta property="og:url" content="https://davidbervic.com/blog/how-to-set-up-hubspot-breeze-customer-agent.html">
+<meta property="og:image" content="https://davidbervic.com/images/blog-how-to-set-up-hubspot-breeze-customer-agent.webp">
+<meta property="article:published_time" content="2025-01-01T00:00:00Z">
+<meta property="article:modified_time" content="2026-11-01T00:00:00Z">
+<meta property="article:author" content="https://www.linkedin.com/in/david-berrocal-vic/">
+<meta property="article:section" content="HubSpot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Set Up HubSpot Breeze Customer Agent: Step-by-Step Guide">
+<meta name="twitter:description" content="To set up HubSpot Breeze Customer Agent, you need a Professional or Enterprise plan, a configured knowledge base, and a specific system prompt.">
+<meta name="twitter:image" content="https://davidbervic.com/images/og-default.webp">
+<meta name="theme-color" content="#0474fc">
+<link rel="icon" type="image/png" href="../favicon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "headline": "How to Set Up HubSpot Breeze Customer Agent: Step-by-Step Guide",
+      "description": "To set up HubSpot Breeze Customer Agent, you need a Professional or Enterprise plan, a configured knowledge base, and a specific system prompt.",
+      "datePublished": "2025-01-01T00:00:00Z",
+      "dateModified": "2026-11-01T00:00:00Z",
+      "author": {"@type":"Person","name":"David Berrocal","url":"https://www.linkedin.com/in/david-berrocal-vic/","jobTitle":"GTM & RevOps Consultant","worksFor":{"@type":"Organization","name":"Muvap"}},
+      "publisher": {"@type":"Organization","name":"Muvap","url":"https://davidbervic.com","logo":{"@type":"ImageObject","url":"https://davidbervic.com/images/muvap-logo.webp","width":110,"height":32}},
+      "image": "https://davidbervic.com/images/blog-how-to-set-up-hubspot-breeze-customer-agent.webp",
+      "mainEntityOfPage": {"@type":"WebPage","@id":"https://davidbervic.com/blog/how-to-set-up-hubspot-breeze-customer-agent.html"},
+      "about": {"@type":"Thing","name":"HubSpot"},
+      "timeRequired": "PT9M",
+      "inLanguage": "en",
+      "step": [
+        {"@type":"HowToStep","name":"Verify plan eligibility","text":"Confirm you are on a HubSpot Professional or Enterprise plan. The Customer Agent is not available on Starter."},
+        {"@type":"HowToStep","name":"Enable Auto-Enrichment","text":"Go to CRM settings and turn on Auto-Enrichment to fill firmographic fields at no credit cost before activating the agent."},
+        {"@type":"HowToStep","name":"Build your knowledge base","text":"Identify your top 20 to 30 most common support questions and create focused knowledge base articles for each one."},
+        {"@type":"HowToStep","name":"Write a specific system prompt","text":"Define the agent's role, primary task, required information to collect, boundaries, and escalation rules."},
+        {"@type":"HowToStep","name":"Activate on one or two channels","text":"Start on the highest-volume support channels before expanding to all nine available channels."},
+        {"@type":"HowToStep","name":"Review Audit Cards daily for 30 days","text":"Check every agent action and property update during the first month to catch errors before they compound."}
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"name":"Home","item":"https://davidbervic.com"},
+        {"@type":"ListItem","position":2,"name":"Blog","item":"https://davidbervic.com/blog.html"},
+        {"@type":"ListItem","position":3,"name":"HubSpot","item":"https://davidbervic.com/blog.html"},
+        {"@type":"ListItem","position":4,"name":"How to Set Up HubSpot Breeze Customer Agent: Step-by-Step Guide"}
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {"@type":"Question","name":"Can you use the Breeze Customer Agent on the HubSpot Starter plan?","acceptedAnswer":{"@type":"Answer","text":"No. The Breeze Customer Agent requires a Professional or Enterprise plan. Starter plans include only the Breeze Assistant, which is a text-generation helper that assists humans rather than operating autonomously. If you are on Starter and want to use the Customer Agent, you need to upgrade your plan before you begin setup."}},
+        {"@type":"Question","name":"What happens if the Customer Agent does not know the answer to a question?","acceptedAnswer":{"@type":"Answer","text":"Without a clear escalation rule in your system prompt, the agent will attempt to answer anyway, often producing a generic or inaccurate response. With a proper system prompt, you instruct the agent to escalate to a human queue with a conversation summary when it cannot find a reliable answer in the knowledge base. Always define this rule explicitly."}},
+        {"@type":"Question","name":"How long does it take to set up the Breeze Customer Agent properly?","acceptedAnswer":{"@type":"Answer","text":"A minimal setup takes one to two days if your knowledge base content already exists in some form. A proper setup that includes knowledge base creation, system prompt iteration, and channel configuration typically takes one to two weeks. Budget an additional 30 days of daily Audit Card review to identify and fix errors before you consider the agent fully production-ready."}},
+        {"@type":"Question","name":"Can the Customer Agent update CRM properties automatically?","acceptedAnswer":{"@type":"Answer","text":"Yes. The Customer Agent can modify CRM properties as part of its reasoning process. For example, it can update a contact's support tier, log a resolution status, or flag a record for follow-up. Every property change is recorded in an Audit Card so you can see exactly what changed and why."}},
+        {"@type":"Question","name":"Can you connect the Customer Agent to systems outside HubSpot?","acceptedAnswer":{"@type":"Answer","text":"Yes, through HubSpot's Model Context Protocol (MCP) support. MCP allows developers to build custom connectors that let the agent query external systems in real time. This is not a no-code feature. It requires API integration work, CLI configuration, and ongoing maintenance when external systems change."}}
+      ]
+    }
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/article.css">
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GWJM2P9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div class="read-progress" id="readProgress"></div>
+<div class="top-band">
+<nav class="site-nav" id="siteNav">
+  <a href="../index.html" class="logo"><img src="../images/muvap-logo.webp" alt="Muvap" width="110" height="32"></a>
+  <div class="nav-right">
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <div class="resources-wrap">
+        <a class="nav-link" href="../index.html#programs" style="display:inline-flex;align-items:center;gap:4px">Solutions<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="resources-menu">
+          <a href="../crm-architecture.html" style="color:#fa4aad">CRM Architecture</a>
+        </div>
+      </div>
+      <div class="resources-wrap">
+        <a class="nav-link" href="../blog.html" style="display:inline-flex;align-items:center;gap:4px">Resources<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="resources-menu">
+          <a href="../blog.html">Blog</a>
+          <a href="../tutorials.html">Tutorials</a>
+          <a href="../newsletter.html">Newsletter</a>
+          <a href="https://muvap.davidbervic.com" target="_blank" rel="noopener">Courses</a>
+        </div>
+      </div>
+    </div>
+    <a href="../contact.html" class="btn-pink nav-cta">Free Revenue Diagnostic<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</nav>
+<script>(function(){var b=document.querySelector(".nav-burger"),n=document.querySelector("#siteNav");if(!b||!n)return;b.addEventListener("click",function(e){e.stopPropagation();var o=n.classList.toggle("nav-open");b.classList.toggle("open",o)});document.addEventListener("click",function(e){if(!n.contains(e.target)){n.classList.remove("nav-open");b.classList.remove("open")}})})();</script>
+</div>
+
+<main>
+<section class="art-hero">
+  <div class="art-hero-inner">
+    <nav class="art-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Home</a><span class="art-breadcrumb-sep" aria-hidden="true">›</span>
+      <a href="../blog.html">Blog</a><span class="art-breadcrumb-sep" aria-hidden="true">›</span>
+      <span>HubSpot</span>
+    </nav>
+    <span class="art-category">HubSpot</span>
+    <h1>How to Set Up HubSpot Breeze Customer Agent: Step-by-Step Guide</h1>
+    <div class="art-meta">
+      <span class="art-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>David Berrocal · Muvap</span>
+      <span class="art-meta-dot" aria-hidden="true"></span>
+      <span class="art-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Updated November 2026</span>
+      <span class="art-meta-dot" aria-hidden="true"></span>
+      <span class="art-meta-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>9 min read</span>
+      <span class="art-meta-dot" aria-hidden="true"></span>
+      <a href="../blog.html" class="art-tag">HubSpot</a>
+      <a href="../blog.html" class="art-tag">Breeze AI</a>
+      <a href="../blog.html" class="art-tag">Customer Support</a>
+    </div>
+    <img src="../images/blog-how-to-set-up-hubspot-breeze-customer-agent.webp" alt="How to Set Up HubSpot Breeze Customer Agent: Step-by-Step Guide" class="art-hero-img" width="800" height="450" loading="eager" onerror="this.style.display='none'">
+  </div>
+</section>
+
+<article class="art-body">
+  <div class="art-body-wrap">
+  <div class="art-body-inner">
+
+    <div class="art-direct-answer">
+      <strong>Direct answer</strong>
+      <p>To set up HubSpot Breeze Customer Agent, you need a Professional or Enterprise plan, a fully configured knowledge base, a specific system prompt, and daily review of Audit Cards during the first month. Teams that follow this process resolve more than 62% of support conversations autonomously.</p>
+    </div>
+
+    <div class="art-takeaways">
+      <div class="art-takeaways-label">Key takeaways</div>
+      <ul>
+        <li>The Customer Agent runs on 9 channels and costs 50 credits ($0.50) per conversation. Without a configured knowledge base, responses are generic and the setup fails.</li>
+        <li>Your system prompt is the single most important configuration decision. A vague prompt like "help customers" produces poor results. A role-specific prompt with escalation rules produces consistent, reliable output.</li>
+        <li>Audit Cards show every property the agent modified and every decision it made. Review them daily for the first 30 days to catch errors before they compound.</li>
+        <li>Credits are shared across all AI features and do not roll over. Set a manual monthly cap or switch to pay-as-you-go to avoid automatic tier upgrades that raise your subscription permanently.</li>
+      </ul>
+    </div>
+
+    <details class="art-toc" open>
+      <summary>Questions this article answers</summary>
+      <ol class="art-toc-list">
+        <li><a href="#what-is-customer-agent">What is HubSpot Breeze Customer Agent?</a></li>
+        <li><a href="#requirements">What do you need before setting up the Customer Agent?</a></li>
+        <li><a href="#knowledge-base">How do you configure the knowledge base for the Customer Agent?</a></li>
+        <li><a href="#system-prompt">How do you write an effective system prompt?</a></li>
+        <li><a href="#channels">Which channels can the Customer Agent operate on?</a></li>
+        <li><a href="#audit-cards">How do Audit Cards work and why do they matter?</a></li>
+        <li><a href="#credits">How much does the Customer Agent cost?</a></li>
+        <li><a href="#faq">Frequently asked questions</a></li>
+      </ol>
+    </details>
+
+    <section class="art-sec" id="what-is-customer-agent">
+      <h2>What is HubSpot Breeze Customer Agent?</h2>
+      <p class="lead">The Breeze Customer Agent is an autonomous AI worker built directly into HubSpot. It handles front-line support, resolves tickets, and acts as a first-response layer across multiple channels without requiring a human to trigger each action.</p>
+      <p>Unlike classic HubSpot automation, which follows fixed if/then rules, the Customer Agent uses AI reasoning to interpret customer messages, pull relevant information from your knowledge base, and decide how to respond or escalate. It is not a chatbot with scripted trees. It reads context and makes decisions.</p>
+      <p>In 2026, this is no longer an experimental feature. HubSpot positions Breeze Agents as the core infrastructure of its Smart CRM. The goal is to let your team scale support capacity without scaling headcount. According to HubSpot, the top-performing teams using the Customer Agent resolve more than 62% of conversations autonomously.</p>
+      <p>The agent runs on GPT-4.x architecture to ensure stability for customer-facing tasks. This makes it more reliable than the newer GPT-5-based Marketplace agents, which offer stronger reasoning but less production history.</p>
+    </section>
+
+    <section class="art-sec" id="requirements">
+      <h2>What do you need before setting up the Customer Agent?</h2>
+      <p class="lead">You need a HubSpot Professional or Enterprise plan, clean CRM data, a populated knowledge base, and a defined escalation path before you activate the Customer Agent. Skipping any of these steps is the primary reason implementations fail.</p>
+      <p>The Customer Agent is not available on Starter plans. Starter only includes the Breeze Assistant, which is a text-generation helper, not an autonomous agent. You must be on Professional or Enterprise to access autonomous agent behavior.</p>
+      <p>Your CRM data quality directly determines agent quality. If your contact and company records have missing or inconsistent fields, the agent automates that confusion at scale. Enable Auto-Enrichment in CRM settings first. HubSpot fills basic firmographic fields like industry, annual revenue, and employee count for free on Starter and above as of 2026. This gives the agent the context it needs to personalize responses and qualify or disqualify contacts correctly.</p>
+      <p>Define your escalation path before you go live. Know exactly which conversations the agent should hand off, to whom, and with what summary. The agent can be instructed to escalate with a conversation recap. Without this rule defined in your system prompt, escalations will be inconsistent.</p>
+    </section>
+
+    <section class="art-sec" id="knowledge-base">
+      <h2>How do you configure the knowledge base for the Customer Agent?</h2>
+      <p class="lead">Your knowledge base is the memory the Customer Agent draws from when answering questions. Without structured, accurate documentation loaded into it, the agent produces generic responses that frustrate customers and damage trust.</p>
+      <p>Start by auditing your existing support content. Identify your top 20 to 30 most common support questions from your ticket history. These become your first priority for knowledge base articles. Each article should answer one specific question clearly and concisely. Avoid long, multi-topic documents. The agent retrieves information better when articles are focused.</p>
+      <p>Include three categories of content at minimum. First, product or service documentation: how things work, feature explanations, and step-by-step guides. Second, policy documentation: return policies, SLA terms, pricing tiers, and access rules. Third, troubleshooting guides: error messages, common failures, and their solutions. The agent cannot invent accurate policy information. If a policy is not in the knowledge base, the agent will either guess or give a generic response.</p>
+      <div class="art-callout"><p><strong>Keep it current.</strong> Connect your knowledge base to the Customer Agent inside HubSpot's Breeze Agent settings. You can also link external URLs and uploaded files. Outdated articles cause the agent to give wrong answers with high confidence, which is worse than saying it does not know.</p></div>
+    </section>
+
+    <section class="art-sec" id="system-prompt">
+      <h2>How do you write an effective system prompt for the Customer Agent?</h2>
+      <p class="lead">The system prompt is a set of instructions that defines the agent's role, behavior, boundaries, and escalation rules. It is the most important configuration decision you will make and the most common place where setups fail.</p>
+      <p>A weak system prompt produces inconsistent, unhelpful output. A strong system prompt produces a reliable, role-specific agent that behaves the same way every time. The difference between the two is specificity.</p>
+      <p>Avoid vague instructions. A prompt like "Help customers with their questions" gives the agent no useful constraints. It does not know what to prioritize, when to escalate, what information to ask for first, or how to handle edge cases.</p>
+      <p>Use this structure as a starting point for your system prompt:</p>
+      <ul>
+        <li><strong>Role definition:</strong> State exactly what the agent is. Example: "You are Tier 1 Support for Acme Software."</li>
+        <li><strong>Primary task:</strong> Tell it what to do first. Example: "Always search the knowledge base before responding. Prioritize article-based answers over generated responses."</li>
+        <li><strong>Required information:</strong> Specify what it must collect before diagnosing. Example: "Ask for the customer's Portal ID before attempting any technical diagnosis."</li>
+        <li><strong>Boundaries:</strong> Define what it cannot do. Example: "Do not offer refunds. Do not make promises about roadmap features."</li>
+        <li><strong>Escalation rule:</strong> Tell it exactly when and how to escalate. Example: "If you cannot resolve the issue in two exchanges, escalate to the Tier 2 queue with a summary of the conversation and the customer's Portal ID."</li>
+      </ul>
+      <p>Treat your system prompt as a living document. Review it weekly during the first month. Use Audit Card data to identify where the agent made wrong decisions, then update the prompt to prevent recurrence.</p>
+    </section>
+
+    <section class="art-sec" id="channels">
+      <h2>Which channels can the Customer Agent operate on?</h2>
+      <p class="lead">The Customer Agent supports nine channels: web chat, email, WhatsApp, Messenger, SMS, Instagram, Telegram, LINE, and Slack. A voice and calling channel is currently in Beta.</p>
+      <p>You do not need to activate all channels at once. Start with the one or two channels where you receive the highest support volume. Get the agent performing well there before expanding. Each channel may require slightly different system prompt language because customer communication styles differ across platforms.</p>
+      <p>WhatsApp and Instagram require your HubSpot account to be connected to the corresponding business accounts. Slack integration works within your internal workspace, which makes it useful for internal helpdesk use cases in addition to external customer support.</p>
+      <p>The voice channel in Beta is worth monitoring. When it reaches general availability, it will add a significant new surface for autonomous support, particularly for teams with high inbound call volume. Subscribe to HubSpot product updates to track its release timeline.</p>
+    </section>
+
+    <section class="art-sec" id="audit-cards">
+      <h2>How do Audit Cards work and why do they matter?</h2>
+      <p class="lead">Audit Cards are automatically generated records that show exactly which CRM properties the Customer Agent modified, which decisions it made, and why it qualified or disqualified a lead. They are your primary tool for catching errors and building trust in the agent.</p>
+      <p>Every time the Customer Agent takes an action, it creates an Audit Card attached to the relevant contact or ticket record. You can review these inside HubSpot without any additional setup. They are generated automatically as part of the agent's core architecture.</p>
+      <p>During your first month of operation, review Audit Cards every day. Look for three types of issues. First, incorrect escalations: the agent handed off a conversation it should have resolved. Second, missed escalations: the agent attempted to resolve something outside its knowledge. Third, incorrect property updates: the agent wrote wrong information into a CRM field.</p>
+      <p>When you find an error, trace it back to either the system prompt or the knowledge base. Most errors fall into one of two categories: the system prompt did not give clear enough instructions for that scenario, or the knowledge base did not contain accurate information about the topic. Fix the root cause, not just the symptom.</p>
+      <p>After 30 days of daily review, you will have a much clearer picture of the agent's accuracy rate and remaining gaps. At that point you can move to weekly reviews and focus on optimization rather than error correction.</p>
+    </section>
+
+    <section class="art-sec" id="credits">
+      <h2>How much does the Customer Agent cost and how should you manage the budget?</h2>
+      <p class="lead">Each Customer Agent conversation costs 50 credits, which equals $0.50. Credits are shared across all HubSpot AI features, do not roll over at month end, and can trigger automatic subscription upgrades if you exceed your plan limit without changing your settings.</p>
+      <p>HubSpot's credit system works as follows: 1 credit equals $0.01. The Customer Agent costs 50 credits per conversation thread. Your monthly allowance depends on your plan. Professional plans receive approximately 3,000 credits per month. Enterprise plans receive between 5,000 and 10,000 credits.</p>
+      <p>The shared pool creates a real operational risk. If your marketing team runs a large Smart Properties campaign that consumes 4,000 credits searching for LinkedIn URLs and company data, your support team may have no credits left for Customer Agent conversations that month. This is not a hypothetical edge case. It is a common failure mode in teams that do not monitor credit consumption by function.</p>
+      <div class="art-callout"><p><strong>Two actions to protect your budget:</strong> First, change your billing settings from automatic tier upgrade to pay-as-you-go or set a manual monthly cap. HubSpot enables auto-upgrade by default, which means exceeding your credit limit can permanently raise your subscription cost without a manual override. Second, assign a person to monitor credit consumption weekly and review which features are consuming the most credits.</p></div>
+      <p>To estimate your monthly cost, take your average monthly support conversation volume and multiply by $0.50. If you handle 500 conversations per month, the Customer Agent costs $250 per month in credits. Compare that to the cost of the human hours those conversations currently require. For most teams, the economics are favorable at that volume.</p>
+    </section>
+
+    <div class="art-faq" id="faq">
+      <h2 class="art-faq-heading">Frequently asked questions</h2>
+
+      <details class="faq-item">
+        <summary>Can you use the Breeze Customer Agent on the HubSpot Starter plan?<span class="faq-chevron">↓</span></summary>
+        <div class="faq-answer"><p>No. The Breeze Customer Agent requires a Professional or Enterprise plan. Starter plans include only the Breeze Assistant, which is a text-generation helper that assists humans rather than operating autonomously. If you are on Starter and want to use the Customer Agent, you need to upgrade your plan before you begin setup.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>What happens if the Customer Agent does not know the answer to a question?<span class="faq-chevron">↓</span></summary>
+        <div class="faq-answer"><p>Without a clear escalation rule in your system prompt, the agent will attempt to answer anyway, often producing a generic or inaccurate response. With a proper system prompt, you instruct the agent to escalate to a human queue with a conversation summary when it cannot find a reliable answer in the knowledge base. Always define this rule explicitly. It is one of the most important lines in your system prompt.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>How long does it take to set up the Breeze Customer Agent properly?<span class="faq-chevron">↓</span></summary>
+        <div class="faq-answer"><p>A minimal setup takes one to two days if your knowledge base content already exists in some form. A proper setup that includes knowledge base creation, system prompt iteration, and channel configuration typically takes one to two weeks. Budget an additional 30 days of daily Audit Card review to identify and fix errors before you consider the agent fully production-ready. Teams that rush the setup and skip the review period account for the majority of failed implementations.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can the Customer Agent update CRM properties automatically?<span class="faq-chevron">↓</span></summary>
+        <div class="faq-answer"><p>Yes. The Customer Agent can modify CRM properties as part of its reasoning process. For example, it can update a contact's support tier, log a resolution status, or flag a record for follow-up. Every property change is recorded in an Audit Card so you can see exactly what changed and why. This is why daily Audit Card review during the first month is essential. Automated property updates that go unreviewed can corrupt CRM data at scale if the agent is operating on incorrect assumptions.</p></div>
+      </details>
+
+      <details class="faq-item">
+        <summary>Can you connect the Customer Agent to systems outside HubSpot?<span class="faq-chevron">↓</span></summary>
+        <div class="faq-answer"><p>Yes, through HubSpot's Model Context Protocol (MCP) support. MCP allows developers to build custom connectors that let the agent query external systems in real time. For example, the agent can check inventory levels in your ERP or look up order status in your fulfillment system before responding to a customer. This is not a no-code feature. It requires API integration work, CLI configuration, and ongoing maintenance when external systems change. Plan for developer involvement if you need external system connectivity.</p></div>
+      </details>
+    </div>
+
+    <section class="art-sources">
+      <h2>Sources</h2>
+      <ol>
+        <li>HubSpot Knowledge Base — Breeze AI Agents documentation: knowledge.hubspot.com</li>
+        <li>On The Fuze — HubSpot Breeze Agents overview: onthefuze.com</li>
+        <li>SpotDev — HubSpot AI features and pricing analysis: spotdev.co.uk</li>
+        <li>SalesGear — Breeze Agent implementation insights: salesgear.io</li>
+        <li>Eesel AI — HubSpot Customer Agent performance benchmarks: eesel.ai</li>
+        <li>Muvap Research — Breeze Agents practical guide for GTM and RevOps teams, November 2026</li>
+      </ol>
+    </section>
+
+    <div class="art-author">
+      <img src="../images/david-berrocal.webp" alt="David Berrocal" style="object-fit:cover;border-radius:50%;border:2px solid #000;flex-shrink:0;width:52px;height:52px" width="52" height="52">
+      <div>
+        <div class="art-author-name">David Berrocal</div>
+        <div class="art-author-role">GTM &amp; RevOps Consultant · Muvap</div>
+        <p class="art-author-bio">David helps B2B teams build revenue systems that run themselves. He designs the processes, integrations, and AI tooling that connect marketing, sales, and customer success into one operating engine.</p>
+        <a href="https://www.linkedin.com/in/david-berrocal-vic/" target="_blank" rel="noopener" class="art-author-link">Follow on LinkedIn ↗</a>
+      </div>
+    </div>
+
+    <div class="art-share">
+      <span class="art-share-label">Share</span>
+      <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://davidbervic.com/blog/how-to-set-up-hubspot-breeze-customer-agent.html" target="_blank" rel="noopener" class="share-btn share-btn-li">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.7 8.65 23 11.1 23 14.8V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H11V9z"/></svg>
+        Share on LinkedIn
+      </a>
+      <button class="share-btn share-btn-copy" id="copyLinkBtn" onclick="copyArticleLink(this)">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy link
+      </button>
+    </div>
+
+  </div>
+  <aside class="art-toc-sidebar" aria-label="Article navigation">
+    <div class="art-toc-sidebar-label">In this article</div>
+    <nav class="art-toc-sidebar-nav"></nav>
+  </aside>
+  </div>
+</article>
+
+<section class="art-cta-section">
+  <div class="art-cta-inner">
+    <span class="eyebrow-pill" style="background:var(--nx-pink)">★ Work with Muvap</span>
+    <h2>Ready to build a GTM system that runs itself?</h2>
+    <p>We design and implement the RevOps processes, automations, and AI tooling your team needs to grow without adding headcount.</p>
+    <a href="../contact.html" class="btn-pink">Free Revenue Diagnostic<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<section class="art-related">
+  <div class="art-related-inner">
+    <div class="art-related-head"><h2>More from the blog</h2><a href="../blog.html">See all articles →</a></div>
+    <div class="related-grid" id="relatedGrid"></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo"><img src="../images/muvap-logo.webp" alt="Muvap" width="110" height="32"></a>
+      <p>For sales and marketing teams tired of losing deals to broken processes.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/david-berrocal-vic/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.7 8.65 23 11.1 23 14.8V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H11V9z"/></svg></a>
+        <a href="https://wa.me/51981785475" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm0 18.2a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3.1.8.8-3-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><span class="footer-col-label">Site</span><a href="../index.html">Home</a><a href="../about.html">About</a><a href="../index.html#programs">Services</a><a href="../contact.html">Contact</a></div>
+    <div class="footer-col"><span class="footer-col-label">Blog</span><a href="../blog.html">All articles</a><a href="../freebies.html">Freebies</a><a href="../newsletter.html">Newsletter</a></div>
+    <div class="footer-col"><span class="footer-col-label">Get started</span><a href="../contact.html">Book a call</a><a href="../downloads/lead-magnet-template.html">Free guide</a></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 Muvap. All rights reserved.</span><span>Built with GTM systems that work.</span></div>
+</footer>
+
+<script>
+(function(){var bar=document.getElementById('readProgress');if(!bar)return;window.addEventListener('scroll',function(){var doc=document.documentElement;var scrolled=doc.scrollTop||document.body.scrollTop;var total=doc.scrollHeight-doc.clientHeight;bar.style.width=(total>0?(scrolled/total*100):0)+'%';},{passive:true});})();
+(function(){var SUPABASE_URL='https://nmtedxypnjmztnenmouy.supabase.co';var SUPABASE_KEY='sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP';var CURRENT_SLUG='how-to-set-up-hubspot-breeze-customer-agent';var CURRENT_CAT='HubSpot';var CAT_COLORS={'CRM':'#0474fc','Automation':'#fa4aad','Analytics':'#b89000','Outbound':'#00b8cc','RevOps':'#16145b','AI':'#7c3aed','Tools':'#059669','HubSpot':'#ff7a59'};var CAT_EMOJI={'CRM':'🗂️','Automation':'⚡','Analytics':'📊','Outbound':'🎯','RevOps':'🔁','AI':'🤖','Tools':'🛠️','HubSpot':'🧡'};function getAccent(cat){return CAT_COLORS[cat]||'#0474fc';}function getEmoji(cat){return CAT_EMOJI[cat]||'📄';}function renderCards(articles){var grid=document.getElementById('relatedGrid');if(!grid)return;if(!articles.length){grid.parentElement.style.display='none';return;}grid.innerHTML=articles.slice(0,3).map(function(a){var acc=getAccent(a.category);return'<a href="../blog/'+a.slug+'.html" class="related-card"><div class="related-thumb" style="background:'+acc+'22">'+getEmoji(a.category)+'</div><div class="related-body"><span class="related-tag" style="background:'+acc+'">'+a.category+'</span><div class="related-title">'+a.title+'</div><div class="related-read">'+a.read_time_min+' min read</div></div></a>';}).join('');}fetch(SUPABASE_URL+'/rest/v1/articles?status=eq.published&category=eq.'+encodeURIComponent(CURRENT_CAT)+'&slug=neq.'+encodeURIComponent(CURRENT_SLUG)+'&order=date_published.desc&limit=3&select=slug,title,category,read_time_min',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}}).then(function(r){return r.json()}).then(function(data){if(data&&data.length>=2){renderCards(data);return;}return fetch(SUPABASE_URL+'/rest/v1/articles?status=eq.published&slug=neq.'+encodeURIComponent(CURRENT_SLUG)+'&order=date_published.desc&limit=3&select=slug,title,category,read_time_min',{headers:{'apikey':SUPABASE_KEY,'Authorization':'Bearer '+SUPABASE_KEY}}).then(function(r){return r.json()}).then(renderCards);}).catch(function(){});})();
+</script>
+<script>
+function copyArticleLink(btn){var url=window.location.href;navigator.clipboard.writeText(url).then(function(){var orig=btn.innerHTML;btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Copied!';btn.classList.add('copied');setTimeout(function(){btn.innerHTML=orig;btn.classList.remove('copied');},2000);}).catch(function(){var ta=document.createElement('textarea');ta.value=url;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);});}
+(function(){var btn=document.getElementById('backToTop');if(!btn)return;window.addEventListener('scroll',function(){btn.classList.toggle('visible',window.scrollY>400);},{passive:true});btn.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});})();
+(function(){var nav=document.querySelector('.art-toc-sidebar-nav');if(!nav)return;var h2s=Array.from(document.querySelectorAll('.art-body-inner h2[id]'));if(!h2s.length){var s=document.querySelector('.art-toc-sidebar');if(s)s.style.display='none';return;}nav.innerHTML=h2s.map(function(h){return'<a href="#'+h.id+'">'+h.textContent+'</a>';}).join('');var links=Array.from(nav.querySelectorAll('a'));var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('toc-active');});var a=nav.querySelector('a[href="#'+e.target.id+'"]');if(a)a.classList.add('toc-active');}});},{rootMargin:'-10% 0px -75% 0px'});h2s.forEach(function(h){obs.observe(h);});})();
+</script>
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+</body>
+</html>
