@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>David Bervic · Muvap</title>
+  <meta name="description" content="GTM & RevOps engineer. I build revenue systems that generate pipeline on autopilot.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0474fc">
+  <!-- Archivo (body) from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── Archivo Expanded from local file ── */
+    @font-face {
+      font-family: 'Archivo Expanded';
+      src: url('fonts/ArchivoExpanded.woff2') format('woff2');
+      font-weight: 400 900;
+      font-display: swap;
+    }
+
+    /* ── Design tokens — exact match to production ── */
+    :root {
+      --nx-ink:         #000000;
+      --nx-ink-soft:    #555555;
+      --nx-paper:       #ffffff;
+      --nx-blue:        #0474fc;
+      --nx-pink:        #fa4aad;
+      --nx-navy:        #16145b;
+      --nx-cyan:        #00eeff;
+      --nx-yellow:      #ffe100;
+      --nx-mint:        #0474fc;
+      --nx-purple:      #fa4aad;
+      --nx-radius-sm:   8px;
+      --nx-radius-pill: 999px;
+      --nx-drop-sm:     3px 3px 0 #000;
+      --nx-drop-md:     6px 6px 0 #000;
+      --nx-font-display: "Archivo Expanded", "Archivo", 'Helvetica Neue', Arial, sans-serif;
+      --nx-font-text:    'Archivo', 'Helvetica Neue', Arial, sans-serif;
+      --nx-track-label:  .10em;
+      --nx-track-display: -.01em;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ── Page shell ── */
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      font-family: var(--nx-font-text);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+      background-color: var(--nx-blue);
+      background-image:
+        linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+      background-size: 120px 120px;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      /* safe area insets for iOS notch / home bar */
+      padding:
+        max(44px, env(safe-area-inset-top, 44px))
+        max(16px, env(safe-area-inset-right, 16px))
+        max(56px, env(safe-area-inset-bottom, 56px))
+        max(16px, env(safe-area-inset-left, 16px));
+    }
+
+    /* ── Content column ── */
+    .page {
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* ────────────────────────────────
+       PROFILE
+    ──────────────────────────────── */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 0 0 14px;
+      text-align: center;
+    }
+
+    .profile-logo {
+      height: 44px;
+      width: auto;
+      margin-bottom: 6px;
+      border-radius: 10px;
+    }
+
+    .profile-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      border: 3px solid var(--nx-paper);
+      box-shadow: var(--nx-drop-sm);
+      object-fit: cover;
+      object-position: top center;
+      background: var(--nx-navy);
+    }
+
+    .profile-name {
+      font: 900 22px/1.1 var(--nx-font-display);
+      color: var(--nx-paper);
+      letter-spacing: var(--nx-track-display);
+    }
+
+    /* Eyebrow pill — matches production .eyebrow-pill exactly */
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: none;
+      border-radius: var(--nx-radius-pill);
+      padding: 6px 14px;
+      font: 800 11px/1 var(--nx-font-display);
+      letter-spacing: var(--nx-track-label);
+      text-transform: uppercase;
+      color: var(--nx-paper);
+      background: var(--nx-pink);
+    }
+
+    .profile-bio {
+      color: var(--nx-paper);
+      font: 400 16px/1.6 var(--nx-font-text);
+      max-width: 310px;
+    }
+
+    /* ────────────────────────────────
+       CTA BUTTON
+       Matches production .btn-pink
+    ──────────────────────────────── */
+    .btn-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 17px 20px;
+      background: var(--nx-pink);
+      color: var(--nx-paper);
+      border: 2px solid var(--nx-ink);
+      border-radius: 12px;
+      box-shadow: var(--nx-drop-sm);
+      text-decoration: none;
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+    .btn-cta:hover  { transform: translate(-2px, -2px); box-shadow: var(--nx-drop-md); }
+    .btn-cta:active { transform: translate(3px,  3px);  box-shadow: none; }
+
+    .btn-cta-text {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      flex: 1;
+    }
+    .btn-cta-label {
+      font: 800 15px/1.1 var(--nx-font-display);
+      letter-spacing: var(--nx-track-display);
+    }
+    .btn-cta-sub {
+      font: 500 11px/1 var(--nx-font-text);
+      color: rgba(255,255,255,.75);
+    }
+    .btn-cta-arrow {
+      flex-shrink: 0;
+      color: var(--nx-paper);
+    }
+
+    /* ────────────────────────────────
+       BASE CARD
+    ──────────────────────────────── */
+    .card {
+      background: var(--nx-paper);
+      border: 2px solid var(--nx-ink);
+      border-radius: var(--nx-radius-sm);
+      box-shadow: var(--nx-drop-sm);
+      overflow: hidden;
+    }
+
+    /* clickable card variant */
+    a.card {
+      display: block;
+      text-decoration: none;
+      transition: transform .1s ease, box-shadow .1s ease;
+    }
+    a.card:hover  { transform: translate(-2px, -2px); box-shadow: var(--nx-drop-md); }
+    a.card:active { transform: translate(3px, 3px);   box-shadow: none; }
+
+    /* ── Card header ── */
+    .card-head {
+      padding: 14px 18px 12px;
+      border-bottom: 1.5px solid #ebebeb;
+    }
+    .card-eyebrow {
+      font: 800 10px/1 var(--nx-font-display);
+      letter-spacing: var(--nx-track-label);
+      text-transform: uppercase;
+      color: var(--nx-pink);
+    }
+    .card-title {
+      font: 800 15px/1.2 var(--nx-font-display);
+      color: var(--nx-navy);
+      margin-top: 3px;
+      letter-spacing: var(--nx-track-display);
+    }
+
+    /* ── Service rows ── */
+    .svc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 18px;
+      min-height: 52px;
+      border-bottom: 1.5px solid #ebebeb;
+      text-decoration: none;
+      transition: background .1s ease;
+    }
+    .svc-row:last-child { border-bottom: none; }
+    .svc-row:hover      { background: #f5f8ff; }
+    .svc-row:active     { background: #eef2ff; }
+
+    .svc-row-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .svc-dot {
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 2px solid var(--nx-ink);
+    }
+
+    .svc-name {
+      font: 700 14px/1.2 var(--nx-font-display);
+      color: var(--nx-navy);
+      letter-spacing: var(--nx-track-display);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .svc-chevron { flex-shrink: 0; color: #bbb; }
+
+    /* ── Link card body ── */
+    .link-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 18px;
+    }
+    .link-label {
+      font: 800 10px/1 var(--nx-font-display);
+      letter-spacing: var(--nx-track-label);
+      text-transform: uppercase;
+      color: var(--nx-pink);
+    }
+    .link-title {
+      font: 800 17px/1.2 var(--nx-font-display);
+      color: var(--nx-navy);
+      margin-top: 3px;
+      letter-spacing: var(--nx-track-display);
+    }
+    .link-icon {
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: var(--nx-navy);
+      border: 2px solid var(--nx-ink);
+      box-shadow: 2px 2px 0 var(--nx-ink);
+    }
+
+    /* ── Social ── */
+    .social {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px 0 2px;
+    }
+
+    .social-btn {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--nx-ink);
+      border-radius: 50%;
+      box-shadow: 3px 3px 0 var(--nx-ink);
+      text-decoration: none;
+      transition: transform .1s ease, box-shadow .1s ease;
+      color: #fff;
+    }
+    .social-btn:hover  { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--nx-ink); }
+    .social-btn:active { transform: translate(3px,  3px);  box-shadow: none; }
+    .social-btn.ig { background: var(--nx-pink); }
+    .social-btn.li { background: #0A66C2; }
+    .social-btn.wa { background: #25D366; }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,.45);
+      font: 400 11px/1 var(--nx-font-text);
+      padding-top: 6px;
+      letter-spacing: .04em;
+    }
+
+    /* ── Focus visible ring ── */
+    :focus-visible {
+      outline: 2px solid var(--nx-cyan);
+      outline-offset: 3px;
+    }
+
+    /* ── Reduced motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .btn-cta, a.card, .social-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Profile -->
+    <div class="profile">
+      <img class="profile-logo" src="images/muvap-logo.png" alt="Muvap" height="44">
+      <img class="profile-avatar" src="images/david-berrocal.webp" alt="David Bervic">
+      <div class="profile-name">David Bervic</div>
+      <div class="eyebrow-pill">GTM &amp; RevOps Engineer</div>
+      <p class="profile-bio">I build revenue systems that generate pipeline on autopilot: CRM, outbound, automation and AI for B2B teams.</p>
+    </div>
+
+    <!-- Primary CTA -->
+    <a href="discovery.html" class="btn-cta">
+      <span class="btn-cta-label">Free Revenue Diagnostic</span>
+      <svg class="btn-cta-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <!-- Program -->
+    <a href="crm-architecture.html" class="card">
+      <div class="link-body">
+        <div>
+          <div class="link-label">Featured Program</div>
+          <div class="link-title">AI CRM Architecture</div>
+        </div>
+        <div class="link-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="7" height="7" rx="1" stroke="#fff" stroke-width="2"/>
+            <rect x="14" y="3" width="7" height="7" rx="1" stroke="#fff" stroke-width="2"/>
+            <rect x="3" y="14" width="7" height="7" rx="1" stroke="#fff" stroke-width="2"/>
+            <path d="M17.5 14v6M14.5 17h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- Newsletter -->
+    <a href="newsletter.html" class="card">
+      <div class="link-body">
+        <div>
+          <div class="link-label">Free weekly digest</div>
+          <div class="link-title">RevOps Newsletter</div>
+        </div>
+        <div class="link-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="#fff" stroke-width="2"/>
+            <path d="M3 9l9 6 9-6" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- Blog -->
+    <a href="blog.html" class="card">
+      <div class="link-body">
+        <div>
+          <div class="link-label">Guides &amp; analysis</div>
+          <div class="link-title">Read the Blog</div>
+        </div>
+        <div class="link-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M4 6h16M4 10h16M4 14h10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- Courses -->
+    <a href="https://courses.davidbervic.com" class="card">
+      <div class="link-body">
+        <div>
+          <div class="link-label">Self-paced training</div>
+          <div class="link-title">Browse Courses</div>
+        </div>
+        <div class="link-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3L2 8l10 5 10-5-10-5z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12l10 5 10-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </a>
+
+    <!-- Social links -->
+    <div class="social" role="list">
+      <a class="social-btn ig" href="https://www.instagram.com/davidbervic" target="_blank" rel="noopener noreferrer" aria-label="Instagram" role="listitem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="6" stroke="#fff" stroke-width="2"/>
+          <circle cx="12" cy="12" r="4" stroke="#fff" stroke-width="2"/>
+          <circle cx="17.5" cy="6.5" r="1.4" fill="#fff"/>
+        </svg>
+      </a>
+      <a class="social-btn li" href="https://www.linkedin.com/in/david-berrocal-vic/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" role="listitem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="4" fill="none" stroke="#fff" stroke-width="2"/>
+          <circle cx="7.5" cy="8" r="1.5"/>
+          <rect x="6" y="11" width="3" height="7" rx="1"/>
+          <path d="M12 11h3a4 4 0 0 1 4 4v3h-3v-3a1 1 0 0 0-2 0v3h-3V11h1z"/>
+        </svg>
+      </a>
+      <a class="social-btn wa" href="https://wa.me/51981785475" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" role="listitem">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 2C6.48 2 2 6.48 2 12c0 1.85.5 3.58 1.37 5.07L2 22l5.09-1.34A9.96 9.96 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2z" fill="#fff"/>
+          <path d="M17 14.9c-.2-.1-1.2-.6-1.4-.7-.2-.1-.3-.1-.5.1-.1.2-.6.7-.7.8-.1.1-.2.1-.4 0-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.3-.4c.1-.1.1-.2.2-.4 0-.1 0-.3-.1-.4-.1-.1-.5-1.3-.7-1.7-.2-.4-.3-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9 0 1.1.8 2.2.9 2.3.1.2 1.6 2.4 3.8 3.4.5.2.9.4 1.3.5.5.1 1 .1 1.4 0 .4-.1 1.3-.5 1.5-1 .2-.5.2-1 .1-1-.1-.2-.3-.3-.4-.4z" fill="#25D366"/>
+        </svg>
+      </a>
+    </div>
+
+    <div class="footer">davidbervic.com</div>
+
+  </div>
+</body>
+</html>
