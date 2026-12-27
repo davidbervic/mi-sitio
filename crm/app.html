@@ -422,10 +422,15 @@ const SB_URL = 'https://nmtedxypnjmztnenmouy.supabase.co';
 const SB_KEY = 'sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP';
 const sb = supabase.createClient(SB_URL, SB_KEY);
 
-const DEAL_STAGES = ['contacted','discovery','proposal','negotiation','closed_won','closed_lost'];
-const STAGE_LABELS = {contacted:'Contactado',discovery:'Discovery',proposal:'Propuesta',negotiation:'Negociación',closed_won:'Cerrado Won',closed_lost:'Cerrado Lost'};
-const LEAD_STAGES = ['new','contacted','qualified','disqualified'];
-const LEAD_LABELS = {new:'Nuevo',contacted:'Contactado',qualified:'Calificado',disqualified:'Descartado'};
+let DEAL_STAGES = ['contacted','discovery','proposal','negotiation','closed_won','closed_lost'];
+let STAGE_LABELS = {contacted:'Contactado',discovery:'Discovery',proposal:'Propuesta',negotiation:'Negociación',closed_won:'Cerrado Won',closed_lost:'Cerrado Lost'};
+let LEAD_STAGES = ['new','contacted','qualified','disqualified'];
+let LEAD_LABELS = {new:'Nuevo',contacted:'Contactado',qualified:'Calificado',disqualified:'Descartado'};
+let pipelineStagesCache = [];
+
+function isWinStage(v){ return pipelineStagesCache.some(s=>s.type==='deal'&&s.value===v&&s.is_terminal_win); }
+function isLossStage(v){ return pipelineStagesCache.some(s=>s.type==='deal'&&s.value===v&&s.is_terminal_loss); }
+function isTerminalDeal(v){ return isWinStage(v)||isLossStage(v); }
 
 let currentView = 'today';
 let currentUser = null;
@@ -442,7 +447,7 @@ async function init() {
   document.getElementById('userAvatar').textContent = initials;
   document.getElementById('userName').textContent = email.split('@')[0];
   document.getElementById('loadingScreen').style.display = 'none';
-  await Promise.all([updateTodayBadge(), loadCustomFields(), loadScoringRules()]);
+  await Promise.all([updateTodayBadge(), loadCustomFields(), loadScoringRules(), loadPipelineStages()]);
   nav('today');
 }
 
@@ -573,7 +578,7 @@ async function renderToday() {
 
   const [{ data: tasks }, { data: staleDeals }] = await Promise.all([
     sb.from('activities').select('*,deals(title,stage),contacts(first_name,last_name)').is('completed_at',null).not('due_at','is',null).order('due_at').limit(20),
-    sb.from('deals').select('*,contacts(first_name,last_name),companies(name)').not('stage','in','("closed_won","closed_lost")').is('deleted_at',null).lt('stage_changed_at', new Date(Date.now()-14*86400000).toISOString()).limit(10)
+    sb.from('deals').select('*,contacts(first_name,last_name),companies(name)').not('stage','in',`(${pipelineStagesCache.filter(s=>s.type==='deal'&&(s.is_terminal_win||s.is_terminal_loss)).map(s=>'"'+s.value+'"').join(',')||'"closed_won","closed_lost"'})`).is('deleted_at',null).lt('stage_changed_at', new Date(Date.now()-14*86400000).toISOString()).limit(10)
   ]);
 
   const overdue = (tasks||[]).filter(t=>t.due_at<now.toISOString());
@@ -652,13 +657,13 @@ async function renderPipeline() {
   (deals||[]).forEach(d=>{ if(byStage[d.stage]) byStage[d.stage].push(d); });
 
   // Pipeline value
-  const active = (deals||[]).filter(d=>!['closed_won','closed_lost'].includes(d.stage));
+  const active = (deals||[]).filter(d=>!isTerminalDeal(d.stage));
   const pipeVal = active.reduce((s,d)=>s+(d.amount||0),0);
-  const wonVal = (deals||[]).filter(d=>d.stage==='closed_won').reduce((s,d)=>s+(d.amount||0),0);
+  const wonVal = (deals||[]).filter(d=>isWinStage(d.stage)).reduce((s,d)=>s+(d.amount||0),0);
 
   let html = `<div class="stats-grid" style="margin-bottom:20px">
     <div class="stat-card"><div class="stat-label">Pipeline activo</div><div class="stat-value">${fmt(pipeVal)}</div><div class="stat-sub">${active.length} deals</div></div>
-    <div class="stat-card"><div class="stat-label">Cerrado Won</div><div class="stat-value" style="color:var(--success)">${fmt(wonVal)}</div><div class="stat-sub">${(deals||[]).filter(d=>d.stage==='closed_won').length} deals</div></div>
+    <div class="stat-card"><div class="stat-label">Cerrado Won</div><div class="stat-value" style="color:var(--success)">${fmt(wonVal)}</div><div class="stat-sub">${(deals||[]).filter(d=>isWinStage(d.stage)).length} deals</div></div>
   </div>
   <div class="kanban-wrap">`;
 
@@ -670,7 +675,7 @@ async function renderPipeline() {
     cards.forEach(d=>{
       const days = daysAgo(d.stage_changed_at);
       const name = d.contacts ? `${d.contacts.first_name||''} ${d.contacts.last_name||''}`.trim() : d.title;
-      const isStale = !['closed_won','closed_lost'].includes(stage) && days>14;
+      const isStale = !isTerminalDeal(stage) && days>14;
       const ds = calcScore(d, 'deals');
       html += `<div class="k-card${isStale?' k-card-stale':''}" onclick="openDealDetail('${d.id}')">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
@@ -790,10 +795,10 @@ async function renderReports() {
     sb.from('leads').select('*').is('deleted_at',null)
   ]);
 
-  const totalPipeline = (deals||[]).filter(d=>!['closed_won','closed_lost'].includes(d.stage)).reduce((s,d)=>s+(d.amount||0),0);
-  const wonTotal = (deals||[]).filter(d=>d.stage==='closed_won').reduce((s,d)=>s+(d.amount||0),0);
-  const wonCount = (deals||[]).filter(d=>d.stage==='closed_won').length;
-  const lostCount = (deals||[]).filter(d=>d.stage==='closed_lost').length;
+  const totalPipeline = (deals||[]).filter(d=>!isTerminalDeal(d.stage)).reduce((s,d)=>s+(d.amount||0),0);
+  const wonTotal = (deals||[]).filter(d=>isWinStage(d.stage)).reduce((s,d)=>s+(d.amount||0),0);
+  const wonCount = (deals||[]).filter(d=>isWinStage(d.stage)).length;
+  const lostCount = (deals||[]).filter(d=>isLossStage(d.stage)).length;
   const convRate = (deals||[]).length ? Math.round(wonCount/((deals||[]).length)*100) : 0;
 
   const byStage = {};
@@ -840,9 +845,16 @@ async function renderSettings() {
       </div>
     </div>
     <div class="settings-section">
-      <div class="settings-section-head">Pipeline</div>
-      <div class="settings-row">
-        <div class="settings-row-info"><div class="settings-row-title">Stages del pipeline</div><div class="settings-row-sub">${DEAL_STAGES.map(s=>STAGE_LABELS[s]).join(' → ')}</div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:var(--stroke) solid var(--ink)">
+        <div class="settings-section-head" style="padding:0;border:none">Pipeline</div>
+      </div>
+      <div class="cf-tabs" id="psTabs">
+        <div class="cf-tab active" data-ptype="deal" onclick="switchPsTab('deal',this)">Deals</div>
+        <div class="cf-tab" data-ptype="lead" onclick="switchPsTab('lead',this)">Leads</div>
+      </div>
+      <div id="psStageList"></div>
+      <div style="padding:12px 20px">
+        <button class="btn btn-primary btn-sm" onclick="openAddStageModal(document.querySelector('.cf-tab.active[data-ptype]').dataset.ptype)">+ Nuevo stage</button>
       </div>
     </div>
     <div class="settings-section">
@@ -876,6 +888,129 @@ async function renderSettings() {
   renderCfFieldList('leads');
   document.getElementById('srAddBtn').onclick = () => openScoringRuleModal(document.querySelector('.sr-tab.active').dataset.obj);
   loadAllScoringRules('leads');
+  renderPsStageList('deal');
+}
+
+// ─── PIPELINE STAGES ───────────────────────────────────────────────────────
+async function loadPipelineStages() {
+  const { data } = await sb.from('pipeline_stages').select('*').order('type').order('sort_order');
+  if (!data || !data.length) return;
+  pipelineStagesCache = data;
+  const deal = data.filter(s=>s.type==='deal');
+  const lead = data.filter(s=>s.type==='lead');
+  DEAL_STAGES.length = 0; deal.forEach(s=>DEAL_STAGES.push(s.value));
+  LEAD_STAGES.length = 0; lead.forEach(s=>LEAD_STAGES.push(s.value));
+  deal.forEach(s=>{ STAGE_LABELS[s.value]=s.label; });
+  lead.forEach(s=>{ LEAD_LABELS[s.value]=s.label; });
+}
+
+function switchPsTab(ptype, el) {
+  document.querySelectorAll('.cf-tab[data-ptype]').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  renderPsStageList(ptype);
+}
+
+async function renderPsStageList(ptype) {
+  const list = document.getElementById('psStageList');
+  if (!list) return;
+  const { data: stages } = await sb.from('pipeline_stages').select('*').eq('type',ptype).order('sort_order');
+  if (!(stages||[]).length) {
+    list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages. Haz click en "+ Nuevo stage" para agregar.</div>';
+    return;
+  }
+  list.innerHTML = stages.map(s=>`
+    <div class="cf-field-row">
+      <div>
+        <div class="cf-field-name">${s.label}</div>
+        <div class="cf-field-meta">${s.value}${s.is_terminal_win?' · <span style="color:var(--success)">Won</span>':''}${s.is_terminal_loss?' · <span style="color:var(--error)">Lost</span>':''}</div>
+      </div>
+      <div class="cf-field-actions">
+        <button class="btn btn-sm btn-secondary" onclick="openEditStageModal('${s.id}','${s.type}','${escAttr(s.label)}',${s.is_terminal_win},${s.is_terminal_loss})">Editar</button>
+        <button class="btn btn-sm btn-danger" onclick="deleteStage('${s.id}','${s.type}')">Eliminar</button>
+      </div>
+    </div>`).join('');
+}
+
+function openAddStageModal(ptype) {
+  const isLead = ptype === 'lead';
+  const html = `<div class="modal-header"><div class="modal-title">Nuevo stage ${isLead?'de lead':'de deal'}</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="psLabel" placeholder="Ej: En negociación"></div>
+      <div class="form-group"><label class="form-label">Slug (sin espacios)</label><input class="form-input" id="psValue" placeholder="Ej: negotiation"></div>
+      ${!isLead?`<div class="form-group">
+        <label class="form-label"><input type="checkbox" id="psWin" style="margin-right:6px"> Marcar como stage ganado (Won)</label>
+        <label class="form-label" style="margin-top:6px"><input type="checkbox" id="psLost" style="margin-right:6px"> Marcar como stage perdido (Lost)</label>
+      </div>`:''}
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveNewStage('${ptype}')">Crear</button>
+    </div>`;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+  document.getElementById('psLabel').addEventListener('input', e => {
+    const slug = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+    document.getElementById('psValue').value = slug;
+  });
+}
+
+async function saveNewStage(ptype) {
+  const label = document.getElementById('psLabel').value.trim();
+  const value = document.getElementById('psValue').value.trim();
+  if (!label || !value) { toast('Label y slug requeridos','error'); return; }
+  const isWin = document.getElementById('psWin')?.checked || false;
+  const isLost = document.getElementById('psLost')?.checked || false;
+  const { data: existing } = await sb.from('pipeline_stages').select('sort_order').eq('type',ptype).order('sort_order',{ascending:false}).limit(1);
+  const nextOrder = existing?.length ? (existing[0].sort_order + 1) : 0;
+  const { error } = await sb.from('pipeline_stages').insert({type:ptype,value,label,sort_order:nextOrder,is_terminal_win:isWin,is_terminal_loss:isLost});
+  if (error) { toast('Error: '+(error.message||''),'error'); return; }
+  closeModal();
+  toast('Stage creado','success');
+  await loadPipelineStages();
+  renderPsStageList(ptype);
+}
+
+function openEditStageModal(id, ptype, label, isWin, isLost) {
+  const isLead = ptype === 'lead';
+  const html = `<div class="modal-header"><div class="modal-title">Editar stage</div><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="psEditLabel" value="${escAttr(label)}"></div>
+      ${!isLead?`<div class="form-group">
+        <label class="form-label"><input type="checkbox" id="psEditWin" style="margin-right:6px"${isWin?' checked':''}>Stage ganado (Won)</label>
+        <label class="form-label" style="margin-top:6px"><input type="checkbox" id="psEditLost" style="margin-right:6px"${isLost?' checked':''}>Stage perdido (Lost)</label>
+      </div>`:''}
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveEditStage('${id}','${ptype}')">Guardar</button>
+    </div>`;
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+
+async function saveEditStage(id, ptype) {
+  const label = document.getElementById('psEditLabel').value.trim();
+  if (!label) { toast('Nombre requerido','error'); return; }
+  const updates = { label };
+  if (ptype === 'deal') {
+    updates.is_terminal_win = document.getElementById('psEditWin')?.checked || false;
+    updates.is_terminal_loss = document.getElementById('psEditLost')?.checked || false;
+  }
+  const { error } = await sb.from('pipeline_stages').update(updates).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  closeModal();
+  toast('Stage actualizado','success');
+  await loadPipelineStages();
+  renderPsStageList(ptype);
+}
+
+async function deleteStage(id, ptype) {
+  if (!confirm('¿Eliminar este stage? Los deals/leads en este stage no se moverán automáticamente.')) return;
+  const { error } = await sb.from('pipeline_stages').delete().eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  toast('Stage eliminado','success');
+  await loadPipelineStages();
+  renderPsStageList(ptype);
 }
 
 // ─── SCORING RULES ─────────────────────────────────────────────────────────
@@ -1327,8 +1462,8 @@ async function openContactDetail(id) {
 // ─── STAGE CHANGES ─────────────────────────────────────────────────────────
 async function changeDealStage(id, stage, btn) {
   const updates = { stage, stage_changed_at: new Date().toISOString() };
-  if (stage === 'closed_won') updates.won_at = new Date().toISOString();
-  if (stage === 'closed_lost') updates.lost_at = new Date().toISOString();
+  if (isWinStage(stage)) updates.won_at = new Date().toISOString();
+  if (isLossStage(stage)) updates.lost_at = new Date().toISOString();
   const { error } = await sb.from('deals').update(updates).eq('id',id);
   if (error) { toast('Error al actualizar stage','error'); return; }
   btn.closest('.stage-select').querySelectorAll('.stage-btn').forEach(b=>b.classList.remove('active'));
