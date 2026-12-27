@@ -1490,6 +1490,14 @@ async function updateLeadScore(id, score) {
   toast('Score actualizado','success');
 }
 
+// ─── COMPANY AUTO-CREATE ───────────────────────────────────────────────────
+async function ensureCompany(name) {
+  if (!name) return;
+  const { data } = await sb.from('companies').select('id').ilike('name', name).limit(1);
+  if (data && data.length) return; // already exists
+  await sb.from('companies').insert({ name });
+}
+
 // ─── NEW LEAD MODAL ────────────────────────────────────────────────────────
 function openNewLeadModal() {
   openModal('Nuevo lead',`
@@ -1535,7 +1543,7 @@ async function saveLead() {
   if (!data.first_name) { toast('Nombre requerido','error'); return; }
   const { data: newRec, error } = await sb.from('leads').insert(data).select().single();
   if (error) { toast('Error: '+error.message,'error'); return; }
-  await saveCustomFieldValues('leads', newRec.id);
+  await Promise.all([saveCustomFieldValues('leads', newRec.id), ensureCompany(data.company_name)]);
   closeModal(); toast('Lead creado','success'); renderLeads();
 }
 
@@ -1812,7 +1820,8 @@ async function updateLead(id) {
     notes: document.getElementById('elNotes').value
   }).eq('id',id);
   if (error) { toast('Error','error'); return; }
-  await saveCustomFieldValues('leads', id);
+  const newCo = document.getElementById('elCo').value.trim();
+  await Promise.all([saveCustomFieldValues('leads', id), ensureCompany(newCo)]);
   closeModal(); toast('Lead actualizado','success'); openLeadDetail(id);
 }
 

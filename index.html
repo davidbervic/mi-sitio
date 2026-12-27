@@ -2152,7 +2152,8 @@ setLang(currentLang);
         fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
           body:new URLSearchParams({'form-name':'discovery-intake','full-name':name,'email':email,
             'linkedin':$f('linkedin').value.trim(),'industry':$f('industry').value.trim(),
-            'role':$f('role').value.trim(),'growth-stage':sel.stage||'','pain-point':sel.pain||''
+            'role':$f('role').value.trim(),'growth-stage':sel.stage||'','pain-point':sel.pain||'',
+            'mvp_uid':window.muvapUid||''
           }).toString()
         }).catch(function(){});
         card.style.display='none';
@@ -2179,5 +2180,6 @@ setLang(currentLang);
   document.querySelectorAll('.disc-intake-instance').forEach(function(w){initIntake(w);});
 })();
 </script>
+<script src="/crm/tracker.js" defer></script>
 </body>
 </html>
