@@ -1385,7 +1385,11 @@ function switchPsTab(ptype, el) {
 async function renderPsStageList(ptype) {
   const list = document.getElementById('psStageList');
   if (!list) return;
-  const { data: stages } = await sb.from('pipeline_stages').select('*').eq('type',ptype).order('sort_order');
+  const { data: stages, error: psErr } = await sb.from('pipeline_stages').select('*').eq('type',ptype).order('sort_order');
+  if (psErr) {
+    list.innerHTML = `<div style="padding:24px;color:var(--error);font-size:13px">Error: ${psErr.message}</div>`;
+    return;
+  }
   if (!(stages||[]).length) {
     list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages. Haz click en "+ Nuevo stage" para agregar.</div>';
     return;
