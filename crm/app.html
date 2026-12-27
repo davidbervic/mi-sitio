@@ -195,6 +195,19 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
 .modal-body{padding:24px}
 .modal-footer{padding:16px 24px;border-top:1px solid rgba(0,0,0,.1);display:flex;justify-content:flex-end;gap:10px}
 
+/* COL PICKER */
+.col-picker-wrap{position:relative;display:inline-block}
+.col-picker-drop{position:absolute;top:calc(100% + 6px);right:0;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:4px 4px 0 #000;z-index:100;min-width:180px;padding:6px 0}
+.col-picker-drop.hidden{display:none}
+/* BULK BAR */
+.bulk-bar{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;border-radius:99px;padding:10px 20px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 20px rgba(0,0,0,.35);z-index:200;white-space:nowrap;transition:opacity .15s,transform .15s}
+.bulk-bar.hidden{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(12px)}
+.bulk-bar-count{font:800 13px/1 var(--font-display);letter-spacing:.03em}
+.bulk-bar-sep{opacity:.3;font-size:18px}
+.bulk-bar-btn{background:rgba(255,255,255,.12);border:none;color:#fff;border-radius:99px;padding:6px 14px;font:700 12px/1 var(--font-display);cursor:pointer;transition:background .1s}
+.bulk-bar-btn:hover{background:rgba(255,255,255,.22)}
+.bulk-bar-btn.danger{background:rgba(250,74,173,.25)}
+.bulk-bar-btn.danger:hover{background:rgba(250,74,173,.45)}
 /* FORM */
 .form-group{margin-bottom:18px}
 .form-label{display:block;font:700 11px/1 var(--font-display);color:var(--navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.08em}
@@ -402,6 +415,14 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
   <div class="detail-actions" id="dpActions"></div>
 </div>
 
+<!-- BULK BAR -->
+<div class="bulk-bar hidden" id="bulkBar">
+  <span class="bulk-bar-count" id="bulkCount">0 seleccionados</span>
+  <span class="bulk-bar-sep">|</span>
+  <button class="bulk-bar-btn" id="bulkEditBtn" onclick="openBulkEditModal()">Editar campo</button>
+  <button class="bulk-bar-btn danger" id="bulkDeleteBtn" onclick="bulkDelete()">Eliminar</button>
+  <button class="bulk-bar-btn" onclick="clearBulkSelection()">✕ Cancelar</button>
+</div>
 <!-- MODAL -->
 <div class="overlay" id="modalOverlay">
   <div class="modal" id="modal">
@@ -704,6 +725,58 @@ async function renderPipeline() {
 // ─── VIEW: LEADS ───────────────────────────────────────────────────────────
 let leadsView = 'list'; // 'list' | 'kanban'
 let leadsStageFilter = '';
+let selectedLeads = new Set();
+let selectedContacts = new Set();
+let selectedCompanies = new Set();
+
+const LEADS_BASE_COLS = [
+  {key:'first_name', label:'Nombre', always:true},
+  {key:'company_name', label:'Empresa'},
+  {key:'source', label:'Fuente'},
+  {key:'stage', label:'Stage'},
+  {key:'score', label:'Score'},
+  {key:'created_at', label:'Creado'},
+  {key:'email', label:'Email'},
+  {key:'phone', label:'Teléfono'},
+  {key:'last_name', label:'Apellido'},
+  {key:'notes', label:'Notas'},
+];
+const LEADS_DEFAULT_COLS = ['first_name','company_name','source','stage','score','created_at'];
+
+function loadLeadsCols() {
+  try { return JSON.parse(localStorage.getItem('leadsCols')) || LEADS_DEFAULT_COLS; } catch { return LEADS_DEFAULT_COLS; }
+}
+function saveLeadsCols(cols) {
+  try { localStorage.setItem('leadsCols', JSON.stringify(cols)); } catch {}
+}
+
+function toggleColPicker() {
+  const el = document.getElementById('colPickerDrop');
+  if (el) el.classList.toggle('hidden');
+}
+
+function buildColPicker() {
+  const activeCols = loadLeadsCols();
+  const cfLeads = customFieldsCache['leads'] || [];
+  const allCols = [
+    ...LEADS_BASE_COLS,
+    ...cfLeads.map(f=>({key:'cf:'+f.id, label:f.field_label}))
+  ];
+  return allCols.map(col=>`
+    <label style="display:flex;align-items:center;gap:8px;padding:7px 14px;cursor:pointer;font-size:13px;white-space:nowrap;${col.always?'opacity:.5':''}">
+      <input type="checkbox" ${activeCols.includes(col.key)?'checked':''} ${col.always?'disabled':''} onchange="toggleLeadsCol('${col.key}',this.checked)">
+      ${col.label}
+    </label>`).join('');
+}
+
+async function toggleLeadsCol(key, on) {
+  let cols = loadLeadsCols();
+  if (on && !cols.includes(key)) cols.push(key);
+  if (!on) cols = cols.filter(c=>c!==key);
+  saveLeadsCols(cols);
+  await renderLeads();
+  document.getElementById('colPickerDrop')?.classList.remove('hidden');
+}
 
 function renderLeadsByStage(stage) {
   leadsStageFilter = stage;
@@ -730,34 +803,91 @@ async function renderLeads(filter='') {
     return;
   }
 
-  let html = `<div class="filter-bar">
+  selectedLeads.clear(); updateBulkBar('leads');
+
+  // Load active columns and check for custom field columns
+  const activeCols = loadLeadsCols();
+  const cfLeads = customFieldsCache['leads'] || [];
+  const cfActive = activeCols.filter(k=>k.startsWith('cf:'));
+  let cfValuesMap = {}; // record_id → {field_id: value}
+
+  if (cfActive.length && leads?.length) {
+    const fieldIds = cfActive.map(k=>k.slice(3));
+    const leadIds = leads.map(l=>l.id);
+    const { data: cfVals } = await sb.from('custom_field_values')
+      .select('record_id,field_id,value')
+      .in('record_id', leadIds)
+      .in('field_id', fieldIds);
+    (cfVals||[]).forEach(v=>{
+      if (!cfValuesMap[v.record_id]) cfValuesMap[v.record_id] = {};
+      cfValuesMap[v.record_id][v.field_id] = v.value;
+    });
+  }
+
+  // Build column definitions for active keys
+  const colDefs = activeCols.map(key=>{
+    if (key.startsWith('cf:')) {
+      const fieldId = key.slice(3);
+      const f = cfLeads.find(x=>x.id===fieldId);
+      return f ? {key, label:f.field_label, render:l=>cfValuesMap[l.id]?.[fieldId]||'—'} : null;
+    }
+    const base = LEADS_BASE_COLS.find(c=>c.key===key);
+    if (!base) return null;
+    const renders = {
+      first_name: l=>`<strong>${l.first_name||''} ${l.last_name||''}</strong>`,
+      last_name:  l=>l.last_name||'—',
+      company_name: l=>l.company_name||'—',
+      email:      l=>`<span style="color:var(--blue)">${l.email||'—'}</span>`,
+      phone:      l=>l.phone||'—',
+      source:     l=>`<span style="color:var(--muted)">${l.source||'—'}</span>`,
+      stage:      l=>leadBadge(l.stage),
+      score:      l=>scoreBadge(calcScore(l,'leads'),true),
+      created_at: l=>`<span style="color:var(--muted)">${formatDate(l.created_at)}</span>`,
+      notes:      l=>`<span style="color:var(--muted);font-size:12px">${(l.notes||'').slice(0,40)||'—'}</span>`,
+    };
+    return {key, label:base.label, render:renders[key]||(l=>l[key]||'—')};
+  }).filter(Boolean);
+
+  const colCount = colDefs.length + 1;
+
+  let html = `<div class="filter-bar" style="position:relative">
     <input class="search-input" type="search" placeholder="Buscar leads…" oninput="renderLeads(this.value)" value="${filter}">
     <select class="filter-select" onchange="renderLeadsByStage(this.value)">
       <option value="">Todos los stages</option>
-      ${LEAD_STAGES.map(s=>`<option value="${s}">${LEAD_LABELS[s]}</option>`).join('')}
+      ${LEAD_STAGES.map(s=>`<option value="${s}" ${leadsStageFilter===s?'selected':''}>${LEAD_LABELS[s]}</option>`).join('')}
     </select>
+    <div class="col-picker-wrap">
+      <button class="btn btn-secondary btn-sm" onclick="toggleColPicker()">⚙ Columnas</button>
+      <div class="col-picker-drop hidden" id="colPickerDrop">${buildColPicker()}</div>
+    </div>
   </div>
   <div class="table-wrap">
     <table>
-      <thead><tr><th>Nombre</th><th>Empresa</th><th>Fuente</th><th>Stage</th><th>Score</th><th>Creado</th></tr></thead>
+      <thead><tr>
+        <th style="width:36px"><input type="checkbox" id="selectAllLeads" onchange="selectAll('leads',this.checked)"></th>
+        ${colDefs.map(c=>`<th>${c.label}</th>`).join('')}
+      </tr></thead>
       <tbody>`;
 
   if (!leads?.length) {
-    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin leads${filter?' para "'+filter+'"':''}</td></tr>`;
+    html += `<tr><td colspan="${colCount}" style="text-align:center;color:var(--muted);padding:40px">Sin leads${filter?' para "'+filter+'"':''}</td></tr>`;
   } else {
     leads.forEach(l=>{
       html += `<tr onclick="openLeadDetail('${l.id}')">
-        <td><strong>${l.first_name||''} ${l.last_name||''}</strong></td>
-        <td>${l.company_name||'—'}</td>
-        <td style="color:var(--muted)">${l.source||'—'}</td>
-        <td>${leadBadge(l.stage)}</td>
-        <td>${scoreBadge(calcScore(l, 'leads'), true)}</td>
-        <td style="color:var(--muted)">${formatDate(l.created_at)}</td>
+        <td onclick="event.stopPropagation()"><input type="checkbox" data-id="${l.id}" onchange="toggleSelect('leads','${l.id}',this.checked)"></td>
+        ${colDefs.map(c=>`<td>${c.render(l)}</td>`).join('')}
       </tr>`;
     });
   }
   html += '</tbody></table></div>';
   document.getElementById('content').innerHTML = html;
+  // Close picker when clicking outside
+  setTimeout(()=>document.addEventListener('click', function h(e){
+    if(!e.target.closest('.col-picker-wrap')){
+      document.getElementById('colPickerDrop')?.classList.add('hidden');
+      document.removeEventListener('click',h);
+    }
+  }),100);
 }
 
 function renderLeadsKanban(leads) {
@@ -800,6 +930,113 @@ function renderLeadsKanban(leads) {
 
   html += '</div>';
   document.getElementById('content').innerHTML = html;
+}
+
+// ─── BULK ACTIONS ──────────────────────────────────────────────────────────
+let bulkContext = null; // 'leads' | 'contacts' | 'companies'
+
+function toggleSelect(ctx, id, checked) {
+  const set = ctx==='leads'?selectedLeads:ctx==='contacts'?selectedContacts:selectedCompanies;
+  checked ? set.add(id) : set.delete(id);
+  bulkContext = ctx;
+  updateBulkBar(ctx);
+}
+
+function selectAll(ctx, checked) {
+  const set = ctx==='leads'?selectedLeads:ctx==='contacts'?selectedContacts:selectedCompanies;
+  set.clear();
+  if (checked) document.querySelectorAll(`input[data-id]`).forEach(cb=>{ cb.checked=true; set.add(cb.dataset.id); });
+  else document.querySelectorAll(`input[data-id]`).forEach(cb=>cb.checked=false);
+  bulkContext = ctx;
+  updateBulkBar(ctx);
+}
+
+function updateBulkBar(ctx) {
+  const set = ctx==='leads'?selectedLeads:ctx==='contacts'?selectedContacts:selectedCompanies;
+  const bar = document.getElementById('bulkBar');
+  const count = set.size;
+  if (count===0) { bar.classList.add('hidden'); return; }
+  bar.classList.remove('hidden');
+  document.getElementById('bulkCount').textContent = `${count} seleccionado${count!==1?'s':''}`;
+}
+
+function clearBulkSelection() {
+  selectedLeads.clear(); selectedContacts.clear(); selectedCompanies.clear();
+  document.querySelectorAll('input[data-id]').forEach(cb=>cb.checked=false);
+  const sa = document.getElementById('selectAllLeads')||document.getElementById('selectAllContacts')||document.getElementById('selectAllCompanies');
+  if (sa) sa.checked = false;
+  document.getElementById('bulkBar').classList.add('hidden');
+}
+
+function openBulkEditModal() {
+  const ctx = bulkContext;
+  const set = ctx==='leads'?selectedLeads:ctx==='contacts'?selectedContacts:selectedCompanies;
+  if (!set.size) return;
+
+  let fieldOptions = '';
+  if (ctx==='leads') {
+    fieldOptions = `<option value="stage">Stage</option><option value="source">Fuente</option>`;
+  } else if (ctx==='contacts') {
+    fieldOptions = `<option value="status">Status</option>`;
+  } else {
+    fieldOptions = `<option value="industry">Industria</option>`;
+  }
+
+  openModal(`Editar ${set.size} registro${set.size!==1?'s':''}`,
+    `<div class="form-group"><label class="form-label">Campo a editar</label>
+      <select class="form-select" id="bulkField" onchange="renderBulkValueInput(this.value,'${ctx}')">${fieldOptions}</select>
+     </div>
+     <div id="bulkValueWrap"></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+     <button class="btn btn-primary" onclick="applyBulkEdit('${ctx}')">Aplicar a ${set.size} registros</button>`
+  );
+  renderBulkValueInput(ctx==='leads'?'stage':ctx==='contacts'?'status':'industry', ctx);
+}
+
+function renderBulkValueInput(field, ctx) {
+  const wrap = document.getElementById('bulkValueWrap');
+  if (!wrap) return;
+  let input = '';
+  if (field==='stage' && ctx==='leads') {
+    input = `<select class="form-select" id="bulkValue">${LEAD_STAGES.map(s=>`<option value="${s}">${LEAD_LABELS[s]||s}</option>`).join('')}</select>`;
+  } else if (field==='stage' && ctx==='deals') {
+    input = `<select class="form-select" id="bulkValue">${DEAL_STAGES.map(s=>`<option value="${s}">${STAGE_LABELS[s]||s}</option>`).join('')}</select>`;
+  } else {
+    input = `<input class="form-input" id="bulkValue" placeholder="Nuevo valor">`;
+  }
+  wrap.innerHTML = `<div class="form-group"><label class="form-label">Nuevo valor</label>${input}</div>`;
+}
+
+async function applyBulkEdit(ctx) {
+  const field = document.getElementById('bulkField')?.value;
+  const value = document.getElementById('bulkValue')?.value;
+  if (!field || value===undefined) return;
+  const set = ctx==='leads'?selectedLeads:ctx==='contacts'?selectedContacts:selectedCompanies;
+  const table = ctx==='leads'?'leads':ctx==='contacts'?'contacts':'companies';
+  const ids = [...set];
+  const { error } = await sb.from(table).update({[field]:value}).in('id', ids);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); clearBulkSelection();
+  toast(`${ids.length} registros actualizados`,'success');
+  if (ctx==='leads') renderLeads();
+  else if (ctx==='contacts') renderContacts();
+  else renderCompanies();
+}
+
+async function bulkDelete() {
+  const ctx = bulkContext;
+  const set = ctx==='leads'?selectedLeads:ctx==='contacts'?selectedContacts:selectedCompanies;
+  if (!set.size) return;
+  if (!confirm(`¿Eliminar ${set.size} registro${set.size!==1?'s':''}? Esta acción no se puede deshacer.`)) return;
+  const table = ctx==='leads'?'leads':ctx==='contacts'?'contacts':'companies';
+  const ids = [...set];
+  const { error } = await sb.from(table).update({deleted_at:new Date().toISOString()}).in('id', ids);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  clearBulkSelection();
+  toast(`${ids.length} registros eliminados`,'success');
+  if (ctx==='leads') renderLeads();
+  else if (ctx==='contacts') renderContacts();
+  else renderCompanies();
 }
 
 // ─── IMPORT LEADS ──────────────────────────────────────────────────────────
@@ -963,16 +1200,21 @@ async function renderContacts(filter='') {
   const actions = document.getElementById('topbarActions');
   actions.innerHTML = `<button class="btn btn-primary" onclick="openNewContactModal()">+ Nuevo contacto</button>`;
   const { data: contacts } = await sb.from('contacts').select('*,companies(name)').is('deleted_at',null).order('created_at',{ascending:false});
+  selectedContacts.clear(); updateBulkBar('contacts');
 
   let html = `<div class="filter-bar"><input class="search-input" type="search" placeholder="Buscar contactos…" value="${filter}"></div>
   <div class="table-wrap"><table>
-    <thead><tr><th>Nombre</th><th>Email</th><th>Empresa</th><th>Fuente</th><th>Creado</th></tr></thead>
+    <thead><tr>
+      <th style="width:36px"><input type="checkbox" id="selectAllContacts" onchange="selectAll('contacts',this.checked)"></th>
+      <th>Nombre</th><th>Email</th><th>Empresa</th><th>Fuente</th><th>Creado</th>
+    </tr></thead>
     <tbody>`;
   if (!contacts?.length) {
-    html += `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:40px">Sin contactos</td></tr>`;
+    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin contactos</td></tr>`;
   } else {
     contacts.forEach(c=>{
       html += `<tr onclick="openContactDetail('${c.id}')">
+        <td onclick="event.stopPropagation()"><input type="checkbox" data-id="${c.id}" onchange="toggleSelect('contacts','${c.id}',this.checked)"></td>
         <td><strong>${c.first_name||''} ${c.last_name||''}</strong></td>
         <td style="color:var(--blue)">${c.email||'—'}</td>
         <td>${c.companies?.name||'—'}</td>
@@ -991,14 +1233,20 @@ async function renderCompanies() {
   actions.innerHTML = `<button class="btn btn-primary" onclick="openNewCompanyModal()">+ Nueva empresa</button>`;
   const { data: companies } = await sb.from('companies').select('*').is('deleted_at',null).order('name');
 
+  selectedCompanies.clear(); updateBulkBar('companies');
+
   let html = `<div class="table-wrap"><table>
-    <thead><tr><th>Empresa</th><th>Industria</th><th>Tamaño</th><th>Website</th><th>País</th></tr></thead>
+    <thead><tr>
+      <th style="width:36px"><input type="checkbox" id="selectAllCompanies" onchange="selectAll('companies',this.checked)"></th>
+      <th>Empresa</th><th>Industria</th><th>Tamaño</th><th>Website</th><th>País</th>
+    </tr></thead>
     <tbody>`;
   if (!companies?.length) {
-    html += `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:40px">Sin empresas</td></tr>`;
+    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin empresas</td></tr>`;
   } else {
     companies.forEach(c=>{
       html += `<tr onclick="openCompanyDetail('${c.id}')" style="cursor:pointer">
+        <td onclick="event.stopPropagation()"><input type="checkbox" data-id="${c.id}" onchange="toggleSelect('companies','${c.id}',this.checked)"></td>
         <td><strong>${c.name}</strong></td>
         <td style="color:var(--muted)">${c.industry||'—'}</td>
         <td style="color:var(--muted)">${c.size_range||'—'}</td>
