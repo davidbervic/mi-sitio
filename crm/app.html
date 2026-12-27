@@ -806,7 +806,7 @@ function renderLeadsKanban(leads) {
 let importRows = [];
 let importHeaders = [];
 
-const LEAD_FIELD_OPTIONS = [
+const LEAD_BASE_FIELDS = [
   {value:'',label:'— ignorar —'},
   {value:'first_name',label:'Nombre'},
   {value:'last_name',label:'Apellido'},
@@ -817,8 +817,16 @@ const LEAD_FIELD_OPTIONS = [
   {value:'stage',label:'Stage'},
   {value:'notes',label:'Notas'},
 ];
+let importFieldOptions = [...LEAD_BASE_FIELDS];
 
-function openImportLeadsModal() {
+async function openImportLeadsModal() {
+  // Merge custom fields into options
+  const cfLeads = customFieldsCache['leads'] || [];
+  importFieldOptions = [
+    ...LEAD_BASE_FIELDS,
+    ...(cfLeads.length ? [{value:'',label:'── Campos personalizados ──',disabled:true}] : []),
+    ...cfLeads.map(f=>({value:'cf:'+f.id, label:f.field_label}))
+  ];
   openModal('Importar leads',
     `<div style="border:2px dashed rgba(0,0,0,.2);border-radius:8px;padding:32px;text-align:center;cursor:pointer" onclick="document.getElementById('importFileInput').click()">
        <div style="font-size:28px;margin-bottom:8px">📂</div>
@@ -874,7 +882,7 @@ function renderImportPreview() {
     <th style="padding:6px 8px;white-space:nowrap">
       <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${h}</div>
       <select class="form-select" style="font-size:11px;padding:3px 6px" id="colMap_${i}">
-        ${LEAD_FIELD_OPTIONS.map(o=>`<option value="${o.value}"${autoMap[i]===o.value?' selected':''}>${o.label}</option>`).join('')}
+        ${importFieldOptions.map(o=>`<option value="${o.value}"${o.disabled?' disabled':''} ${autoMap[i]===o.value?' selected':''}>${o.label}</option>`).join('')}
       </select>
     </th>`).join('');
 
@@ -898,28 +906,52 @@ async function doImportLeads() {
   btn.disabled = true;
   btn.textContent = 'Importando…';
 
-  const mapping = {};
+  // Separate base fields from custom fields (cf:<id>)
+  const baseMapping = {};
+  const cfMapping = {};
   importHeaders.forEach((_,i) => {
     const sel = document.getElementById(`colMap_${i}`);
-    if (sel?.value) mapping[i] = sel.value;
+    const val = sel?.value;
+    if (!val) return;
+    if (val.startsWith('cf:')) cfMapping[i] = val.slice(3); // field_id
+    else baseMapping[i] = val;
   });
 
   const defaultStage = LEAD_STAGES[0] || 'new';
+  const ownerId = currentUser.id === 'preview' ? null : currentUser.id;
+
   const records = importRows.map(row => {
-    const rec = { stage: defaultStage, owner_id: currentUser.id === 'preview' ? null : currentUser.id };
-    Object.entries(mapping).forEach(([idx, field]) => {
+    const rec = { stage: defaultStage, owner_id: ownerId };
+    Object.entries(baseMapping).forEach(([idx, field]) => {
       const val = String(row[idx]||'').trim();
       if (val) rec[field] = val;
     });
     if (!rec.first_name && !rec.email) return null;
     if (rec.stage && !LEAD_STAGES.includes(rec.stage)) rec.stage = defaultStage;
+    // Attach raw row for custom field processing
+    rec._row = row;
     return rec;
   }).filter(Boolean);
 
   if (!records.length) { toast('Sin filas válidas (se requiere nombre o email)','error'); btn.disabled=false; btn.textContent='Importar leads'; return; }
 
-  const { error } = await sb.from('leads').insert(records);
+  // Insert leads
+  const cleanRecords = records.map(({_row, ...r})=>r);
+  const { data: inserted, error } = await sb.from('leads').insert(cleanRecords).select('id');
   if (error) { toast('Error: '+error.message,'error'); btn.disabled=false; btn.textContent='Importar leads'; return; }
+
+  // Insert custom field values if any cf columns mapped
+  if (Object.keys(cfMapping).length && inserted?.length) {
+    const cfValues = [];
+    inserted.forEach((lead, li) => {
+      const row = records[li]._row;
+      Object.entries(cfMapping).forEach(([idx, fieldId]) => {
+        const val = String(row[idx]||'').trim();
+        if (val) cfValues.push({ record_id: lead.id, field_id: fieldId, value: val });
+      });
+    });
+    if (cfValues.length) await sb.from('custom_field_values').insert(cfValues);
+  }
 
   closeModal();
   toast(`${records.length} leads importados`,'success');
