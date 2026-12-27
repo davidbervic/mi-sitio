@@ -701,13 +701,25 @@ async function renderPipeline() {
 }
 
 // ─── VIEW: LEADS ───────────────────────────────────────────────────────────
+let leadsView = 'list'; // 'list' | 'kanban'
+
 async function renderLeads(filter='') {
   const actions = document.getElementById('topbarActions');
-  actions.innerHTML = `<button class="btn btn-primary" onclick="openNewLeadModal()">+ Nuevo lead</button>`;
+  actions.innerHTML = `
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-sm ${leadsView==='list'?'btn-primary':'btn-secondary'}" onclick="leadsView='list';renderLeads()">☰ Lista</button>
+      <button class="btn btn-sm ${leadsView==='kanban'?'btn-primary':'btn-secondary'}" onclick="leadsView='kanban';renderLeads()">⬛ Kanban</button>
+      <button class="btn btn-primary" onclick="openNewLeadModal()">+ Nuevo lead</button>
+    </div>`;
 
   let q = sb.from('leads').select('*').is('deleted_at',null).is('converted_at',null).order('created_at',{ascending:false});
   if(filter) q = q.ilike('first_name','%'+filter+'%');
   const { data: leads } = await q;
+
+  if (leadsView === 'kanban') {
+    renderLeadsKanban(leads||[]);
+    return;
+  }
 
   let html = `<div class="filter-bar">
     <input class="search-input" type="search" placeholder="Buscar leads…" oninput="renderLeads(this.value)" value="${filter}">
@@ -736,6 +748,48 @@ async function renderLeads(filter='') {
     });
   }
   html += '</tbody></table></div>';
+  document.getElementById('content').innerHTML = html;
+}
+
+function renderLeadsKanban(leads) {
+  const byStage = {};
+  LEAD_STAGES.forEach(s=>byStage[s]=[]);
+  leads.forEach(l=>{ if(byStage[l.stage]) byStage[l.stage].push(l); });
+
+  const total = leads.length;
+  const new_ = leads.filter(l=>l.stage===LEAD_STAGES[0]).length;
+
+  let html = `<div class="stats-grid" style="margin-bottom:20px">
+    <div class="stat-card"><div class="stat-label">Total leads</div><div class="stat-value">${total}</div><div class="stat-sub">activos</div></div>
+    <div class="stat-card"><div class="stat-label">Nuevos</div><div class="stat-value" style="color:var(--blue)">${new_}</div><div class="stat-sub">sin contactar</div></div>
+  </div>
+  <div class="kanban-wrap">`;
+
+  LEAD_STAGES.forEach(stage=>{
+    const cards = byStage[stage]||[];
+    html += `<div class="k-col">
+      <div class="k-col-head"><span class="k-col-name">${LEAD_LABELS[stage]||stage}</span><span class="k-col-count">${cards.length}</span></div>
+      <div class="k-cards" id="lcol-${stage}">`;
+    cards.forEach(l=>{
+      const name = `${l.first_name||''} ${l.last_name||''}`.trim();
+      const days = daysAgo(l.created_at);
+      const sc = calcScore(l, 'leads');
+      html += `<div class="k-card" onclick="openLeadDetail('${l.id}')">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+          <div class="k-card-name" style="margin-bottom:0">${name}</div>
+          ${scoreBadge(sc,true)}
+        </div>
+        <div class="k-card-co">${l.company_name||l.source||'—'}</div>
+        <div class="k-card-foot">
+          <span style="font-size:11px;color:var(--muted)">${l.email||'—'}</span>
+          <span class="k-card-days">${days}d</span>
+        </div>
+      </div>`;
+    });
+    html += `</div><button class="k-add-btn" onclick="openNewLeadModal()">+ Agregar</button></div>`;
+  });
+
+  html += '</div>';
   document.getElementById('content').innerHTML = html;
 }
 
