@@ -1385,21 +1385,24 @@ function switchPsTab(ptype, el) {
 async function renderPsStageList(ptype) {
   const list = document.getElementById('psStageList');
   if (!list) return;
-  const { data: stages, error: psErr } = await sb.from('pipeline_stages').select('*').eq('type',ptype).order('sort_order');
+  const { data: stages, error: psErr } = await sb.from('pipeline_stages').select('*').order('sort_order');
+  console.log('[renderPsStageList] ptype=', ptype, 'raw data=', stages, 'error=', psErr);
   if (psErr) {
     list.innerHTML = `<div style="padding:24px;color:var(--error);font-size:13px">Error: ${psErr.message}</div>`;
     return;
   }
-  if (!(stages||[]).length) {
-    list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages. Haz click en "+ Nuevo stage" para agregar.</div>';
+  const filtered = (stages||[]).filter(s=>s.type===ptype);
+  if (!filtered.length) {
+    const allTypes = [...new Set((stages||[]).map(s=>s.type))];
+    list.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages (total en DB: ${(stages||[]).length}, tipos: ${allTypes.join(',')||'ninguno'}). Haz click en "+ Nuevo stage" para agregar.</div>`;
     return;
   }
-  list.innerHTML = stages.map((s,i)=>`
+  list.innerHTML = filtered.map((s,i)=>`
     <div class="cf-field-row">
       <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0">
         <div style="display:flex;flex-direction:column;gap:1px">
           <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',-1)" ${i===0?'disabled':''}>▲</button>
-          <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',1)" ${i===stages.length-1?'disabled':''}>▼</button>
+          <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',1)" ${i===filtered.length-1?'disabled':''}>▼</button>
         </div>
         <div>
           <div class="cf-field-name">${s.label}</div>
