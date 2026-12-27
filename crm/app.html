@@ -424,6 +424,7 @@ const sb = supabase.createClient(SB_URL, SB_KEY);
 
 let DEAL_STAGES = ['contacted','discovery','proposal','negotiation','closed_won','closed_lost'];
 let STAGE_LABELS = {contacted:'Contactado',discovery:'Discovery',proposal:'Propuesta',negotiation:'Negociación',closed_won:'Cerrado Won',closed_lost:'Cerrado Lost'};
+let STAGE_PROB = {};
 let LEAD_STAGES = ['new','contacted','qualified','disqualified'];
 let LEAD_LABELS = {new:'Nuevo',contacted:'Contactado',qualified:'Calificado',disqualified:'Descartado'};
 let pipelineStagesCache = [];
@@ -660,9 +661,11 @@ async function renderPipeline() {
   const active = (deals||[]).filter(d=>!isTerminalDeal(d.stage));
   const pipeVal = active.reduce((s,d)=>s+(d.amount||0),0);
   const wonVal = (deals||[]).filter(d=>isWinStage(d.stage)).reduce((s,d)=>s+(d.amount||0),0);
+  const forecast = active.reduce((s,d)=>s+(d.amount||0)*(STAGE_PROB[d.stage]||0)/100, 0);
 
   let html = `<div class="stats-grid" style="margin-bottom:20px">
     <div class="stat-card"><div class="stat-label">Pipeline activo</div><div class="stat-value">${fmt(pipeVal)}</div><div class="stat-sub">${active.length} deals</div></div>
+    <div class="stat-card"><div class="stat-label">Forecast ponderado</div><div class="stat-value" style="color:var(--blue)">${fmt(forecast)}</div><div class="stat-sub">según probabilidad por stage</div></div>
     <div class="stat-card"><div class="stat-label">Cerrado Won</div><div class="stat-value" style="color:var(--success)">${fmt(wonVal)}</div><div class="stat-sub">${(deals||[]).filter(d=>isWinStage(d.stage)).length} deals</div></div>
   </div>
   <div class="kanban-wrap">`;
@@ -671,6 +674,7 @@ async function renderPipeline() {
     const cards = byStage[stage]||[];
     html += `<div class="k-col">
       <div class="k-col-head"><span class="k-col-name">${STAGE_LABELS[stage]}</span><span class="k-col-count">${cards.length}</span></div>
+      ${STAGE_PROB[stage]!=null?`<div style="font-size:11px;color:var(--muted);padding:0 2px 6px;font-weight:700">${STAGE_PROB[stage]}% prob.</div>`:''}
       <div class="k-cards" id="col-${stage}">`;
     cards.forEach(d=>{
       const days = daysAgo(d.stage_changed_at);
@@ -900,7 +904,7 @@ async function loadPipelineStages() {
   const lead = data.filter(s=>s.type==='lead');
   DEAL_STAGES.length = 0; deal.forEach(s=>DEAL_STAGES.push(s.value));
   LEAD_STAGES.length = 0; lead.forEach(s=>LEAD_STAGES.push(s.value));
-  deal.forEach(s=>{ STAGE_LABELS[s.value]=s.label; });
+  deal.forEach(s=>{ STAGE_LABELS[s.value]=s.label; STAGE_PROB[s.value]=s.probability||0; });
   lead.forEach(s=>{ LEAD_LABELS[s.value]=s.label; });
 }
 
@@ -918,14 +922,20 @@ async function renderPsStageList(ptype) {
     list.innerHTML = '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages. Haz click en "+ Nuevo stage" para agregar.</div>';
     return;
   }
-  list.innerHTML = stages.map(s=>`
+  list.innerHTML = stages.map((s,i)=>`
     <div class="cf-field-row">
-      <div>
-        <div class="cf-field-name">${s.label}</div>
-        <div class="cf-field-meta">${s.value}${s.is_terminal_win?' · <span style="color:var(--success)">Won</span>':''}${s.is_terminal_loss?' · <span style="color:var(--error)">Lost</span>':''}</div>
+      <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0">
+        <div style="display:flex;flex-direction:column;gap:1px">
+          <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',-1)" ${i===0?'disabled':''}>▲</button>
+          <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',1)" ${i===stages.length-1?'disabled':''}>▼</button>
+        </div>
+        <div>
+          <div class="cf-field-name">${s.label}</div>
+          <div class="cf-field-meta">${s.value}${s.type==='deal'?` · ${s.probability||0}%`:''}${s.is_terminal_win?' · <span style="color:var(--success)">Won</span>':''}${s.is_terminal_loss?' · <span style="color:var(--error)">Lost</span>':''}</div>
+        </div>
       </div>
       <div class="cf-field-actions">
-        <button class="btn btn-sm btn-secondary" onclick="openEditStageModal('${s.id}','${s.type}','${escAttr(s.label)}',${s.is_terminal_win},${s.is_terminal_loss})">Editar</button>
+        <button class="btn btn-sm btn-secondary" onclick="openEditStageModal('${s.id}','${s.type}','${escAttr(s.label)}',${s.is_terminal_win},${s.is_terminal_loss},${s.probability||0})">Editar</button>
         <button class="btn btn-sm btn-danger" onclick="deleteStage('${s.id}','${s.type}')">Eliminar</button>
       </div>
     </div>`).join('');
@@ -933,21 +943,20 @@ async function renderPsStageList(ptype) {
 
 function openAddStageModal(ptype) {
   const isLead = ptype === 'lead';
-  const html = `<div class="modal-header"><div class="modal-title">Nuevo stage ${isLead?'de lead':'de deal'}</div><button class="modal-close" onclick="closeModal()">✕</button></div>
-    <div class="modal-body">
-      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="psLabel" placeholder="Ej: En negociación"></div>
-      <div class="form-group"><label class="form-label">Slug (sin espacios)</label><input class="form-input" id="psValue" placeholder="Ej: negotiation"></div>
-      ${!isLead?`<div class="form-group">
-        <label class="form-label"><input type="checkbox" id="psWin" style="margin-right:6px"> Marcar como stage ganado (Won)</label>
-        <label class="form-label" style="margin-top:6px"><input type="checkbox" id="psLost" style="margin-right:6px"> Marcar como stage perdido (Lost)</label>
-      </div>`:''}
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveNewStage('${ptype}')">Crear</button>
-    </div>`;
-  document.getElementById('modalBody').innerHTML = html;
-  document.getElementById('modal').classList.add('open');
+  openModal(
+    `Nuevo stage ${isLead?'de lead':'de deal'}`,
+    `<div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="psLabel" placeholder="Ej: En negociación"></div>
+     <div class="form-group"><label class="form-label">Slug (sin espacios)</label><input class="form-input" id="psValue" placeholder="Ej: negotiation"></div>
+     ${!isLead?`<div class="form-row">
+       <div class="form-group"><label class="form-label">Probabilidad de cierre (%)</label><input class="form-input" id="psProb" type="number" min="0" max="100" placeholder="0–100" value="0"></div>
+     </div>
+     <div class="form-group">
+       <label class="form-label"><input type="checkbox" id="psWin" style="margin-right:6px"> Marcar como stage ganado (Won)</label>
+       <label class="form-label" style="margin-top:6px"><input type="checkbox" id="psLost" style="margin-right:6px"> Marcar como stage perdido (Lost)</label>
+     </div>`:''}`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+     <button class="btn btn-primary" onclick="saveNewStage('${ptype}')">Crear</button>`
+  );
   document.getElementById('psLabel').addEventListener('input', e => {
     const slug = e.target.value.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
     document.getElementById('psValue').value = slug;
@@ -960,9 +969,10 @@ async function saveNewStage(ptype) {
   if (!label || !value) { toast('Label y slug requeridos','error'); return; }
   const isWin = document.getElementById('psWin')?.checked || false;
   const isLost = document.getElementById('psLost')?.checked || false;
+  const probability = Math.min(100, Math.max(0, parseInt(document.getElementById('psProb')?.value||'0')||0));
   const { data: existing } = await sb.from('pipeline_stages').select('sort_order').eq('type',ptype).order('sort_order',{ascending:false}).limit(1);
   const nextOrder = existing?.length ? (existing[0].sort_order + 1) : 0;
-  const { error } = await sb.from('pipeline_stages').insert({type:ptype,value,label,sort_order:nextOrder,is_terminal_win:isWin,is_terminal_loss:isLost});
+  const { error } = await sb.from('pipeline_stages').insert({type:ptype,value,label,sort_order:nextOrder,is_terminal_win:isWin,is_terminal_loss:isLost,probability});
   if (error) { toast('Error: '+(error.message||''),'error'); return; }
   closeModal();
   toast('Stage creado','success');
@@ -970,22 +980,21 @@ async function saveNewStage(ptype) {
   renderPsStageList(ptype);
 }
 
-function openEditStageModal(id, ptype, label, isWin, isLost) {
+function openEditStageModal(id, ptype, label, isWin, isLost, prob) {
   const isLead = ptype === 'lead';
-  const html = `<div class="modal-header"><div class="modal-title">Editar stage</div><button class="modal-close" onclick="closeModal()">✕</button></div>
-    <div class="modal-body">
-      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="psEditLabel" value="${escAttr(label)}"></div>
-      ${!isLead?`<div class="form-group">
-        <label class="form-label"><input type="checkbox" id="psEditWin" style="margin-right:6px"${isWin?' checked':''}>Stage ganado (Won)</label>
-        <label class="form-label" style="margin-top:6px"><input type="checkbox" id="psEditLost" style="margin-right:6px"${isLost?' checked':''}>Stage perdido (Lost)</label>
-      </div>`:''}
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
-      <button class="btn btn-primary" onclick="saveEditStage('${id}','${ptype}')">Guardar</button>
-    </div>`;
-  document.getElementById('modalBody').innerHTML = html;
-  document.getElementById('modal').classList.add('open');
+  openModal(
+    'Editar stage',
+    `<div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="psEditLabel" value="${escAttr(label)}"></div>
+     ${!isLead?`<div class="form-row">
+       <div class="form-group"><label class="form-label">Probabilidad de cierre (%)</label><input class="form-input" id="psEditProb" type="number" min="0" max="100" value="${prob||0}"></div>
+     </div>
+     <div class="form-group">
+       <label class="form-label"><input type="checkbox" id="psEditWin" style="margin-right:6px"${isWin?' checked':''}>Stage ganado (Won)</label>
+       <label class="form-label" style="margin-top:6px"><input type="checkbox" id="psEditLost" style="margin-right:6px"${isLost?' checked':''}>Stage perdido (Lost)</label>
+     </div>`:''}`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+     <button class="btn btn-primary" onclick="saveEditStage('${id}','${ptype}')">Guardar</button>`
+  );
 }
 
 async function saveEditStage(id, ptype) {
@@ -995,11 +1004,27 @@ async function saveEditStage(id, ptype) {
   if (ptype === 'deal') {
     updates.is_terminal_win = document.getElementById('psEditWin')?.checked || false;
     updates.is_terminal_loss = document.getElementById('psEditLost')?.checked || false;
+    updates.probability = Math.min(100, Math.max(0, parseInt(document.getElementById('psEditProb')?.value||'0')||0));
   }
   const { error } = await sb.from('pipeline_stages').update(updates).eq('id',id);
   if (error) { toast('Error','error'); return; }
   closeModal();
   toast('Stage actualizado','success');
+  await loadPipelineStages();
+  renderPsStageList(ptype);
+}
+
+async function moveStage(id, ptype, direction) {
+  const { data: stages } = await sb.from('pipeline_stages').select('id,sort_order').eq('type',ptype).order('sort_order');
+  if (!stages) return;
+  const idx = stages.findIndex(s=>s.id===id);
+  const swapIdx = idx + direction;
+  if (swapIdx < 0 || swapIdx >= stages.length) return;
+  const a = stages[idx], b = stages[swapIdx];
+  await Promise.all([
+    sb.from('pipeline_stages').update({sort_order: b.sort_order}).eq('id', a.id),
+    sb.from('pipeline_stages').update({sort_order: a.sort_order}).eq('id', b.id)
+  ]);
   await loadPipelineStages();
   renderPsStageList(ptype);
 }
