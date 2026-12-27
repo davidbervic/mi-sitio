@@ -1729,14 +1729,73 @@ async function completeTask(id, el) {
 async function convertLead(id) {
   const { data: lead } = await sb.from('leads').select('*').eq('id',id).single();
   if (!lead) return;
-  const { data: contact, error } = await sb.from('contacts').insert({
+  const name = `${lead.first_name||''} ${lead.last_name||''}`.trim();
+  const defaultTitle = `${name}${lead.company_name?' · '+lead.company_name:''}`;
+  const stageOptions = DEAL_STAGES.map(s=>`<option value="${s}"${s===DEAL_STAGES[0]?' selected':''}>${STAGE_LABELS[s]||s}</option>`).join('');
+  openModal('Convertir lead',`
+    <div style="background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px;font-size:13px">
+      <div style="font-weight:700;margin-bottom:4px">${escAttr(name)}</div>
+      <div style="color:var(--muted)">${lead.email||''}${lead.company_name?' · '+lead.company_name:''}</div>
+    </div>
+    <div style="font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:12px">Se creará automáticamente</div>
+    <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:18px;font-size:13px">
+      <div style="display:flex;gap:8px;align-items:center"><span style="color:var(--success);font-size:16px">✓</span> Contacto: <strong>${escAttr(name)}</strong></div>
+      ${lead.company_name?`<div style="display:flex;gap:8px;align-items:center"><span style="color:var(--success);font-size:16px">✓</span> Empresa: <strong>${escAttr(lead.company_name)}</strong></div>`:''}
+    </div>
+    <div class="form-group"><label class="form-label">Título del deal</label><input class="form-input" id="cvTitle" value="${escAttr(defaultTitle)}"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Valor ($)</label><input class="form-input" id="cvAmount" type="number" placeholder="0"></div>
+      <div class="form-group"><label class="form-label">Stage inicial</label><select class="form-select" id="cvStage">${stageOptions}</select></div>
+    </div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+     <button class="btn btn-primary" onclick="doConvertLead('${id}')">Convertir</button>`);
+}
+
+async function doConvertLead(id) {
+  const { data: lead } = await sb.from('leads').select('*').eq('id',id).single();
+  if (!lead) return;
+  const title = document.getElementById('cvTitle').value.trim();
+  const amount = parseFloat(document.getElementById('cvAmount').value)||0;
+  const stage = document.getElementById('cvStage').value;
+  if (!title) { toast('Título del deal requerido','error'); return; }
+
+  // 1. Find or create company
+  let companyId = null;
+  if (lead.company_name) {
+    const { data: existing } = await sb.from('companies').select('id').ilike('name', lead.company_name).limit(1);
+    if (existing && existing.length) {
+      companyId = existing[0].id;
+    } else {
+      const { data: co } = await sb.from('companies').insert({ name: lead.company_name }).select('id').single();
+      companyId = co?.id || null;
+    }
+  }
+
+  // 2. Create contact
+  const { data: contact, error: cErr } = await sb.from('contacts').insert({
     first_name: lead.first_name, last_name: lead.last_name,
     email: lead.email, phone: lead.phone,
-    source: lead.source, owner_id: currentUser.id, status: 'prospect'
-  }).select().single();
-  if (error) { toast('Error al convertir','error'); return; }
-  await sb.from('leads').update({converted_at:new Date().toISOString(),contact_id:contact.id}).eq('id',id);
-  closeDetail(); toast('Lead convertido a contacto','success'); renderLeads();
+    company_id: companyId, source: lead.source,
+    owner_id: currentUser.id === 'preview' ? null : currentUser.id,
+    status: 'prospect'
+  }).select('id').single();
+  if (cErr) { toast('Error al crear contacto','error'); return; }
+
+  // 3. Create deal
+  const { data: deal, error: dErr } = await sb.from('deals').insert({
+    title, amount, stage,
+    contact_id: contact.id, company_id: companyId,
+    owner_id: currentUser.id === 'preview' ? null : currentUser.id,
+    stage_changed_at: new Date().toISOString()
+  }).select('id').single();
+  if (dErr) { toast('Error al crear deal','error'); return; }
+
+  // 4. Mark lead converted
+  await sb.from('leads').update({ converted_at: new Date().toISOString(), contact_id: contact.id }).eq('id', id);
+
+  closeModal(); closeDetail();
+  toast('Lead convertido — contacto y deal creados','success');
+  renderLeads();
 }
 
 // ─── DELETE ────────────────────────────────────────────────────────────────
