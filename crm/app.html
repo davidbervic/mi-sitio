@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <style>
 @font-face{font-family:"Archivo Expanded";src:url('../fonts/ArchivoExpanded.woff2') format('woff2');font-weight:400 900;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -702,6 +703,12 @@ async function renderPipeline() {
 
 // ─── VIEW: LEADS ───────────────────────────────────────────────────────────
 let leadsView = 'list'; // 'list' | 'kanban'
+let leadsStageFilter = '';
+
+function renderLeadsByStage(stage) {
+  leadsStageFilter = stage;
+  renderLeads();
+}
 
 async function renderLeads(filter='') {
   const actions = document.getElementById('topbarActions');
@@ -709,11 +716,13 @@ async function renderLeads(filter='') {
     <div style="display:flex;gap:8px;align-items:center">
       <button class="btn btn-sm ${leadsView==='list'?'btn-primary':'btn-secondary'}" onclick="leadsView='list';renderLeads()">☰ Lista</button>
       <button class="btn btn-sm ${leadsView==='kanban'?'btn-primary':'btn-secondary'}" onclick="leadsView='kanban';renderLeads()">⬛ Kanban</button>
+      <button class="btn btn-secondary" onclick="openImportLeadsModal()">↑ Importar</button>
       <button class="btn btn-primary" onclick="openNewLeadModal()">+ Nuevo lead</button>
     </div>`;
 
   let q = sb.from('leads').select('*').is('deleted_at',null).is('converted_at',null).order('created_at',{ascending:false});
   if(filter) q = q.ilike('first_name','%'+filter+'%');
+  if(leadsStageFilter) q = q.eq('stage', leadsStageFilter);
   const { data: leads } = await q;
 
   if (leadsView === 'kanban') {
@@ -793,6 +802,130 @@ function renderLeadsKanban(leads) {
   document.getElementById('content').innerHTML = html;
 }
 
+// ─── IMPORT LEADS ──────────────────────────────────────────────────────────
+let importRows = [];
+let importHeaders = [];
+
+const LEAD_FIELD_OPTIONS = [
+  {value:'',label:'— ignorar —'},
+  {value:'first_name',label:'Nombre'},
+  {value:'last_name',label:'Apellido'},
+  {value:'email',label:'Email'},
+  {value:'phone',label:'Teléfono'},
+  {value:'company_name',label:'Empresa'},
+  {value:'source',label:'Fuente'},
+  {value:'stage',label:'Stage'},
+  {value:'notes',label:'Notas'},
+];
+
+function openImportLeadsModal() {
+  openModal('Importar leads',
+    `<div style="border:2px dashed rgba(0,0,0,.2);border-radius:8px;padding:32px;text-align:center;cursor:pointer" onclick="document.getElementById('importFileInput').click()">
+       <div style="font-size:28px;margin-bottom:8px">📂</div>
+       <div style="font-weight:700;margin-bottom:4px">Haz click para seleccionar archivo</div>
+       <div style="font-size:12px;color:var(--muted)">Acepta .xlsx, .xls y .csv</div>
+       <input type="file" id="importFileInput" accept=".xlsx,.xls,.csv" style="display:none" onchange="handleImportFile(this)">
+     </div>
+     <div id="importPreview" style="margin-top:16px"></div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+     <button class="btn btn-primary" id="importConfirmBtn" style="display:none" onclick="doImportLeads()">Importar leads</button>`
+  );
+}
+
+function handleImportFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const wb = XLSX.read(e.target.result, {type:'array'});
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const data = XLSX.utils.sheet_to_json(ws, {header:1,defval:''});
+    if (!data.length) { toast('Archivo vacío','error'); return; }
+    importHeaders = data[0].map(h=>String(h).trim());
+    importRows = data.slice(1).filter(r=>r.some(c=>c!==''));
+    renderImportPreview();
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function renderImportPreview() {
+  const preview = document.getElementById('importPreview');
+  if (!preview) return;
+
+  // Auto-detect column mapping
+  const autoMap = {};
+  const normalize = s => s.toLowerCase().replace(/[^a-z]/g,'');
+  const fieldMap = {
+    'nombre':'first_name','name':'first_name','firstname':'first_name','primer':'first_name',
+    'apellido':'last_name','lastname':'last_name','segundo':'last_name',
+    'email':'email','correo':'email','mail':'email',
+    'telefono':'phone','phone':'phone','celular':'phone','tel':'phone',
+    'empresa':'company_name','company':'company_name','compania':'company_name',
+    'fuente':'source','source':'source','origen':'source',
+    'stage':'stage','etapa':'stage','estado':'stage',
+    'notas':'notes','notes':'notes','comentarios':'notes',
+  };
+  importHeaders.forEach((h,i) => {
+    const key = normalize(h);
+    if (fieldMap[key]) autoMap[i] = fieldMap[key];
+  });
+
+  const selects = importHeaders.map((h,i)=>`
+    <th style="padding:6px 8px;white-space:nowrap">
+      <div style="font-size:11px;color:var(--muted);margin-bottom:4px">${h}</div>
+      <select class="form-select" style="font-size:11px;padding:3px 6px" id="colMap_${i}">
+        ${LEAD_FIELD_OPTIONS.map(o=>`<option value="${o.value}"${autoMap[i]===o.value?' selected':''}>${o.label}</option>`).join('')}
+      </select>
+    </th>`).join('');
+
+  const previewRows = importRows.slice(0,5).map(r=>`
+    <tr>${r.map(c=>`<td style="padding:5px 8px;font-size:12px;border-top:1px solid rgba(0,0,0,.07)">${c}</td>`).join('')}</tr>`).join('');
+
+  preview.innerHTML = `
+    <div style="font-size:12px;color:var(--muted);margin-bottom:8px">${importRows.length} filas detectadas · mostrando primeras 5</div>
+    <div style="overflow-x:auto;border:1.5px solid var(--ink);border-radius:6px">
+      <table style="width:100%;border-collapse:collapse">
+        <thead style="background:var(--surface)"><tr>${selects}</tr></thead>
+        <tbody>${previewRows}</tbody>
+      </table>
+    </div>`;
+
+  document.getElementById('importConfirmBtn').style.display = '';
+}
+
+async function doImportLeads() {
+  const btn = document.getElementById('importConfirmBtn');
+  btn.disabled = true;
+  btn.textContent = 'Importando…';
+
+  const mapping = {};
+  importHeaders.forEach((_,i) => {
+    const sel = document.getElementById(`colMap_${i}`);
+    if (sel?.value) mapping[i] = sel.value;
+  });
+
+  const defaultStage = LEAD_STAGES[0] || 'new';
+  const records = importRows.map(row => {
+    const rec = { stage: defaultStage, owner_id: currentUser.id === 'preview' ? null : currentUser.id };
+    Object.entries(mapping).forEach(([idx, field]) => {
+      const val = String(row[idx]||'').trim();
+      if (val) rec[field] = val;
+    });
+    if (!rec.first_name && !rec.email) return null;
+    if (rec.stage && !LEAD_STAGES.includes(rec.stage)) rec.stage = defaultStage;
+    return rec;
+  }).filter(Boolean);
+
+  if (!records.length) { toast('Sin filas válidas (se requiere nombre o email)','error'); btn.disabled=false; btn.textContent='Importar leads'; return; }
+
+  const { error } = await sb.from('leads').insert(records);
+  if (error) { toast('Error: '+error.message,'error'); btn.disabled=false; btn.textContent='Importar leads'; return; }
+
+  closeModal();
+  toast(`${records.length} leads importados`,'success');
+  renderLeads();
+}
+
 // ─── VIEW: CONTACTS ────────────────────────────────────────────────────────
 async function renderContacts(filter='') {
   const actions = document.getElementById('topbarActions');
@@ -833,11 +966,11 @@ async function renderCompanies() {
     html += `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:40px">Sin empresas</td></tr>`;
   } else {
     companies.forEach(c=>{
-      html += `<tr>
+      html += `<tr onclick="openCompanyDetail('${c.id}')" style="cursor:pointer">
         <td><strong>${c.name}</strong></td>
         <td style="color:var(--muted)">${c.industry||'—'}</td>
         <td style="color:var(--muted)">${c.size_range||'—'}</td>
-        <td style="color:var(--blue)">${c.website?`<a href="${c.website}" target="_blank" style="color:var(--blue)">${c.website}</a>`:'—'}</td>
+        <td style="color:var(--blue)">${c.website?`<a href="${c.website}" target="_blank" style="color:var(--blue)" onclick="event.stopPropagation()">${c.website}</a>`:'—'}</td>
         <td style="color:var(--muted)">${c.country||'—'}</td>
       </tr>`;
     });
@@ -943,7 +1076,7 @@ async function renderSettings() {
         <div class="settings-row-info"><div class="settings-row-title">Webhook URL para leads</div><div class="settings-row-sub">Configura en Supabase > Database > Webhooks → apunta a tu n8n</div></div>
       </div>
     </div>`;
-  document.getElementById('cfAddBtn').onclick = () => openNewFieldModal(document.querySelector('.cf-tab.active').dataset.obj);
+  document.getElementById('cfAddBtn').onclick = () => openNewFieldModal(document.querySelector('#cfTabs .cf-tab.active')?.dataset.obj||'leads');
   renderCfFieldList('leads');
   document.getElementById('srAddBtn').onclick = () => openScoringRuleModal(document.querySelector('.sr-tab.active').dataset.obj);
   loadAllScoringRules('leads');
@@ -1248,7 +1381,7 @@ function renderCfFieldList(objType) {
 }
 
 function switchCfTab(objType, tabEl) {
-  document.querySelectorAll('.cf-tab').forEach(t=>t.classList.remove('active'));
+  tabEl.closest('.cf-tabs').querySelectorAll('.cf-tab').forEach(t=>t.classList.remove('active'));
   tabEl.classList.add('active');
   renderCfFieldList(objType);
 }
@@ -1737,6 +1870,76 @@ async function saveCompany() {
   if (error) { toast('Error: '+error.message,'error'); return; }
   await saveCustomFieldValues('companies', newRec.id);
   closeModal(); toast('Empresa creada','success'); renderCompanies();
+}
+
+// ─── COMPANY DETAIL ────────────────────────────────────────────────────────
+async function openCompanyDetail(id) {
+  const [{ data: co }, { data: contacts }] = await Promise.all([
+    sb.from('companies').select('*').eq('id',id).single(),
+    sb.from('contacts').select('*').eq('company_id',id).is('deleted_at',null)
+  ]);
+  if (!co) return;
+
+  const main = `
+    <div class="detail-section-title">Contactos</div>
+    ${(contacts||[]).length?(contacts.map(c=>`
+      <div class="k-card" style="margin-bottom:8px" onclick="openContactDetail('${c.id}')">
+        <div class="k-card-name">${c.first_name||''} ${c.last_name||''}</div>
+        <div class="k-card-foot"><span style="color:var(--muted);font-size:11px">${c.email||''}</span></div>
+      </div>`).join('')):'<div style="color:var(--muted);font-size:13px">Sin contactos</div>'}
+    <button class="btn btn-sm btn-secondary" style="margin-top:8px" onclick="openNewContactModal()">+ Nuevo contacto</button>`;
+
+  const side = `
+    <div class="detail-section-title">Info</div>
+    <div class="detail-field"><span class="detail-field-label">Industria</span><span class="detail-field-val">${co.industry||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Tamaño</span><span class="detail-field-val">${co.size_range||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Website</span><span class="detail-field-val">${co.website?`<a href="${co.website}" target="_blank" style="color:var(--blue)">${co.website}</a>`:'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">País</span><span class="detail-field-val">${co.country||'—'}</span></div>
+    <div class="detail-field"><span class="detail-field-label">Creado</span><span class="detail-field-val">${formatDate(co.created_at)}</span></div>`;
+
+  const actions = `
+    <button class="btn btn-secondary btn-sm" onclick="openEditCompanyModal('${id}')">Editar</button>
+    <button class="btn btn-danger btn-sm" onclick="deleteCompany('${id}')">Eliminar</button>`;
+
+  openDetail(co.name, co.industry||'Empresa', '', main, side, actions);
+}
+
+async function openEditCompanyModal(id) {
+  const { data: co } = await sb.from('companies').select('*').eq('id',id).single();
+  if (!co) return;
+  openModal('Editar empresa',`
+    <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="ecoName" value="${co.name||''}"></div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Industria</label><input class="form-input" id="ecoInd" value="${co.industry||''}"></div>
+      <div class="form-group"><label class="form-label">Tamaño</label>
+        <select class="form-select" id="ecoSize">
+          <option value="">—</option>
+          ${['1-10','11-50','51-200','200+'].map(o=>`<option${co.size_range===o?' selected':''}>${o}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label class="form-label">Website</label><input class="form-input" id="ecoWeb" value="${co.website||''}"></div>
+      <div class="form-group"><label class="form-label">País</label><input class="form-input" id="ecoCountry" value="${co.country||''}"></div>
+    </div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="updateCompany('${id}')">Guardar</button>`
+  );
+}
+async function updateCompany(id) {
+  const { error } = await sb.from('companies').update({
+    name: document.getElementById('ecoName').value.trim(),
+    industry: document.getElementById('ecoInd').value,
+    size_range: document.getElementById('ecoSize').value,
+    website: document.getElementById('ecoWeb').value,
+    country: document.getElementById('ecoCountry').value
+  }).eq('id',id);
+  if (error) { toast('Error','error'); return; }
+  closeModal(); toast('Empresa actualizada','success'); openCompanyDetail(id);
+}
+async function deleteCompany(id) {
+  if (!confirm('¿Eliminar esta empresa?')) return;
+  await sb.from('companies').update({deleted_at:new Date().toISOString()}).eq('id',id);
+  closeDetail(); toast('Empresa eliminada'); renderCompanies();
 }
 
 // ─── LOG ACTIVITY MODAL ────────────────────────────────────────────────────
