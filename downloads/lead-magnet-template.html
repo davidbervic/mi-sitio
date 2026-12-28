@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5GWJM2P9');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- ============================================================
+  LEAD MAGNET LANDING PAGE TEMPLATE — MUVAP
+  Duplicate for each new lead magnet. Replace every [PLACEHOLDER].
+  Give the Netlify form a unique name per asset.
+  Section rhythm: Blue grid → Sky bg → Paper-dim → Footer
+============================================================ -->
+
+<title>[LEAD MAGNET TITLE] | Muvap</title>
+<meta name="description" content="[META DESCRIPTION — 1 sentence, 150 chars max]">
+<meta name="robots" content="noindex">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muvap">
+<meta property="og:title" content="[LEAD MAGNET TITLE] | Muvap">
+<meta property="og:description" content="[META DESCRIPTION]">
+<meta property="og:url" content="https://davidbervic.com/downloads/[FILENAME].html">
+<meta property="og:image" content="https://davidbervic.com/images/og-default.webp">
+
+<link rel="canonical" href="https://davidbervic.com/downloads/[FILENAME].html">
+<meta name="theme-color" content="#0474fc">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---- tokens ---- */
+:root {
+  --nx-ink:        #000000;
+  --nx-paper:      #ffffff;
+  --nx-paper-dim:  #fcfcfc;
+  --nx-blue:       #0474fc;
+  --nx-pink:       #fa4aad;
+  --nx-cyan:       #00eeff;
+  --nx-yellow:     #ffe100;
+  --nx-navy:       #16145b;
+
+  /* Accent. nx-pink is the default for eyebrow pills and section labels.
+     Change per program page: p1=nx-ink, p4=nx-yellow, p5=nx-pink.
+     --acc-ink = text color on that accent. */
+  --acc:     var(--nx-pink);
+  --acc-ink: #fff;
+
+  --nx-grid-cell:   120px;
+  --nx-grid-width:  1px;
+
+  --nx-drop-sm:  3px 3px 0 #000;
+  --nx-drop-md:  6px 6px 0 #000;
+  --nx-drop-lg: 16px 12px 0 #000;
+
+  --nx-radius-sm:   8px;
+  --nx-radius-md:   14px;
+  --nx-radius-pill: 999px;
+
+  --nx-font-display: "Archivo Expanded","Archivo",'Helvetica Neue',Arial,sans-serif;
+  --nx-font-text:    'Archivo','Helvetica Neue',Arial,sans-serif;
+  --nx-track-display: -.01em;
+  --nx-track-label:   .10em;
+}
+
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url('../fonts/ArchivoExpanded.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+/* ---- reset ---- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--nx-font-text);
+  color: var(--nx-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background: var(--nx-paper);
+}
+a    { color: inherit; text-decoration: none; }
+img  { display: block; max-width: 100%; }
+ul   { list-style: none; }
+button, input { font: inherit; }
+
+/* ---- blue grid background ---- */
+.nx-grid-bg {
+  background-color: var(--nx-blue);
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) var(--nx-grid-width), transparent var(--nx-grid-width)),
+    linear-gradient(90deg, rgba(255,255,255,.07) var(--nx-grid-width), transparent var(--nx-grid-width));
+  background-size: var(--nx-grid-cell) var(--nx-grid-cell);
+}
+
+/* ---- sky background (card sections) ---- */
+.nx-sky-bg {
+  background-image: url('../images/dl-downloads-bg.webp');
+  background-color: var(--nx-blue);
+  background-size: cover;
+  background-position: center top;
+}
+
+/* ---- minimal nav ---- */
+.lm-nav {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--nx-paper);
+  border-bottom: 1.5px solid var(--nx-ink);
+  height: 68px;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(16px,4vw,44px);
+}
+.lm-nav .logo { display: flex; align-items: center; }
+.lm-nav .logo img { height: 44px; width: auto; }
+.lm-nav-right { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+.lm-back-link {
+  font: 500 14px/1 var(--nx-font-text);
+  color: var(--nx-navy);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.lm-back-link:hover { color: var(--nx-ink); }
+
+/* ---- eyebrow pill ---- */
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-pill);
+  box-shadow: var(--nx-drop-sm);
+  padding: 6px 16px;
+  font: 800 11px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-label);
+  text-transform: uppercase;
+}
+.eyebrow-pill svg { flex-shrink: 0; }
+
+/* Star SVG path for reuse:
+   M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z */
+
+/* ---- section head ---- */
+.section-head {
+  max-width: 720px;
+  margin: 0 auto 52px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.section-head h2 {
+  font: 700 clamp(28px,3.6vw,42px)/1.1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: var(--nx-navy);
+}
+.section-head h2.white { color: #fff; }
+.section-head p {
+  font: 400 17px/1.55 var(--nx-font-text);
+  color: var(--nx-navy);
+  max-width: 560px;
+}
+.section-head p.white { color: #fff; }
+
+/* ---- shared card ---- */
+.nx-card {
+  background: var(--nx-paper);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-md);
+  box-shadow: var(--nx-drop-sm);
+  transition: transform .12s, box-shadow .12s;
+}
+.nx-card:hover { transform: translate(-2px,-2px); box-shadow: var(--nx-drop-md); }
+
+/* ============================================================
+   SECTION 1 — HERO (blue grid)
+   Only headlines, eyebrow pills, CTAs and white card panels on blue.
+   All text on blue is #fff (solid, never rgba).
+============================================================ */
+.lm-hero {
+  padding: clamp(56px,8vw,100px) clamp(16px,4vw,44px) clamp(64px,9vw,112px);
+}
+.lm-hero-inner { max-width: 1200px; margin: 0 auto; }
+
+/* Split from the top: left = copy + checklist, right = form card */
+.lm-hero-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+.lm-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.lm-hero-pill-wrap { margin-bottom: 24px; }
+.lm-hero h1 {
+  font: 900 clamp(32px,4vw,58px)/1.04 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: #fff;
+  margin-bottom: 20px;
+}
+.lm-hero-lead {
+  font: 500 clamp(15px,1.4vw,18px)/1.6 var(--nx-font-text);
+  color: #fff;
+  margin-bottom: 36px;
+}
+
+/* Hero image: mockup above the form card — right column */
+.lm-hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lm-hero-img-wrap {
+  text-align: center;
+}
+.lm-hero-img {
+  max-width: 100%;
+  max-height: 220px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* What's inside: checklist directly on blue — no card wrapper */
+.lm-inside { padding: 8px 0; }
+.lm-inside-label {
+  font: 800 11px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-label);
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 24px;
+  display: block;
+}
+.lm-inside-list { display: flex; flex-direction: column; gap: 18px; }
+.lm-inside-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font: 400 16px/1.5 var(--nx-font-text);
+  color: #fff;
+}
+.lm-inside-list li .check {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: var(--nx-radius-pill);
+  background: var(--acc);
+  color: #fff;
+  font: 800 11px/1 var(--nx-font-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+/* Form card: white solid card */
+.lm-form-card {
+  background: var(--nx-paper);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-md);
+  box-shadow: var(--nx-drop-lg);
+  padding: 36px 32px 28px;
+}
+.lm-form-card-title {
+  font: 900 20px/1.15 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: var(--nx-navy);
+  margin-bottom: 6px;
+}
+.lm-form-card-sub {
+  font: 400 14px/1.5 var(--nx-font-text);
+  color: var(--nx-navy);
+  margin-bottom: 28px;
+}
+.lm-form-row { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+.lm-form-card input[type="text"],
+.lm-form-card input[type="email"] {
+  width: 100%;
+  padding: 14px 16px;
+  font: 400 15px/1 var(--nx-font-text);
+  color: var(--nx-ink);
+  background: var(--nx-paper-dim);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  outline: none;
+  transition: box-shadow .15s;
+}
+.lm-form-card input:focus { box-shadow: 0 0 0 3px rgba(4,116,252,.25); }
+
+.btn-cta {
+  width: 100%;
+  padding: 14px 20px;
+  font: 800 15px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: #fff;
+  background: var(--nx-pink);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  box-shadow: var(--nx-drop-sm);
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+.btn-cta:hover  { transform: translate(-2px,-2px); box-shadow: var(--nx-drop-md); }
+.btn-cta:active { transform: translate(3px,3px); box-shadow: none; }
+
+.lm-form-note {
+  font: 400 12px/1.4 var(--nx-font-text);
+  color: var(--nx-navy);
+  text-align: center;
+  margin-top: 14px;
+}
+
+/* ============================================================
+   SECTION 2 — WHO IT'S FOR (sky background + white cards)
+   Sky follows the same rules as blue: white cards with black border.
+   Headline and pills centered (deepest blue is in the middle).
+   No body text directly on the sky.
+============================================================ */
+.lm-for {
+  padding: clamp(64px,9vw,112px) clamp(16px,4vw,44px);
+}
+.lm-for-inner { max-width: 1200px; margin: 0 auto; }
+
+.lm-for-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.lm-for-card {
+  background: var(--nx-paper);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-md);
+  box-shadow: var(--nx-drop-sm);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform .12s, box-shadow .12s;
+}
+.lm-for-card:hover { transform: translate(-2px,-2px); box-shadow: var(--nx-drop-md); }
+.lm-for-card-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-pill);
+  box-shadow: var(--nx-drop-sm);
+  padding: 5px 12px;
+  font: 800 10px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-label);
+  text-transform: uppercase;
+  align-self: flex-start;
+}
+.lm-for-card h3 {
+  font: 900 18px/1.2 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: var(--nx-navy);
+}
+.lm-for-card p {
+  font: 400 14px/1.6 var(--nx-font-text);
+  color: var(--nx-navy);
+}
+
+/* ============================================================
+   SECTION 3 — PREVIEW (paper-dim background)
+   Document preview card: shows TOC/chapters with locked items.
+============================================================ */
+.lm-preview {
+  background-color: var(--nx-paper-dim);
+  background-image:
+    linear-gradient(rgba(0,0,0,.04) var(--nx-grid-width), transparent var(--nx-grid-width)),
+    linear-gradient(90deg, rgba(0,0,0,.04) var(--nx-grid-width), transparent var(--nx-grid-width));
+  background-size: var(--nx-grid-cell) var(--nx-grid-cell);
+  padding: clamp(64px,9vw,112px) clamp(16px,4vw,44px);
+}
+.lm-preview-inner { max-width: 760px; margin: 0 auto; }
+
+/* the document card */
+.lm-doc-card {
+  background: var(--nx-paper);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-md);
+  box-shadow: var(--nx-drop-lg);
+  overflow: hidden;
+}
+
+/* doc header strip */
+.lm-doc-header {
+  background: var(--nx-blue);
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) var(--nx-grid-width), transparent var(--nx-grid-width)),
+    linear-gradient(90deg, rgba(255,255,255,.07) var(--nx-grid-width), transparent var(--nx-grid-width));
+  background-size: var(--nx-grid-cell) var(--nx-grid-cell);
+  padding: 28px 32px;
+  border-bottom: 1.5px solid var(--nx-ink);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lm-doc-eyebrow {
+  font: 800 10px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-label);
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 10px;
+}
+.lm-doc-title {
+  font: 900 22px/1.15 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: #fff;
+}
+.lm-doc-badge {
+  flex-shrink: 0;
+  background: var(--acc);
+  color: var(--acc-ink);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  box-shadow: var(--nx-drop-sm);
+  padding: 6px 12px;
+  font: 800 10px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* two-column layout: chapter list + image preview */
+.lm-doc-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 320px;
+}
+.lm-doc-chapters { border-right: 1.5px solid var(--nx-ink); }
+
+/* each chapter row */
+.lm-chapter {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 24px;
+  border-bottom: 1.5px solid var(--nx-paper-dim);
+  cursor: pointer;
+  transition: background .1s;
+}
+.lm-chapter:last-child { border-bottom: none; }
+.lm-chapter:not(.locked):hover { background: var(--nx-paper-dim); }
+.lm-chapter.active { background: var(--nx-paper-dim); border-left: 3px solid var(--acc); padding-left: 21px; }
+.lm-chapter-num {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  box-shadow: var(--nx-drop-sm);
+  background: var(--acc);
+  color: var(--acc-ink);
+  font: 800 12px/1 var(--nx-font-display);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lm-chapter.active .lm-chapter-num { box-shadow: var(--nx-drop-md); }
+.lm-chapter-text { flex: 1; min-width: 0; }
+.lm-chapter-title {
+  font: 700 14px/1.2 var(--nx-font-display);
+  letter-spacing: -.01em;
+  color: var(--nx-navy);
+  margin-bottom: 3px;
+}
+.lm-chapter-desc {
+  font: 400 12px/1.4 var(--nx-font-text);
+  color: var(--nx-navy);
+}
+/* locked chapter */
+.lm-chapter.locked { cursor: default; }
+.lm-chapter.locked .lm-chapter-num { background: var(--nx-paper-dim); color: var(--nx-navy); box-shadow: none; border-color: var(--nx-ink); }
+.lm-chapter.locked .lm-chapter-title { color: var(--nx-navy); }
+.lm-chapter.locked .lm-chapter-desc { background: var(--nx-paper-dim); color: var(--nx-paper-dim); border-radius: 3px; }
+.lm-chapter-lock { flex-shrink: 0; font: 500 13px/1 var(--nx-font-text); color: var(--nx-navy); }
+
+/* image preview panel */
+.lm-doc-image-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 24px;
+  background: var(--nx-paper-dim);
+}
+.lm-doc-preview-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  box-shadow: var(--nx-drop-sm);
+  background: var(--nx-paper);
+  display: block;
+}
+/* placeholder shown when no src set */
+.lm-doc-preview-img[src=""] ,
+.lm-doc-preview-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  font: 400 13px/1.4 var(--nx-font-text);
+  color: var(--nx-navy);
+  text-align: center;
+  padding: 24px;
+}
+.lm-doc-preview-caption {
+  font: 700 13px/1.2 var(--nx-font-display);
+  letter-spacing: -.01em;
+  color: var(--nx-navy);
+  text-align: center;
+}
+
+/* doc footer strip */
+.lm-doc-footer {
+  border-top: 1.5px solid var(--nx-ink);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.lm-doc-footer-note {
+  font: 400 13px/1.4 var(--nx-font-text);
+  color: var(--nx-navy);
+}
+.lm-doc-footer-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--nx-pink);
+  color: #fff;
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  box-shadow: var(--nx-drop-sm);
+  padding: 10px 20px;
+  font: 800 13px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  text-decoration: none;
+  transition: transform .12s, box-shadow .12s;
+}
+.lm-doc-footer-cta:hover  { transform: translate(-2px,-2px); box-shadow: var(--nx-drop-md); }
+.lm-doc-footer-cta:active { transform: translate(3px,3px); box-shadow: none; }
+
+@media(max-width:600px) {
+  .lm-doc-body { grid-template-columns: 1fr; }
+  .lm-doc-chapters { border-right: none; border-bottom: 1.5px solid var(--nx-ink); }
+  .lm-doc-image-panel { display: none; }
+}
+
+/* ============================================================
+   FOOTER — always black
+============================================================ */
+.lm-footer {
+  background: var(--nx-ink);
+  border-top: 1.5px solid var(--nx-ink);
+  padding: clamp(28px,3vw,40px) clamp(16px,4vw,44px);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.lm-footer img { height: 32px; width: auto; }
+.lm-footer-copy {
+  font: 400 13px/1 var(--nx-font-text);
+  color: var(--nx-paper-dim);
+  margin-left: auto;
+}
+.lm-footer-links { display: flex; gap: 20px; }
+.lm-footer-links a {
+  font: 400 13px/1 var(--nx-font-text);
+  color: var(--nx-paper-dim);
+}
+.lm-footer-links a:hover { color: #fff; }
+
+/* ---- responsive ---- */
+@media(max-width:860px) {
+  .lm-hero-cols  { grid-template-columns: 1fr; }
+  .lm-hero-img   { max-height: 200px; }
+  .lm-for-cards  { grid-template-columns: 1fr; }
+  .lm-proof-grid { grid-template-columns: 1fr; }
+  .lm-stats-row  { grid-template-columns: 1fr; }
+}
+@media(max-width:600px) {
+  .lm-footer    { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .lm-footer-copy { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GWJM2P9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- NAV -->
+<nav class="lm-nav">
+  <a href="../index.html" class="logo" aria-label="Muvap home">
+    <img src="../images/muvap-logo.webp" alt="Muvap" width="120" height="40">
+  </a>
+  <div class="lm-nav-right">
+    <!-- Uncomment if traffic comes from a blog post:
+    <a class="lm-back-link" href="../blog.html">← Back to blog</a> -->
+  </div>
+</nav>
+
+<!-- ============================================================
+   SECTION 1: HERO — blue grid
+============================================================ -->
+<section class="lm-hero nx-grid-bg">
+  <div class="lm-hero-inner">
+    <div class="lm-hero-cols">
+
+      <!-- LEFT: pill + headline + lead + checklist -->
+      <div class="lm-hero-copy">
+        <div class="lm-hero-pill-wrap">
+          <span class="eyebrow-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>
+            </svg>
+            FREE [FORMAT] · [CATEGORY]
+          </span>
+        </div>
+
+        <h1>[Headline: the specific result they get]</h1>
+
+        <p class="lm-hero-lead">
+          [One sentence. Who this is for and what problem it solves. Max 20 words.]
+        </p>
+
+        <div class="lm-inside">
+          <span class="lm-inside-label">★ What's inside</span>
+          <ul class="lm-inside-list">
+            <li><span class="check">✓</span> [Specific thing they get — not a vague benefit]</li>
+            <li><span class="check">✓</span> [Specific thing they get]</li>
+            <li><span class="check">✓</span> [Specific thing they get]</li>
+            <li><span class="check">✓</span> [Specific thing they get]</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- RIGHT: image mockup + form card -->
+      <div class="lm-hero-right">
+
+        <!-- HERO IMAGE: mockup of the resource (PDF cover, template preview, etc.)
+             Recommended: transparent PNG or WebP, max 600px wide. -->
+        <div class="lm-hero-img-wrap">
+          <img
+            src="[hero-mockup.webp]"
+            alt="[Lead Magnet Title] preview"
+            class="lm-hero-img"
+            width="480"
+            height="300"
+          >
+        </div>
+
+        <div class="lm-form-card" id="lm-form">
+        <p class="lm-form-card-title">Get instant access</p>
+        <p class="lm-form-card-sub">Free. Yours to keep forever.</p>
+
+        <form
+          name="[lead-magnet-name]"
+          method="POST"
+          netlify
+          netlify-honeypot="bot-field"
+          action="/downloads/gracias.html"
+        >
+          <input type="hidden" name="form-name" value="[lead-magnet-name]">
+          <p hidden><input name="bot-field"></p>
+
+          <div class="lm-form-row">
+            <input
+              type="text"
+              name="name"
+              placeholder="Your first name"
+              autocomplete="given-name"
+            >
+            <input
+              type="email"
+              name="email"
+              placeholder="Work email"
+              required
+              autocomplete="email"
+            >
+          </div>
+
+          <button type="submit" class="btn-cta">
+            [Download / Get / Send me] the [format] →
+          </button>
+        </form>
+
+        <p class="lm-form-note">No spam. Unsubscribe anytime.</p>
+        </div><!-- /lm-form-card -->
+
+      </div><!-- /lm-hero-right -->
+
+    </div><!-- /lm-hero-cols -->
+  </div>
+</section>
+
+<!-- ============================================================
+   SECTION 2: WHO IT'S FOR — sky background + white cards
+   Same rules as blue: only white cards, headlines and pills on the sky.
+============================================================ -->
+<section class="lm-for nx-sky-bg">
+  <div class="lm-for-inner">
+
+    <div class="section-head">
+      <span class="eyebrow-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>
+        </svg>
+        WHO IT'S FOR
+      </span>
+      <h2 class="white">This is for you if...</h2>
+      <p class="white">[1-2 sentences. Qualify the reader so they self-select in. Max 2 lines.]</p>
+    </div>
+
+    <div class="lm-for-cards">
+
+      <div class="lm-for-card">
+        <span class="lm-for-card-pill">[Role or profile]</span>
+        <h3>[Pain point or scenario they recognize]</h3>
+        <p>[2-3 sentences. Describe their specific situation and what they'll stop struggling with after the resource.]</p>
+      </div>
+
+      <div class="lm-for-card">
+        <span class="lm-for-card-pill">[Role or profile]</span>
+        <h3>[Pain point or scenario they recognize]</h3>
+        <p>[2-3 sentences. Describe their specific situation and what they'll stop struggling with after the resource.]</p>
+      </div>
+
+      <div class="lm-for-card">
+        <span class="lm-for-card-pill">[Role or profile]</span>
+        <h3>[Pain point or scenario they recognize]</h3>
+        <p>[2-3 sentences. Describe their specific situation and what they'll stop struggling with after the resource.]</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+   SECTION 3: PREVIEW — paper-dim background
+   Shows a document mockup: 3 visible chapters + 2 locked.
+   Update chapter titles/descriptions to match the real asset.
+============================================================ -->
+<section class="lm-preview">
+  <div class="lm-preview-inner">
+
+    <div class="section-head">
+      <span class="eyebrow-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>
+        </svg>
+        WHAT'S INSIDE
+      </span>
+      <h2>A look inside the [format]</h2>
+      <p>[One sentence. What makes this worth reading?]</p>
+    </div>
+
+    <div class="lm-doc-card">
+
+      <div class="lm-doc-header">
+        <div class="lm-doc-header-text">
+          <p class="lm-doc-eyebrow">Muvap · [Category]</p>
+          <p class="lm-doc-title">[Lead Magnet Title]</p>
+        </div>
+        <span class="lm-doc-badge">Free [Format]</span>
+      </div>
+
+      <div class="lm-doc-body">
+
+        <!-- CHAPTER LIST — left column.
+             data-preview: path to a screenshot of that section.
+             Replace [screenshot-0X.webp] with real images. -->
+        <div class="lm-doc-chapters">
+
+          <div class="lm-chapter active" data-preview="[screenshot-01.webp]">
+            <span class="lm-chapter-num">01</span>
+            <div class="lm-chapter-text">
+              <p class="lm-chapter-title">[Chapter or section title]</p>
+              <p class="lm-chapter-desc">[One line. What they learn or get.]</p>
+            </div>
+          </div>
+
+          <div class="lm-chapter" data-preview="[screenshot-02.webp]">
+            <span class="lm-chapter-num">02</span>
+            <div class="lm-chapter-text">
+              <p class="lm-chapter-title">[Chapter or section title]</p>
+              <p class="lm-chapter-desc">[One line. What they learn or get.]</p>
+            </div>
+          </div>
+
+          <div class="lm-chapter" data-preview="[screenshot-03.webp]">
+            <span class="lm-chapter-num">03</span>
+            <div class="lm-chapter-text">
+              <p class="lm-chapter-title">[Chapter or section title]</p>
+              <p class="lm-chapter-desc">[One line. What they learn or get.]</p>
+            </div>
+          </div>
+
+          <div class="lm-chapter locked">
+            <span class="lm-chapter-num">04</span>
+            <div class="lm-chapter-text">
+              <p class="lm-chapter-title">[Chapter or section title]</p>
+              <p class="lm-chapter-desc">Locked content placeholder</p>
+            </div>
+            <span class="lm-chapter-lock">↓</span>
+          </div>
+
+          <div class="lm-chapter locked">
+            <span class="lm-chapter-num">05</span>
+            <div class="lm-chapter-text">
+              <p class="lm-chapter-title">[Chapter or section title]</p>
+              <p class="lm-chapter-desc">Locked content placeholder</p>
+            </div>
+            <span class="lm-chapter-lock">↓</span>
+          </div>
+
+        </div>
+
+        <!-- IMAGE PANEL — right column -->
+        <div class="lm-doc-image-panel">
+          <img
+            id="lm-preview-img"
+            class="lm-doc-preview-img"
+            src=""
+            alt="Chapter preview"
+          >
+          <p id="lm-preview-caption" class="lm-doc-preview-caption">
+            [Chapter or section title]
+          </p>
+        </div>
+
+      </div>
+
+      <script>
+        (function() {
+          var chapters = document.querySelectorAll('.lm-doc-chapters .lm-chapter:not(.locked)');
+          var img     = document.getElementById('lm-preview-img');
+          var caption = document.getElementById('lm-preview-caption');
+
+          function activate(ch) {
+            chapters.forEach(function(c) { c.classList.remove('active'); });
+            ch.classList.add('active');
+            img.src = ch.dataset.preview || '';
+            caption.textContent = ch.querySelector('.lm-chapter-title').textContent;
+          }
+
+          chapters.forEach(function(ch) {
+            ch.addEventListener('click', function() { activate(ch); });
+          });
+
+          if (chapters[0]) activate(chapters[0]);
+        })();
+      </script>
+
+      <div class="lm-doc-footer">
+        <p class="lm-doc-footer-note">[X] pages · [X] templates included · Free download</p>
+        <a href="#lm-form" class="lm-doc-footer-cta">Unlock the full [format] →</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="lm-footer">
+  <a href="../index.html" aria-label="Muvap home">
+    <img src="../images/muvap-logo.webp" alt="Muvap" width="110" height="36">
+  </a>
+  <span class="lm-footer-copy">&copy; <script>document.write(new Date().getFullYear())</script> Muvap</span>
+  <nav class="lm-footer-links" aria-label="Footer">
+    <a href="../index.html">Home</a>
+    <a href="../blog.html">Blog</a>
+    <a href="../contact.html">Contact</a>
+  </nav>
+</footer>
+
+</body>
+</html>

@@ -22,7 +22,7 @@ Eight core colors, each with one job. Never mix roles.
 - `nx-blue` is a background only: heroes, CTAs and feature sections, always with the grid (GridSection). Never a text color.
 - `nx-ink` is all text, all borders and all shadows, and the background of metrics, CTA and footer sections. Never a hero background.
 - `nx-paper` for cards and white sections; `nx-paper-dim` for alternate sections.
-- `nx-mint` is the primary CTA button, with `nx-ink` text. `nx-pink` for the nav CTA and accents. `nx-cyan` for metric values on `nx-ink`.
+- `nx-pink` (#fa4aad) is the primary CTA button everywhere: hero, section buttons, nav CTA, eyebrow pills, intake form progress. `nx-cyan` for metric values on `nx-ink`. NOTE: `--nx-mint` in code is aliased to `--nx-blue` (#0474fc) — it is NOT a separate mint green and NOT the button color.
 - `nx-yellow` is an accent, never a primary surface.
 - Each `-pale` color is the soft fill behind content in that accent (price boxes, highlights).
 
@@ -53,13 +53,14 @@ Each service program sets `--acc` (and `--acc-pale`, `--acc-ink`) on `body`; nev
 
 ## Typography
 
-Three families, each with a fixed role. Load them from Google Fonts: Archivo (400 to 900, italic too), Archivo Black and JetBrains Mono 400 and 500.
+Three families, each with a fixed role.
 
-- `display` (Archivo Black) for headlines and labels only: `hero`, `section-h2`, `card-h3`, `eyebrow`, and button labels. Never for body text.
-- `text` (Archivo) for all reading copy: `lead`, `section-intro`, `body`, `card-body`.
-- `mono` (JetBrains Mono) for prices, codes and tech labels only: `price`. Never for headlines. Prices always sit in a pill or a fee box on the accent's pale color.
-- Headlines on web pages are white Archivo Black on blue. The black "sticker" headline treatment is for infographics and social only.
-- Tracking: `nx-track-display` on hero and section headlines, `nx-track-tight` on card headings and buttons, `nx-track-label` on eyebrows.
+- `display` (**Archivo Expanded**, loaded from local `fonts/ArchivoExpanded.woff2`, weight 400–900) for headlines and labels only: `hero`, `section-h2`, `card-h3`, `eyebrow`, and button labels. Never for body text. NOT loaded from Google Fonts — use the local file.
+- `text` (Archivo, 400–500 from Google Fonts) for all reading copy: `lead`, `section-intro`, `body`, `card-body`.
+- `mono` (JetBrains Mono 400–500 from Google Fonts) for code blocks only. Never for headlines or prices.
+- Headlines on web pages are white Archivo Expanded 900 on blue. The black "sticker" headline treatment (Fredoka) is for infographics and social only — never on the website.
+- Hero h1: weight 900, `clamp(36px,4.8vw,68px)`. Section h2: weight **700** (not 900), `clamp(28px,3.6vw,42px)`. Card h3: weight 800–900 depending on context.
+- Tracking: `letter-spacing:-.025em` on hero h1; `-.01em` to `-.02em` on section h2; `.10em` on eyebrow labels.
 
 ## Borders, shadows and radii
 
@@ -76,7 +77,7 @@ The black border plus flat offset shadow is the brand's most recognizable trait.
 - Fluid sizing with `clamp()`. Standard section padding: `clamp(64px, 9vw, 112px) clamp(16px, 4vw, 44px)`. Hero padding: `clamp(48px, 7vw, 96px) 0 clamp(56px, 8vw, 104px)`.
 - Inner container max width 1200px, centered. Section head max width 720px, 52px below it.
 - Gaps: 24px between tier cards, 16 to 18px between smaller cards. Card padding 22 to 28px.
-- The blue grid is exactly `nx-grid-cell` (64px) squares with `nx-grid-width` lines at `rgba(255,255,255,.07)`. Do not vary the grid color, opacity or size.
+- The blue grid is **120px** squares with 1px lines at `rgba(255,255,255,.07)` on blue sections. White/paper sections use the same 120px grid but with `rgba(0,0,0,.04)` lines. Do not vary the grid size.
 
 ## Components
 
@@ -115,7 +116,7 @@ Slides fill the whole screen, so a full black slide reads as a dark screen, not 
 
 ## Not synced
 
-- Fonts: Archivo, Archivo Black and JetBrains Mono are loaded from Google Fonts by the site, so there are no font files in the repository to copy.
+- Fonts: "Archivo Expanded" is a local file at `fonts/ArchivoExpanded.woff2` (variable font, weight 400–900). "Archivo" and "JetBrains Mono" load from Google Fonts. There is no "Archivo Black" Google Font dependency.
 - Components: the site is static HTML with no component library, so the five components here are static renditions hand-written from `services.css` and `design-rules.html`, styled by `bundle.css`. No React bundle.
 - Not tokenized (literal values, not CSS variables): section paddings and max widths, the `.07` grid line opacity, the white shadow on dark, and `#ff4444` used for "don't" marks in design-rules.html.
 - Image references in the site that are missing from the repository: logo-amplitude, logo-bigquery, logo-fireflies, logo-fivetran, logo-gong, logo-gtm, logo-looker, logo-mixpanel, logo-segment.

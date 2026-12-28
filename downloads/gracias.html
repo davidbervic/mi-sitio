@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-5GWJM2P9');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Your download is ready | Muvap</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+/* ---- tokens ---- */
+:root {
+  --nx-ink:        #000000;
+  --nx-paper:      #ffffff;
+  --nx-paper-dim:  #fcfcfc;
+  --nx-blue:       #0474fc;
+  --nx-pink:       #fa4aad;
+  --nx-navy:       #16145b;
+  --nx-yellow:     #ffe100;
+  --nx-cyan:       #00eeff;
+
+  --acc:     var(--nx-pink);
+  --acc-ink: #fff;
+
+  --nx-grid-cell:   120px;
+  --nx-grid-width:  1px;
+
+  --nx-drop-sm:  3px 3px 0 #000;
+  --nx-drop-md:  6px 6px 0 #000;
+  --nx-drop-lg: 16px 12px 0 #000;
+
+  --nx-radius-sm:   8px;
+  --nx-radius-md:   14px;
+  --nx-radius-pill: 999px;
+
+  --nx-font-display: "Archivo Expanded","Archivo",'Helvetica Neue',Arial,sans-serif;
+  --nx-font-text:    'Archivo','Helvetica Neue',Arial,sans-serif;
+  --nx-track-display: -.01em;
+  --nx-track-label:   .10em;
+}
+
+@font-face {
+  font-family: "Archivo Expanded";
+  src: url('../fonts/ArchivoExpanded.woff2') format('woff2');
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: var(--nx-font-text);
+  color: var(--nx-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  background: var(--nx-paper);
+}
+a    { color: inherit; text-decoration: none; }
+img  { display: block; max-width: 100%; }
+ul   { list-style: none; }
+button, input { font: inherit; }
+
+/* ---- blue grid ---- */
+.nx-grid-bg {
+  background-color: var(--nx-blue);
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) var(--nx-grid-width), transparent var(--nx-grid-width)),
+    linear-gradient(90deg, rgba(255,255,255,.07) var(--nx-grid-width), transparent var(--nx-grid-width));
+  background-size: var(--nx-grid-cell) var(--nx-grid-cell);
+}
+
+/* ---- paper-dim grid ---- */
+.nx-paper-grid {
+  background-color: var(--nx-paper-dim);
+  background-image:
+    linear-gradient(rgba(0,0,0,.04) var(--nx-grid-width), transparent var(--nx-grid-width)),
+    linear-gradient(90deg, rgba(0,0,0,.04) var(--nx-grid-width), transparent var(--nx-grid-width));
+  background-size: var(--nx-grid-cell) var(--nx-grid-cell);
+}
+
+/* ---- nav ---- */
+.site-nav{position:sticky;top:0;z-index:200;background:#fff;border-bottom:1px solid rgba(0,0,0,.08);height:70px;display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:0 clamp(16px,3vw,36px);max-width:none}
+.logo{display:flex;align-items:center;gap:8px;flex:0 0 auto;text-decoration:none}
+.logo img{height:44px !important;width:auto}
+.nav-right{flex:1;display:flex;align-items:center;justify-content:space-between;margin-left:24px}
+.nav-burger{display:none;cursor:pointer;background:none;border:none;padding:6px;flex-direction:column;gap:5px;flex-shrink:0;appearance:none;width:auto;height:auto;border-radius:0}
+.nav-burger span{display:block;width:20px;height:2px;background:#111827;border-radius:1px;transition:transform .2s,opacity .2s}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-burger.open span:nth-child(2){opacity:0}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links{display:flex;align-items:center;gap:2px;background:rgba(235,235,255,.5);border-radius:999px;padding:3px;border:none;box-shadow:none}
+.nav-link{font:500 15px/1 var(--nx-font-text);color:#111827;padding:9px 18px;border-radius:999px;transition:color .12s,background .12s;text-decoration:none;white-space:nowrap}
+.nav-link:hover{color:#111827;background:#ebebff}
+.resources-wrap{position:relative;padding-bottom:14px;margin-bottom:-14px}
+.resources-menu{position:absolute;top:100%;left:0;background:var(--nx-paper);border:1.5px solid var(--nx-ink);border-radius:14px;box-shadow:var(--nx-drop-sm);padding:8px;display:flex;flex-direction:column;gap:2px;min-width:170px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .15s ease,transform .15s ease;pointer-events:none;z-index:20}
+.resources-wrap:hover .resources-menu,.resources-wrap:focus-within .resources-menu{opacity:1;visibility:visible;transform:translateY(0);pointer-events:auto}
+.resources-menu a{display:block;white-space:nowrap;padding:9px 10px;border-radius:8px;font:700 14px/1.2 var(--nx-font-text);color:var(--nx-ink);text-decoration:none}
+.resources-menu a:hover{background:#f4f4f4}
+.btn-pink{background:var(--nx-pink);color:var(--nx-paper);border:2px solid var(--nx-ink);box-shadow:3px 3px 0 var(--nx-ink);border-radius:12px;font:800 14px/1 var(--nx-font-display);letter-spacing:var(--nx-track-display);padding:12px 20px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+.nav-mob-icons{display:none;align-items:center;gap:8px}
+.mob-icon{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--nx-ink);box-shadow:3px 3px 0 var(--nx-ink);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.mob-icon-wa{background:#25D366;color:#fff}
+.mob-icon-contact{background:var(--nx-pink);color:#fff}
+@media(max-width:860px){
+  .nav-right{flex:0 0 auto;margin-left:auto;gap:12px}
+  .nav-cta{display:none}
+  .nav-burger{display:flex}
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;background:#0f1117;border-bottom:1px solid rgba(255,255,255,.1);flex-direction:column;padding:8px;z-index:199;border-radius:0}
+  .site-nav.nav-open .nav-links{display:flex}
+  .nav-link{padding:10px 14px;font-size:14px;border-radius:10px;color:rgba(255,255,255,.85)}
+  .nav-link:hover{color:#fff;background:rgba(255,255,255,.1)}
+  .resources-wrap{padding-bottom:0;margin-bottom:0}
+  .resources-menu{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;background:transparent;padding:0 0 4px 14px;pointer-events:auto;min-width:0}
+  .resources-menu a{color:rgba(255,255,255,.75)}
+  .resources-menu a:hover{background:rgba(255,255,255,.1)}
+  .nav-mob-icons{display:flex!important}
+  .logo img{height:40px !important}
+  .site-nav{gap:10px}
+  .mob-icon{width:36px;height:36px;box-shadow:2px 2px 0 var(--nx-ink)}
+}
+@media(max-width:420px){.site-nav{gap:8px}.nav-right{gap:6px}.nav-mob-icons{gap:6px}}
+
+/* ---- eyebrow pill ---- */
+.eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--acc);
+  color: var(--acc-ink);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-pill);
+  box-shadow: var(--nx-drop-sm);
+  padding: 6px 16px;
+  font: 800 11px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-label);
+  text-transform: uppercase;
+}
+
+/* ---- hero ---- */
+.ty-hero {
+  padding: clamp(72px,10vw,120px) clamp(16px,4vw,44px);
+  text-align: center;
+}
+.ty-hero-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+.ty-hero h1 {
+  font: 900 clamp(34px,4.5vw,54px)/1.04 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: #fff;
+}
+.ty-hero-lead {
+  font: 400 clamp(16px,1.5vw,19px)/1.6 var(--nx-font-text);
+  color: #fff;
+  max-width: 480px;
+}
+.ty-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  color: var(--nx-navy);
+  border: 2px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  box-shadow: var(--nx-drop-md);
+  padding: 16px 28px;
+  font: 800 16px/1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  cursor: pointer;
+  transition: transform .12s, box-shadow .12s;
+  text-decoration: none;
+}
+.ty-download-btn:hover  { transform: translate(-2px,-2px); box-shadow: var(--nx-drop-lg); }
+.ty-download-btn:active { transform: translate(3px,3px); box-shadow: none; }
+.ty-note {
+  font: 400 13px/1.5 var(--nx-font-text);
+  color: #fff;
+}
+
+/* ---- next steps section ---- */
+.ty-next {
+  padding: clamp(64px,9vw,112px) clamp(16px,4vw,44px);
+}
+.ty-next-inner { max-width: 1200px; margin: 0 auto; }
+
+.section-head {
+  max-width: 720px;
+  margin: 0 auto 52px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.section-head h2 {
+  font: 700 clamp(28px,3.6vw,42px)/1.1 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: var(--nx-navy);
+}
+.section-head p {
+  font: 400 17px/1.55 var(--nx-font-text);
+  color: var(--nx-navy);
+  max-width: 560px;
+}
+
+.ty-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.ty-card {
+  background: var(--nx-paper);
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-md);
+  box-shadow: var(--nx-drop-sm);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform .12s, box-shadow .12s;
+}
+.ty-card:hover { transform: translate(-2px,-2px); box-shadow: var(--nx-drop-md); }
+.ty-card-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--acc);
+  color: #fff;
+  border: 1.5px solid var(--nx-ink);
+  border-radius: var(--nx-radius-sm);
+  box-shadow: var(--nx-drop-sm);
+  font: 800 14px/1 var(--nx-font-display);
+  flex-shrink: 0;
+}
+.ty-card h3 {
+  font: 900 18px/1.2 var(--nx-font-display);
+  letter-spacing: var(--nx-track-display);
+  color: var(--nx-navy);
+}
+.ty-card p {
+  font: 400 14px/1.6 var(--nx-font-text);
+  color: var(--nx-navy);
+  flex: 1;
+}
+.ty-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 700 13px/1 var(--nx-font-display);
+  color: var(--nx-pink);
+  margin-top: 4px;
+}
+.ty-card-link:hover { color: var(--nx-navy); }
+
+/* ---- footer ---- */
+footer{background:var(--nx-ink);padding:clamp(56px,7vw,80px) clamp(16px,4vw,44px) 32px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.14)}
+.footer-brand p{margin:10px 0 0;max-width:280px;color:rgba(255,255,255,.6);font:400 14px/1.6 var(--nx-font-text)}
+.footer-socials{display:flex;align-items:center;gap:10px;margin-top:14px}
+.footer-socials a{width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);border-radius:10px;color:var(--nx-paper)}
+.footer-col{display:flex;flex-direction:column;gap:12px}
+.footer-col-label{font:800 11px/1 var(--nx-font-display);letter-spacing:var(--nx-track-label);color:rgba(255,255,255,.45);text-transform:uppercase}
+.footer-col a{color:rgba(255,255,255,.85);font:400 14px/1 var(--nx-font-text)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-bottom span{color:rgba(255,255,255,.45);font:400 13px/1 var(--nx-font-text)}
+@media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* ---- responsive ---- */
+@media(max-width:860px) {
+  .ty-cards { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5GWJM2P9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+<!-- NAV -->
+<nav class="site-nav">
+  <a href="../index.html" class="logo">
+    <img src="../images/muvap-logo.webp" alt="Muvap" style="height:72px;width:auto;display:block">
+  </a>
+  <div class="nav-right">
+    <button class="nav-burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="nav-links">
+      <a class="nav-link" href="../index.html">Home</a>
+      <div class="resources-wrap">
+        <a class="nav-link" href="../index.html#programs" style="display:inline-flex;align-items:center;gap:4px">Solutions<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="resources-menu">
+          <a href="../crm-architecture.html" style="color:#fa4aad">CRM Architecture</a>
+        </div>
+      </div>
+      <div class="resources-wrap">
+        <a class="nav-link" href="../blog.html" style="display:inline-flex;align-items:center;gap:4px">Resources<svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="resources-menu">
+          <a href="../blog.html">Blog</a>
+          <a href="../tutorials.html">Tutorials</a>
+          <a href="../newsletter.html">Newsletter</a>
+          <a href="https://muvap.davidbervic.com" target="_blank" rel="noopener">Courses</a>
+        </div>
+      </div>
+    </div>
+    <div class="nav-mob-icons">
+      <a href="https://wa.me/51981785475" target="_blank" rel="noopener" aria-label="WhatsApp" class="mob-icon mob-icon-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+      </a>
+      <a href="../discovery.html" class="mob-icon mob-icon-contact" aria-label="Contact">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <a href="../discovery.html" class="btn-pink nav-cta">Free Revenue Diagnostic<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</nav>
+<script>(function(){var b=document.querySelector(".nav-burger"),n=document.querySelector(".site-nav");if(!b||!n)return;function close(){n.classList.remove("nav-open");b.classList.remove("open")}b.addEventListener("click",function(e){e.stopPropagation();var open=n.classList.toggle("nav-open");b.classList.toggle("open",open)});document.addEventListener("click",function(e){if(!n.contains(e.target))close()})})();</script>
+
+<!-- HERO — blue grid -->
+<section class="ty-hero nx-grid-bg">
+  <div class="ty-hero-inner">
+
+    <span class="eyebrow-pill">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>
+      </svg>
+      ✓ DOWNLOAD READY
+    </span>
+
+    <h1>Your UTM Generator is ready</h1>
+
+    <p class="ty-hero-lead">
+      We also sent a copy to your inbox. Open it in Excel or Google Sheets and start tagging your links in under 5 minutes.
+    </p>
+
+    <a href="Muvap_UTM_Generator_Public.xlsx" download class="ty-download-btn">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 3v13M7 11l5 5 5-5M4 20h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Download the template
+    </a>
+
+    <p class="ty-note">Excel (.xlsx) · Works in Google Sheets · No macros</p>
+
+  </div>
+</section>
+
+<!-- NEXT STEPS — paper-dim + grid -->
+<section class="ty-next nx-paper-grid">
+  <div class="ty-next-inner">
+
+    <div class="section-head">
+      <span class="eyebrow-pill">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.2 6.8L21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/>
+        </svg>
+        WHAT'S NEXT
+      </span>
+      <h2>Three things to do right now</h2>
+      <p>The template is 20% of the job. The other 80% is using it consistently across your whole team.</p>
+    </div>
+
+    <div class="ty-cards">
+
+      <div class="ty-card">
+        <span class="ty-card-step">01</span>
+        <h3>Read the UTM Guide tab first</h3>
+        <p>Before you tag anything, read the guide sheet. It covers the 5 parameters, the channel cheat sheet, and the five rules that keep your GA4 data clean.</p>
+        <a href="Muvap_UTM_Generator_Public.xlsx" download class="ty-card-link">Open template →</a>
+      </div>
+
+      <div class="ty-card">
+        <span class="ty-card-step">02</span>
+        <h3>Lock in your campaign names before launch</h3>
+        <p>The most common mistake: changing utm_campaign mid-campaign. Agree on a naming convention with your team before you share a single link.</p>
+        <a href="../blog.html" class="ty-card-link">Read the blog →</a>
+      </div>
+
+      <div class="ty-card">
+        <span class="ty-card-step">03</span>
+        <h3>Want your full stack wired up?</h3>
+        <p>UTMs are the foundation. If you want HubSpot, Clay, and your outbound sequences all feeding clean data into one place, that's what we build at Muvap.</p>
+        <a href="../discovery.html" class="ty-card-link">Book a free diagnostic →</a>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="../index.html" class="logo">
+        <img src="../images/muvap-logo.webp" alt="Muvap" style="height:34px;width:auto;display:block">
+      </a>
+      <p>For sales and marketing teams tired of losing deals to broken processes.</p>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/in/david-berrocal-vic/" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.7 8.65 23 11.1 23 14.8V21h-4v-5.5c0-1.3-.02-3-1.83-3-1.83 0-2.11 1.43-2.11 2.9V21H11V9z"/></svg>
+        </a>
+        <a href="https://wa.me/51981785475" target="_blank" rel="noopener" aria-label="WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm4.5 12.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.7.8-.8.9-.2.2-.3.2-.5.1a6.7 6.7 0 0 1-2-1.2 7.4 7.4 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.4c.1-.1.2-.3.2-.4.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3a2.9 2.9 0 0 0-.9 2.1c0 1.2.9 2.4 1 2.6.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.2-.2-.4-.3z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Site</span>
+      <a href="../index.html">Home</a>
+      <a href="../about.html">About</a>
+      <a href="../index.html#programs">Services</a>
+      <a href="../discovery.html">Contact</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Resources</span>
+      <a href="../resources.html">Blog</a>
+      <a href="../freebies.html">Freebies</a>
+      <a href="../link-in-bio.html">Link in bio</a>
+    </div>
+    <div class="footer-col">
+      <span class="footer-col-label">Get started</span>
+      <a href="../index.html#services">Book a call</a>
+      <a href="utm-generator.html">UTM Generator</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Muvap. All rights reserved.</span>
+    <span>Built with GTM systems that work.</span>
+  </div>
+</footer>
+
+</body>
+</html>
