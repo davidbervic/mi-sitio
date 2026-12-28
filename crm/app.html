@@ -293,22 +293,37 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
 .detail-actions{display:flex;gap:8px;padding:14px 20px;border-top:var(--stroke) solid var(--ink);flex-wrap:wrap;flex-shrink:0;background:var(--surface)}
 
 /* TIMELINE */
-.tl{padding:0}
-.tl-item{display:flex;gap:12px;margin-bottom:16px}
-.tl-line{display:flex;flex-direction:column;align-items:center}
-.tl-dot{width:10px;height:10px;border-radius:50%;border:var(--stroke) solid var(--ink);flex-shrink:0;margin-top:3px}
-.tl-dot-call{background:var(--success);border-color:var(--success)}
-.tl-dot-email{background:var(--blue);border-color:var(--blue)}
-.tl-dot-note{background:var(--muted);border-color:var(--muted)}
-.tl-dot-task{background:var(--warning);border-color:var(--warning)}
-.tl-dot-meeting{background:var(--pink);border-color:var(--pink)}
-.tl-connector{flex:1;width:2px;background:rgba(0,0,0,.1);margin-top:4px}
-.tl-content{flex:1;padding-bottom:4px}
-.tl-type{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.tl-text{font-size:13px;color:var(--navy);margin-top:3px;line-height:1.5}
-.tl-time{font-size:11px;color:var(--muted);margin-top:4px}
+.tl{padding:0;list-style:none}
+.tl-item{display:grid;grid-template-columns:28px 1fr;gap:0 12px;margin-bottom:0;position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:13px;top:22px;bottom:-4px;width:2px;background:rgba(0,0,0,.1);z-index:0}
+.tl-dot-wrap{display:flex;justify-content:center;align-items:flex-start;padding-top:4px;position:relative;z-index:1}
+.tl-dot{width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px currentColor;flex-shrink:0;display:block}
+.tl-card{background:#fff;border:1.5px solid rgba(0,0,0,.09);border-radius:var(--radius);padding:10px 14px;margin-bottom:12px}
+.tl-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.tl-type{font:700 10px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
+.tl-time{font-size:11px;color:var(--muted);font-weight:500}
+.tl-text{font-size:13px;color:var(--navy);line-height:1.55}
+.tl-empty{text-align:center;padding:36px 0;color:var(--muted);font-size:13px}
 
-/* STAGE SELECTOR */
+/* QUICK LOG */
+.quick-log{background:#fff;border:1.5px solid var(--ink);border-radius:var(--radius);box-shadow:3px 3px 0 #000;padding:14px;margin-bottom:20px}
+.quick-log-types{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.quick-log-type{padding:4px 11px;border-radius:99px;border:1.5px solid rgba(0,0,0,.12);font:700 11px/1 var(--font-display);cursor:pointer;background:var(--surface);color:var(--muted);transition:.1s;letter-spacing:.03em}
+.quick-log-type.selected{color:#fff;border-color:transparent}
+.quick-log-textarea{width:100%;border:1.5px solid rgba(0,0,0,.12);border-radius:6px;padding:8px 10px;font:13px/1.5 'Archivo',sans-serif;color:var(--navy);resize:none;min-height:72px;box-sizing:border-box;outline:none;background:var(--surface)}
+.quick-log-textarea:focus{border-color:var(--blue);background:#fff}
+.quick-log-footer{display:flex;justify-content:flex-end;margin-top:8px}
+
+/* STAGE SELECTOR — progress track */
+.stage-track{display:flex;gap:0;margin-bottom:20px;overflow-x:auto}
+.stage-step{display:flex;align-items:center;gap:0;flex-shrink:0;cursor:pointer}
+.stage-step-btn{padding:7px 14px;font:700 12px/1 var(--font-display);letter-spacing:.03em;border:var(--stroke) solid var(--ink);border-right:none;background:#fff;color:var(--muted);cursor:pointer;transition:.1s;white-space:nowrap}
+.stage-step:first-child .stage-step-btn{border-radius:var(--radius) 0 0 var(--radius)}
+.stage-step:last-child .stage-step-btn{border-right:var(--stroke) solid var(--ink);border-radius:0 var(--radius) var(--radius) 0}
+.stage-step-btn.done{background:rgba(4,116,252,.08);color:var(--blue)}
+.stage-step-btn.active{background:var(--blue);color:#fff}
+.stage-step-btn:hover:not(.active){background:var(--surface)}
+/* keep old stage-select for other uses */
 .stage-select{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
 .stage-btn{padding:5px 12px;border-radius:99px;border:var(--stroke) solid var(--ink);font-size:12px;font-weight:700;cursor:pointer;background:#fff;color:var(--navy);font-family:'Archivo',sans-serif;transition:.1s}
 .stage-btn:hover{background:var(--surface)}
@@ -581,29 +596,45 @@ function iconSVG(key) {
 }
 
 const TL_TYPE_META = {
-  call:     {label:'Llamada',    dot:'var(--success)'},
-  email:    {label:'Email',      dot:'var(--blue)'},
-  note:     {label:'Nota',       dot:'var(--muted)'},
-  task:     {label:'Tarea',      dot:'var(--warning)'},
-  meeting:  {label:'Reunión',    dot:'var(--pink)'},
-  web_visit:{label:'Visita web', dot:'var(--cyan)'},
+  call:     {label:'Llamada',    color:'#15803d', bg:'#f0fdf4'},
+  email:    {label:'Email',      color:'#0474fc', bg:'#eff6ff'},
+  note:     {label:'Nota',       color:'#555',    bg:'#f9fafb'},
+  task:     {label:'Tarea',      color:'#d97706', bg:'#fffbeb'},
+  meeting:  {label:'Reunión',    color:'#fa4aad', bg:'#fdf2f8'},
+  web_visit:{label:'Visita web', color:'#0891b2', bg:'#ecfeff'},
 };
 function buildTimelineHTML(items) {
-  if (!items.length) return `<div style="text-align:center;padding:32px 0;color:var(--muted);font-size:13px">Sin actividad registrada.</div>`;
-  return `<div class="tl">${items.map((a,i)=>{
-    const meta = TL_TYPE_META[a.type]||{label:a.type, dot:'var(--muted)'};
+  if (!items.length) return `<div class="tl-empty">Sin actividad registrada. Usa "+ Log actividad" para agregar.</div>`;
+  return `<div class="tl">${items.map(a=>{
+    const meta = TL_TYPE_META[a.type]||{label:a.type||'actividad', color:'#555', bg:'#f9fafb'};
+    const text = a.body||a.notes||a.subject||a.description||'—';
     return `<div class="tl-item">
-      <div class="tl-line">
-        <div class="tl-dot" style="background:${meta.dot};border-color:${meta.dot}"></div>
-        ${i<items.length-1?'<div class="tl-connector"></div>':''}
-      </div>
-      <div class="tl-content">
-        <div class="tl-type">${meta.label}</div>
-        <div class="tl-text">${a.notes||a.subject||a.description||'—'}</div>
-        <div class="tl-time">${formatDate(a.created_at)}</div>
+      <div class="tl-dot-wrap"><span class="tl-dot" style="color:${meta.color}"></span></div>
+      <div class="tl-card">
+        <div class="tl-card-head">
+          <span class="tl-type" style="color:${meta.color}">${meta.label}</span>
+          <span class="tl-time">${formatDate(a.created_at)}</span>
+        </div>
+        <div class="tl-text">${text}</div>
       </div>
     </div>`;
   }).join('')}</div>`;
+}
+
+function buildQuickLogHTML(objType, recordId) {
+  const types = ['note','email','call','meeting','task'];
+  return `<div class="quick-log">
+    <div class="quick-log-types" id="qlTypes">
+      ${types.map((t,i)=>{
+        const meta = TL_TYPE_META[t]||{label:t,color:'#555'};
+        return `<button class="quick-log-type${i===0?' selected':''}" data-t="${t}" style="${i===0?'background:'+meta.color+';border-color:'+meta.color:''}" onclick="selectQlType(this,'${meta.color}')">${meta.label}</button>`;
+      }).join('')}
+    </div>
+    <textarea class="quick-log-textarea" id="qlNote" placeholder="Escribe una nota, resultado de llamada, email…"></textarea>
+    <div class="quick-log-footer">
+      <button class="btn btn-primary btn-sm" onclick="submitQuickLog('${objType}','${escAttr(recordId)}')">Guardar</button>
+    </div>
+  </div>`;
 }
 
 // opts: { name, sub, stage, stageBadges[], quickActions[], tabs[], actions }
@@ -612,14 +643,10 @@ function openDetailV2(opts) {
   document.getElementById('dpAvatar').textContent = initials(opts.name);
   document.getElementById('dpName').textContent = opts.name || '—';
   document.getElementById('dpSub').textContent = opts.sub || '';
-  document.getElementById('dpStage').textContent = opts.stage || '';
-
-  // extra badges
+  // badges (includes stage pill + optional extras)
   const badgesEl = document.getElementById('dpBadges');
-  badgesEl.innerHTML = `<div class="detail-stage-pill">${opts.stage||''}</div>`;
-  (opts.stageBadges||[]).forEach(b => {
-    badgesEl.innerHTML += `<div class="detail-stage-pill" style="${b.style||''}">${b.text}</div>`;
-  });
+  badgesEl.innerHTML = `<div class="detail-stage-pill" id="dpStage">${opts.stage||''}</div>`
+    + (opts.stageBadges||[]).map(b=>`<div class="detail-stage-pill" style="${b.style||''}">${b.text}</div>`).join('');
 
   // quick actions
   document.getElementById('dpQuickActions').innerHTML = (opts.quickActions||[])
@@ -2074,10 +2101,9 @@ async function openDealDetail(id) {
       </div>
     </div>`;
 
+  const actCountD = (acts||[]).length;
   const tabActivity = () => `
-    <div style="margin-bottom:14px">
-      <button class="btn btn-sm btn-secondary" onclick="openLogActivityModal('deal','${escAttr(id)}')">+ Log actividad</button>
-    </div>
+    ${buildQuickLogHTML('deal', id)}
     ${buildTimelineHTML(acts||[])}`;
 
   openDetailV2({
@@ -2087,14 +2113,12 @@ async function openDealDetail(id) {
     stageBadges: ds !== null ? [{text: scoreBadgeLabel(ds)+' · '+ds, style:`background:${scoreColor(ds)}33;border-color:${scoreColor(ds)}66;color:#fff`}] : [],
     quickActions: [
       {label:'Editar', icon:iconSVG('edit'), onclick:`openEditDealModal('${escAttr(id)}')`},
-      {label:'+ Actividad', icon:iconSVG('activity'), onclick:`openLogActivityModal('deal','${escAttr(id)}')`},
     ],
     tabs: [
       {label:'Overview', render: tabOverview},
-      {label:'Actividad', render: tabActivity},
+      {label:`Actividad${actCountD?` (${actCountD})`:''}`, render: tabActivity},
     ],
     actions: `
-      <button class="btn btn-primary btn-sm" onclick="openLogActivityModal('deal','${escAttr(id)}')">+ Log actividad</button>
       <button class="btn btn-secondary btn-sm" onclick="openEditDealModal('${escAttr(id)}')">Editar</button>
       <button class="btn btn-danger btn-sm" onclick="deleteDeal('${escAttr(id)}')">Eliminar</button>`
   });
@@ -2135,7 +2159,7 @@ async function openLeadDetail(id) {
   const [{ data: lead }, cfValues, { data: activities }] = await Promise.all([
     sb.from('leads').select('*').eq('id',id).single(),
     getCustomFieldValues(id),
-    sb.from('activities').select('*').eq('record_id',id).order('created_at',{ascending:false}).limit(20)
+    sb.from('activities').select('*').eq('lead_id',id).order('created_at',{ascending:false}).limit(30)
   ]);
   if (!lead) return;
   const name = `${lead.first_name||''} ${lead.last_name||''}`.trim();
@@ -2164,26 +2188,25 @@ async function openLeadDetail(id) {
       </div>
     </div>`;
 
-  // ── Tab: Actividad ──
+  const actCount = (activities||[]).length;
   const tabActivity = () => `
-    <div style="margin-bottom:14px">
-      <button class="btn btn-sm btn-secondary" onclick="openLogActivityModal('lead','${escAttr(id)}')">+ Log actividad</button>
-    </div>
+    ${buildQuickLogHTML('lead', id)}
     ${buildTimelineHTML(activities||[])}`;
 
+  const lastAct = (activities||[])[0];
+  const lastActText = lastAct ? `Últ. actividad ${formatDate(lastAct.created_at)}` : (lead.email||'');
   openDetailV2({
     name,
-    sub: lead.company_name || (lead.email||''),
+    sub: [lead.company_name, lastActText].filter(Boolean).join(' · '),
     stage: LEAD_LABELS[lead.stage]||lead.stage||'—',
     stageBadges: sc !== null ? [{text: scoreBadgeLabel(sc)+' · '+sc, style:`background:${scoreColor(sc)}33;border-color:${scoreColor(sc)}66;color:#fff`}] : [],
     quickActions: [
       {label:'Editar', icon:iconSVG('edit'), onclick:`openEditLeadModal('${escAttr(id)}')`},
       {label:'Convertir', icon:iconSVG('convert'), onclick:`convertLead('${escAttr(id)}')`},
-      {label:'+ Actividad', icon:iconSVG('activity'), onclick:`openLogActivityModal('lead','${escAttr(id)}')`},
     ],
     tabs: [
       {label:'Overview', render: tabOverview},
-      {label:'Actividad', render: tabActivity},
+      {label:`Actividad${actCount?` (${actCount})`:''}`, render: tabActivity},
     ],
     actions: `
       <button class="btn btn-primary btn-sm" onclick="convertLead('${escAttr(id)}')">Convertir a contacto</button>
@@ -2198,7 +2221,7 @@ async function openContactDetail(id) {
     sb.from('contacts').select('*,companies(*)').eq('id',id).single(),
     sb.from('deals').select('*').eq('contact_id',id).is('deleted_at',null),
     getCustomFieldValues(id),
-    sb.from('activities').select('*').eq('record_id',id).order('created_at',{ascending:false}).limit(20)
+    sb.from('activities').select('*').eq('contact_id',id).order('created_at',{ascending:false}).limit(30)
   ]);
   if (!contact) return;
   const name = `${contact.first_name||''} ${contact.last_name||''}`.trim();
@@ -2233,10 +2256,9 @@ async function openContactDetail(id) {
       </div>
     </div>`;
 
+  const actCountC = (activities||[]).length;
   const tabActivity = () => `
-    <div style="margin-bottom:14px">
-      <button class="btn btn-sm btn-secondary" onclick="openLogActivityModal('contact','${escAttr(id)}')">+ Log actividad</button>
-    </div>
+    ${buildQuickLogHTML('contact', id)}
     ${buildTimelineHTML(activities||[])}`;
 
   openDetailV2({
@@ -2245,12 +2267,11 @@ async function openContactDetail(id) {
     stage: contact.status||'prospect',
     quickActions: [
       {label:'Editar', icon:iconSVG('edit'), onclick:`openEditContactModal('${escAttr(id)}')`},
-      {label:'+ Actividad', icon:iconSVG('activity'), onclick:`openLogActivityModal('contact','${escAttr(id)}')`},
       {label:'+ Deal', icon:iconSVG('deal'), onclick:`openNewDealModal('','${escAttr(id)}')`},
     ],
     tabs: [
       {label:'Overview', render: tabOverview},
-      {label:'Actividad', render: tabActivity},
+      {label:`Actividad${actCountC?` (${actCountC})`:''}`, render: tabActivity},
     ],
     actions: `
       <button class="btn btn-secondary btn-sm" onclick="openEditContactModal('${escAttr(id)}')">Editar</button>
@@ -2529,6 +2550,34 @@ async function deleteCompany(id) {
 }
 
 // ─── LOG ACTIVITY MODAL ────────────────────────────────────────────────────
+function selectQlType(btn, color) {
+  btn.closest('.quick-log-types').querySelectorAll('.quick-log-type').forEach(b=>{
+    b.classList.remove('selected');
+    b.style.background='';
+    b.style.borderColor='';
+  });
+  btn.classList.add('selected');
+  btn.style.background = color;
+  btn.style.borderColor = color;
+}
+
+async function submitQuickLog(objType, recordId) {
+  const note = document.getElementById('qlNote')?.value?.trim();
+  if (!note) { toast('Escribe algo primero','error'); return; }
+  const typeBtn = document.querySelector('.quick-log-type.selected');
+  const type = typeBtn?.dataset?.t || 'note';
+  const data = { type, body: note, user_id: currentUser.id };
+  if (objType==='lead') data.lead_id = recordId;
+  if (objType==='contact') data.contact_id = recordId;
+  if (objType==='deal') data.deal_id = recordId;
+  const { error } = await sb.from('activities').insert(data);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  toast('Actividad guardada','success');
+  if (objType==='lead') openLeadDetail(recordId);
+  else if (objType==='contact') openContactDetail(recordId);
+  else if (objType==='deal') openDealDetail(recordId);
+}
+
 function openLogActivityModal(relType, relId) {
   openModal('Registrar actividad',`
     <div class="form-row">
@@ -2565,6 +2614,8 @@ async function saveActivity(relType, relId) {
   closeModal(); toast('Actividad registrada','success');
   await updateTodayBadge();
   if (relType==='deal') openDealDetail(relId);
+  if (relType==='lead') openLeadDetail(relId);
+  if (relType==='contact') openContactDetail(relId);
 }
 
 // ─── TASK MODAL ────────────────────────────────────────────────────────────
