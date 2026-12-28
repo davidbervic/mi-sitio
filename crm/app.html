@@ -602,6 +602,7 @@ const TL_TYPE_META = {
   task:     {label:'Tarea',      color:'#d97706', bg:'#fffbeb'},
   meeting:  {label:'Reunión',    color:'#fa4aad', bg:'#fdf2f8'},
   web_visit:{label:'Visita web', color:'#0891b2', bg:'#ecfeff'},
+  linkedin: {label:'LinkedIn',   color:'#0a66c2', bg:'#eef4fb'},
 };
 function buildTimelineHTML(items) {
   if (!items.length) return `<div class="tl-empty">Sin actividad registrada. Usa "+ Log actividad" para agregar.</div>`;
@@ -622,7 +623,7 @@ function buildTimelineHTML(items) {
 }
 
 function buildQuickLogHTML(objType, recordId) {
-  const types = ['note','email','call','meeting','task'];
+  const types = ['note','email','call','linkedin','meeting','task'];
   return `<div class="quick-log">
     <div class="quick-log-types" id="qlTypes">
       ${types.map((t,i)=>{
