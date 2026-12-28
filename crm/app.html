@@ -984,6 +984,12 @@ let leadsStageFilter = '';
 let leadsSortCol = 'created_at';
 let leadsSortAsc = false;
 let leadsQuickFilter = '';
+let contactsSortCol = 'created_at';
+let contactsSortAsc = false;
+let contactsQuickFilter = '';
+let companiesSortCol = 'name';
+let companiesSortAsc = true;
+let companiesQuickFilter = '';
 let selectedLeads = new Set();
 let selectedContacts = new Set();
 let selectedCompanies = new Set();
@@ -1051,6 +1057,26 @@ function setLeadsSort(col) {
 function setLeadsQuickFilter(qf) {
   leadsQuickFilter = qf;
   renderLeads(document.querySelector('.search-input')?.value || '');
+}
+
+function setContactsSort(col) {
+  if (contactsSortCol === col) contactsSortAsc = !contactsSortAsc;
+  else { contactsSortCol = col; contactsSortAsc = true; }
+  renderContacts(document.querySelector('.search-input')?.value || '');
+}
+function setContactsQuickFilter(qf) {
+  contactsQuickFilter = qf;
+  renderContacts(document.querySelector('.search-input')?.value || '');
+}
+
+function setCompaniesSort(col) {
+  if (companiesSortCol === col) companiesSortAsc = !companiesSortAsc;
+  else { companiesSortCol = col; companiesSortAsc = true; }
+  renderCompanies(document.querySelector('.search-input')?.value || '');
+}
+function setCompaniesQuickFilter(qf) {
+  companiesQuickFilter = qf;
+  renderCompanies(document.querySelector('.search-input')?.value || '');
 }
 
 async function renderLeads(filter='') {
@@ -1575,23 +1601,79 @@ async function doImportLeads() {
 async function renderContacts(filter='') {
   const actions = document.getElementById('topbarActions');
   actions.innerHTML = `<button class="btn btn-primary" onclick="openNewContactModal()">+ Nuevo contacto</button>`;
-  const { data: contacts } = await sb.from('contacts').select('*,companies(name)').is('deleted_at',null).order('created_at',{ascending:false});
+
+  const SORTABLE_C = new Set(['first_name','last_name','email','source','created_at']);
+  let q = sb.from('contacts').select('*,companies(name)').is('deleted_at',null);
+  if (SORTABLE_C.has(contactsSortCol)) q = q.order(contactsSortCol, {ascending: contactsSortAsc});
+  else q = q.order('created_at', {ascending: false});
+  if (filter) q = q.or(`first_name.ilike.%${filter}%,last_name.ilike.%${filter}%,email.ilike.%${filter}%`);
+  let { data: contacts } = await q;
+
+  // Fetch tags
+  let tagsByContact = {};
+  if (contacts?.length) {
+    const { data: allRTags } = await sb.from('record_tags').select('record_id,tags(id,name,color)').eq('object_type','contact').in('record_id', contacts.map(c=>c.id));
+    (allRTags||[]).forEach(rt=>{ if(!tagsByContact[rt.record_id]) tagsByContact[rt.record_id]=[]; if(rt.tags) tagsByContact[rt.record_id].push(rt.tags); });
+  }
+
+  // Apply quick filters
+  let display = contacts || [];
+  if (contactsQuickFilter === 'mine') {
+    display = display.filter(c => c.owner_id === currentUser?.id);
+  } else if (contactsQuickFilter === 'this_week') {
+    const weekAgo = new Date(Date.now() - 7*86400000).toISOString();
+    display = display.filter(c => c.created_at >= weekAgo);
+  } else if (contactsQuickFilter === 'no_tag') {
+    display = display.filter(c => !(tagsByContact[c.id]||[]).length);
+  } else if (contactsQuickFilter === 'no_activity') {
+    if ((contacts||[]).length) {
+      const { data: actC } = await sb.from('activities').select('contact_id').not('contact_id','is',null).in('contact_id', (contacts||[]).map(c=>c.id));
+      const withAct = new Set((actC||[]).map(a=>a.contact_id));
+      display = display.filter(c => !withAct.has(c.id));
+    }
+  }
+
   selectedContacts.clear(); updateBulkBar('contacts');
 
-  let html = `<div class="filter-bar"><input class="search-input" type="search" placeholder="Buscar contactos…" value="${filter}"></div>
+  const sortArrow = col => {
+    if (contactsSortCol !== col) return '<span style="opacity:.3;font-size:10px">⇅</span>';
+    return contactsSortAsc ? '<span style="font-size:10px">↑</span>' : '<span style="font-size:10px">↓</span>';
+  };
+  const countLine = contactsQuickFilter || filter
+    ? `<div style="font-size:12px;color:var(--muted);padding-bottom:6px">${display.length} de ${(contacts||[]).length} contactos</div>`
+    : '';
+
+  let html = `<div class="filter-bar">
+    <div class="filter-bar-row">
+      <input class="search-input" type="search" placeholder="Buscar contactos…" oninput="renderContacts(this.value)" value="${filter}">
+    </div>
+    <div class="quick-filters">
+      <button class="qf-chip ${contactsQuickFilter===''?'active':''}" onclick="setContactsQuickFilter('')">Todos</button>
+      <button class="qf-chip ${contactsQuickFilter==='mine'?'active':''}" onclick="setContactsQuickFilter('mine')">Mis contactos</button>
+      <button class="qf-chip ${contactsQuickFilter==='no_activity'?'active':''}" onclick="setContactsQuickFilter('no_activity')">Sin actividad</button>
+      <button class="qf-chip ${contactsQuickFilter==='this_week'?'active':''}" onclick="setContactsQuickFilter('this_week')">Esta semana</button>
+      <button class="qf-chip ${contactsQuickFilter==='no_tag'?'active':''}" onclick="setContactsQuickFilter('no_tag')">Sin etiqueta</button>
+    </div>
+  </div>
+  ${countLine}
   <div class="table-wrap"><table>
     <thead><tr>
       <th style="width:36px"><input type="checkbox" id="selectAllContacts" onchange="selectAll('contacts',this.checked)"></th>
-      <th>Nombre</th><th>Email</th><th>Empresa</th><th>Fuente</th><th>Creado</th>
+      <th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="setContactsSort('first_name')">Nombre ${sortArrow('first_name')}</th>
+      <th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="setContactsSort('email')">Email ${sortArrow('email')}</th>
+      <th>Empresa</th>
+      <th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="setContactsSort('source')">Fuente ${sortArrow('source')}</th>
+      <th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="setContactsSort('created_at')">Creado ${sortArrow('created_at')}</th>
     </tr></thead>
     <tbody>`;
-  if (!contacts?.length) {
-    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin contactos</td></tr>`;
+  if (!display.length) {
+    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin contactos${contactsQuickFilter?' con este filtro':filter?' para "'+filter+'"':''}</td></tr>`;
   } else {
-    contacts.forEach(c=>{
+    display.forEach(c=>{
+      const tagDots = (tagsByContact[c.id]||[]).map(t=>`<span title="${t.name}" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${t.color};flex-shrink:0"></span>`).join('');
       html += `<tr onclick="openContactDetail('${c.id}')">
         <td onclick="event.stopPropagation()"><input type="checkbox" data-id="${c.id}" onchange="toggleSelect('contacts','${c.id}',this.checked)"></td>
-        <td><strong>${c.first_name||''} ${c.last_name||''}</strong></td>
+        <td><div style="display:flex;align-items:center;gap:6px"><strong>${c.first_name||''} ${c.last_name||''}</strong>${tagDots}</div></td>
         <td style="color:var(--blue)">${c.email||'—'}</td>
         <td>${c.companies?.name||'—'}</td>
         <td style="color:var(--muted)">${c.source||'—'}</td>
@@ -1604,23 +1686,62 @@ async function renderContacts(filter='') {
 }
 
 // ─── VIEW: COMPANIES ────────────────────────────────────────────────────────
-async function renderCompanies() {
+async function renderCompanies(filter='') {
   const actions = document.getElementById('topbarActions');
   actions.innerHTML = `<button class="btn btn-primary" onclick="openNewCompanyModal()">+ Nueva empresa</button>`;
-  const { data: companies } = await sb.from('companies').select('*').is('deleted_at',null).order('name');
+
+  const SORTABLE_CO = new Set(['name','industry','created_at']);
+  let q = sb.from('companies').select('*').is('deleted_at',null);
+  if (SORTABLE_CO.has(companiesSortCol)) q = q.order(companiesSortCol, {ascending: companiesSortAsc});
+  else q = q.order('name', {ascending: true});
+  if (filter) q = q.ilike('name', `%${filter}%`);
+  let { data: companies } = await q;
+
+  // Apply quick filters
+  let display = companies || [];
+  if (companiesQuickFilter === 'this_week') {
+    const weekAgo = new Date(Date.now() - 7*86400000).toISOString();
+    display = display.filter(c => c.created_at >= weekAgo);
+  } else if (companiesQuickFilter === 'no_website') {
+    display = display.filter(c => !c.website);
+  } else if (companiesQuickFilter === 'with_industry') {
+    display = display.filter(c => !!c.industry);
+  }
 
   selectedCompanies.clear(); updateBulkBar('companies');
 
-  let html = `<div class="table-wrap"><table>
+  const sortArrow = col => {
+    if (companiesSortCol !== col) return '<span style="opacity:.3;font-size:10px">⇅</span>';
+    return companiesSortAsc ? '<span style="font-size:10px">↑</span>' : '<span style="font-size:10px">↓</span>';
+  };
+  const countLine = companiesQuickFilter || filter
+    ? `<div style="font-size:12px;color:var(--muted);padding-bottom:6px">${display.length} de ${(companies||[]).length} empresas</div>`
+    : '';
+
+  let html = `<div class="filter-bar">
+    <div class="filter-bar-row">
+      <input class="search-input" type="search" placeholder="Buscar empresas…" oninput="renderCompanies(this.value)" value="${filter}">
+    </div>
+    <div class="quick-filters">
+      <button class="qf-chip ${companiesQuickFilter===''?'active':''}" onclick="setCompaniesQuickFilter('')">Todas</button>
+      <button class="qf-chip ${companiesQuickFilter==='this_week'?'active':''}" onclick="setCompaniesQuickFilter('this_week')">Esta semana</button>
+      <button class="qf-chip ${companiesQuickFilter==='no_website'?'active':''}" onclick="setCompaniesQuickFilter('no_website')">Sin website</button>
+      <button class="qf-chip ${companiesQuickFilter==='with_industry'?'active':''}" onclick="setCompaniesQuickFilter('with_industry')">Con industria</button>
+    </div>
+  </div>
+  ${countLine}
+  <div class="table-wrap"><table>
     <thead><tr>
       <th style="width:36px"><input type="checkbox" id="selectAllCompanies" onchange="selectAll('companies',this.checked)"></th>
-      <th>Empresa</th><th>Industria</th><th>Tamaño</th><th>Website</th><th>País</th>
+      <th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="setCompaniesSort('name')">Empresa ${sortArrow('name')}</th>
+      <th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="setCompaniesSort('industry')">Industria ${sortArrow('industry')}</th>
+      <th>Tamaño</th><th>Website</th><th>País</th>
     </tr></thead>
     <tbody>`;
-  if (!companies?.length) {
-    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin empresas</td></tr>`;
+  if (!display.length) {
+    html += `<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:40px">Sin empresas${companiesQuickFilter?' con este filtro':filter?' para "'+filter+'"':''}</td></tr>`;
   } else {
-    companies.forEach(c=>{
+    display.forEach(c=>{
       html += `<tr onclick="openCompanyDetail('${c.id}')" style="cursor:pointer">
         <td onclick="event.stopPropagation()"><input type="checkbox" data-id="${c.id}" onchange="toggleSelect('companies','${c.id}',this.checked)"></td>
         <td><strong>${c.name}</strong></td>
