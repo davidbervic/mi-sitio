@@ -350,7 +350,12 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
 .stage-btn.active{background:var(--blue);color:#fff;border-color:var(--blue)}
 
 /* SEARCH / FILTER BAR */
-.filter-bar{display:flex;gap:10px;margin-bottom:20px;align-items:center;flex-wrap:wrap}
+.filter-bar{display:flex;flex-direction:column;gap:0;margin-bottom:20px}
+.filter-bar-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.quick-filters{display:flex;gap:6px;flex-wrap:wrap;padding:8px 0 0}
+.qf-chip{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:4px 12px;font:700 11px/1 var(--font-display);cursor:pointer;color:var(--navy);transition:all .12s;white-space:nowrap}
+.qf-chip:hover{background:var(--surface)}
+.qf-chip.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .search-input{padding:9px 13px;border:var(--stroke) solid var(--ink);border-radius:var(--radius);font:14px 'Archivo',sans-serif;background:#fff;color:var(--navy);flex:1;min-width:180px;max-width:280px}
 .search-input:focus{outline:none;box-shadow:var(--shadow-sm)}
 .filter-select{padding:9px 13px;border:var(--stroke) solid var(--ink);border-radius:var(--radius);font:13px 'Archivo',sans-serif;background:#fff;color:var(--navy);cursor:pointer}
@@ -976,6 +981,9 @@ async function renderPipeline() {
 // ─── VIEW: LEADS ───────────────────────────────────────────────────────────
 let leadsView = 'list'; // 'list' | 'kanban'
 let leadsStageFilter = '';
+let leadsSortCol = 'created_at';
+let leadsSortAsc = false;
+let leadsQuickFilter = '';
 let selectedLeads = new Set();
 let selectedContacts = new Set();
 let selectedCompanies = new Set();
@@ -1034,6 +1042,17 @@ function renderLeadsByStage(stage) {
   renderLeads();
 }
 
+function setLeadsSort(col) {
+  if (leadsSortCol === col) leadsSortAsc = !leadsSortAsc;
+  else { leadsSortCol = col; leadsSortAsc = false; }
+  renderLeads(document.querySelector('.search-input')?.value || '');
+}
+
+function setLeadsQuickFilter(qf) {
+  leadsQuickFilter = qf;
+  renderLeads(document.querySelector('.search-input')?.value || '');
+}
+
 async function renderLeads(filter='') {
   const actions = document.getElementById('topbarActions');
   actions.innerHTML = `
@@ -1044,10 +1063,20 @@ async function renderLeads(filter='') {
       <button class="btn btn-primary" onclick="openNewLeadModal()">+ Nuevo lead</button>
     </div>`;
 
-  let q = sb.from('leads').select('*').is('deleted_at',null).is('converted_at',null).order('created_at',{ascending:false});
+  const clientSideSort = leadsSortCol === 'score' || leadsSortCol.startsWith('cf:');
+  let q = sb.from('leads').select('*').is('deleted_at',null).is('converted_at',null);
+  if (!clientSideSort) q = q.order(leadsSortCol, {ascending: leadsSortAsc});
+  else q = q.order('created_at', {ascending: false});
   if(filter) q = q.ilike('first_name','%'+filter+'%');
   if(leadsStageFilter) q = q.eq('stage', leadsStageFilter);
-  const { data: leads } = await q;
+  let { data: leads } = await q;
+  if (clientSideSort && leads) {
+    leads = leads.sort((a,b) => {
+      const va = leadsSortCol==='score' ? calcScore(a,'leads') : 0;
+      const vb = leadsSortCol==='score' ? calcScore(b,'leads') : 0;
+      return leadsSortAsc ? va-vb : vb-va;
+    });
+  }
 
   if (leadsView === 'kanban') {
     renderLeadsKanban(leads||[]);
@@ -1106,31 +1135,71 @@ async function renderLeads(filter='') {
     return {key, label:base.label, render:renders[key]||(l=>l[key]||'—')};
   }).filter(Boolean);
 
+  // Apply quick filters client-side
+  let displayLeads = leads || [];
+  if (leadsQuickFilter === 'mine') {
+    displayLeads = displayLeads.filter(l => l.owner_id === currentUser?.id);
+  } else if (leadsQuickFilter === 'high_score') {
+    displayLeads = displayLeads.filter(l => calcScore(l,'leads') >= 60);
+  } else if (leadsQuickFilter === 'this_week') {
+    const weekAgo = new Date(Date.now() - 7*86400000).toISOString();
+    displayLeads = displayLeads.filter(l => l.created_at >= weekAgo);
+  } else if (leadsQuickFilter === 'no_tag') {
+    displayLeads = displayLeads.filter(l => !(tagsByLead[l.id]||[]).length);
+  } else if (leadsQuickFilter === 'no_activity') {
+    if ((leads||[]).length) {
+      const { data: actLeads } = await sb.from('activities').select('lead_id').not('lead_id','is',null).in('lead_id', (leads||[]).map(l=>l.id));
+      const withActivity = new Set((actLeads||[]).map(a=>a.lead_id));
+      displayLeads = displayLeads.filter(l => !withActivity.has(l.id));
+    }
+  }
+
   const colCount = colDefs.length + 1;
+  const SORTABLE = new Set(['first_name','last_name','company_name','email','source','stage','created_at','score']);
+  const sortArrow = col => {
+    if (leadsSortCol !== col) return '<span style="opacity:.3;font-size:10px">⇅</span>';
+    return leadsSortAsc ? '<span style="font-size:10px">↑</span>' : '<span style="font-size:10px">↓</span>';
+  };
+  const countLine = leadsQuickFilter
+    ? `<div style="font-size:12px;color:var(--muted);padding-bottom:6px">${displayLeads.length} de ${(leads||[]).length} leads</div>`
+    : '';
 
   let html = `<div class="filter-bar" style="position:relative">
-    <input class="search-input" type="search" placeholder="Buscar leads…" oninput="renderLeads(this.value)" value="${filter}">
-    <select class="filter-select" onchange="renderLeadsByStage(this.value)">
-      <option value="">Todos los stages</option>
-      ${LEAD_STAGES.map(s=>`<option value="${s}" ${leadsStageFilter===s?'selected':''}>${LEAD_LABELS[s]}</option>`).join('')}
-    </select>
-    <div class="col-picker-wrap">
-      <button class="btn btn-secondary btn-sm" onclick="toggleColPicker()">⚙ Columnas</button>
-      <div class="col-picker-drop hidden" id="colPickerDrop">${buildColPicker()}</div>
+    <div class="filter-bar-row">
+      <input class="search-input" type="search" placeholder="Buscar leads…" oninput="renderLeads(this.value)" value="${filter}">
+      <select class="filter-select" onchange="renderLeadsByStage(this.value)">
+        <option value="">Todos los stages</option>
+        ${LEAD_STAGES.map(s=>`<option value="${s}" ${leadsStageFilter===s?'selected':''}>${LEAD_LABELS[s]}</option>`).join('')}
+      </select>
+      <div class="col-picker-wrap">
+        <button class="btn btn-secondary btn-sm" onclick="toggleColPicker()">⚙ Columnas</button>
+        <div class="col-picker-drop hidden" id="colPickerDrop">${buildColPicker()}</div>
+      </div>
+    </div>
+    <div class="quick-filters">
+      <button class="qf-chip ${leadsQuickFilter===''?'active':''}" onclick="setLeadsQuickFilter('')">Todos</button>
+      <button class="qf-chip ${leadsQuickFilter==='mine'?'active':''}" onclick="setLeadsQuickFilter('mine')">Mis leads</button>
+      <button class="qf-chip ${leadsQuickFilter==='high_score'?'active':''}" onclick="setLeadsQuickFilter('high_score')">Score alto</button>
+      <button class="qf-chip ${leadsQuickFilter==='no_activity'?'active':''}" onclick="setLeadsQuickFilter('no_activity')">Sin actividad</button>
+      <button class="qf-chip ${leadsQuickFilter==='this_week'?'active':''}" onclick="setLeadsQuickFilter('this_week')">Esta semana</button>
+      <button class="qf-chip ${leadsQuickFilter==='no_tag'?'active':''}" onclick="setLeadsQuickFilter('no_tag')">Sin etiqueta</button>
     </div>
   </div>
+  ${countLine}
   <div class="table-wrap">
     <table>
       <thead><tr>
         <th style="width:36px"><input type="checkbox" id="selectAllLeads" onchange="selectAll('leads',this.checked)"></th>
-        ${colDefs.map(c=>`<th>${c.label}</th>`).join('')}
+        ${colDefs.map(c=>SORTABLE.has(c.key)
+          ? `<th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="setLeadsSort('${c.key}')">${c.label} ${sortArrow(c.key)}</th>`
+          : `<th>${c.label}</th>`).join('')}
       </tr></thead>
       <tbody>`;
 
-  if (!leads?.length) {
-    html += `<tr><td colspan="${colCount}" style="text-align:center;color:var(--muted);padding:40px">Sin leads${filter?' para "'+filter+'"':''}</td></tr>`;
+  if (!displayLeads.length) {
+    html += `<tr><td colspan="${colCount}" style="text-align:center;color:var(--muted);padding:40px">Sin leads${leadsQuickFilter?' con este filtro':filter?' para "'+filter+'"':''}</td></tr>`;
   } else {
-    leads.forEach(l=>{
+    displayLeads.forEach(l=>{
       html += `<tr onclick="openLeadDetail('${l.id}')">
         <td onclick="event.stopPropagation()"><input type="checkbox" data-id="${l.id}" onchange="toggleSelect('leads','${l.id}',this.checked)"></td>
         ${colDefs.map(c=>`<td>${c.render(l)}</td>`).join('')}
