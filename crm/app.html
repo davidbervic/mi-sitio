@@ -1303,11 +1303,74 @@ async function renderReports() {
 
 // ─── VIEW: SETTINGS ────────────────────────────────────────────────────────
 async function renderSettings() {
-  await loadCustomFields();
+  // Load ALL data before touching the DOM — eliminates async race conditions
+  const [, , { data: allStages }, { data: srLeads }] = await Promise.all([
+    loadCustomFields(),
+    loadPipelineStages(),
+    sb.from('pipeline_stages').select('*').order('type').order('sort_order'),
+    sb.from('scoring_rules').select('*').eq('object_type','leads').order('sort_order')
+  ]);
+
   const objTypes = [
     {key:'leads',label:'Leads'},{key:'contacts',label:'Contactos'},
     {key:'companies',label:'Empresas'},{key:'deals',label:'Deals'}
   ];
+
+  function stageRows(ptype) {
+    const rows = (allStages||[]).filter(s=>s.type===ptype);
+    if (!rows.length) return `<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages. Haz click en "+ Nuevo stage" para agregar.</div>`;
+    return rows.map((s,i)=>`
+      <div class="cf-field-row">
+        <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0">
+          <div style="display:flex;flex-direction:column;gap:1px">
+            <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',-1)" ${i===0?'disabled':''}>▲</button>
+            <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',1)" ${i===rows.length-1?'disabled':''}>▼</button>
+          </div>
+          <div>
+            <div class="cf-field-name">${s.label}</div>
+            <div class="cf-field-meta">${s.value}${ptype==='deal'?` · ${s.probability||0}%`:''}${s.is_terminal_win?' · <span style="color:var(--success)">Won</span>':''}${s.is_terminal_loss?' · <span style="color:var(--error)">Lost</span>':''}</div>
+          </div>
+        </div>
+        <div class="cf-field-actions">
+          <button class="btn btn-sm btn-secondary" onclick="openEditStageModal('${s.id}','${s.type}','${escAttr(s.label)}',${s.is_terminal_win},${s.is_terminal_loss},${s.probability||0})">Editar</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteStage('${s.id}','${s.type}')">Eliminar</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function srRows(rules) {
+    if (!(rules||[]).length) return '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin reglas de scoring. Haz click en "+ Nueva regla" para agregar.</div>';
+    const opLabel = Object.fromEntries(SR_OPERATORS.map(o=>[o.value,o.label]));
+    return rules.map(r=>`
+      <div class="cf-field-row">
+        <div>
+          <div class="cf-field-name">${r.label||r.field} <span style="font-weight:400;color:var(--muted)">+${r.points}pts</span>${!r.active?' <span style="font-size:10px;color:var(--muted)">(inactiva)</span>':''}</div>
+          <div class="cf-field-meta">${r.field} ${opLabel[r.operator]||r.operator}${r.value?' "'+r.value+'"':''}</div>
+        </div>
+        <div class="cf-actions">
+          <button class="btn btn-sm btn-secondary" onclick="openScoringRuleModal('leads',${JSON.stringify(r).replace(/"/g,'&quot;')})">Editar</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteScoringRule('${r.id}','leads')">×</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function cfRows(objType) {
+    const fields = customFieldsCache[objType]||[];
+    const typeLabels = {text:'Texto',number:'Número',date:'Fecha',select:'Selección',boolean:'Sí/No',email:'Email',phone:'Teléfono',url:'URL'};
+    if (!fields.length) return '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin campos personalizados. Haz click en "+ Nuevo campo" para agregar.</div>';
+    return fields.map(f=>`
+      <div class="cf-field-row">
+        <div>
+          <div class="cf-field-name">${f.field_label}${f.required?' <span style="color:var(--danger)">*</span>':''}</div>
+          <div class="cf-field-meta">${typeLabels[f.field_type]||f.field_type}${f.options?.length?' · '+f.options.join(', '):''}</div>
+        </div>
+        <div class="cf-actions">
+          <button class="btn btn-sm btn-secondary" onclick="openEditFieldModal('${f.id}')">Editar</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteField('${f.id}','${objType}')">×</button>
+        </div>
+      </div>`).join('');
+  }
+
   document.getElementById('content').innerHTML = `
     <div class="settings-section">
       <div class="settings-section-head">Mi cuenta</div>
@@ -1324,7 +1387,7 @@ async function renderSettings() {
         <div class="cf-tab active" data-ptype="deal" onclick="switchPsTab('deal',this)">Deals</div>
         <div class="cf-tab" data-ptype="lead" onclick="switchPsTab('lead',this)">Leads</div>
       </div>
-      <div id="psStageList"></div>
+      <div id="psStageList">${stageRows('deal')}</div>
       <div style="padding:12px 20px">
         <button class="btn btn-primary btn-sm" onclick="openAddStageModal(document.querySelector('.cf-tab.active[data-ptype]').dataset.ptype)">+ Nuevo stage</button>
       </div>
@@ -1337,7 +1400,7 @@ async function renderSettings() {
       <div class="cf-tabs" id="cfTabs">
         ${objTypes.map((o,i)=>`<div class="cf-tab${i===0?' active':''}" data-obj="${o.key}" onclick="switchCfTab('${o.key}',this)">${o.label}</div>`).join('')}
       </div>
-      <div id="cfFieldList"></div>
+      <div id="cfFieldList">${cfRows('leads')}</div>
     </div>
     <div class="settings-section">
       <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:var(--stroke) solid var(--ink)">
@@ -1348,7 +1411,7 @@ async function renderSettings() {
         <div class="cf-tab sr-tab active" data-obj="leads" onclick="switchSrTab('leads',this)">Leads</div>
         <div class="cf-tab sr-tab" data-obj="deals" onclick="switchSrTab('deals',this)">Deals</div>
       </div>
-      <div id="srRuleList"></div>
+      <div id="srRuleList">${srRows(srLeads)}</div>
     </div>
     <div class="settings-section">
       <div class="settings-section-head">Integración n8n</div>
@@ -1356,11 +1419,9 @@ async function renderSettings() {
         <div class="settings-row-info"><div class="settings-row-title">Webhook URL para leads</div><div class="settings-row-sub">Configura en Supabase > Database > Webhooks → apunta a tu n8n</div></div>
       </div>
     </div>`;
+
   document.getElementById('cfAddBtn').onclick = () => openNewFieldModal(document.querySelector('#cfTabs .cf-tab.active')?.dataset.obj||'leads');
-  renderCfFieldList('leads');
   document.getElementById('srAddBtn').onclick = () => openScoringRuleModal(document.querySelector('.sr-tab.active').dataset.obj);
-  loadAllScoringRules('leads');
-  renderPsStageList('deal');
 }
 
 // ─── PIPELINE STAGES ───────────────────────────────────────────────────────
@@ -1385,28 +1446,23 @@ function switchPsTab(ptype, el) {
 async function renderPsStageList(ptype) {
   const list = document.getElementById('psStageList');
   if (!list) return;
-  const { data: stages, error: psErr } = await sb.from('pipeline_stages').select('*').order('sort_order');
-  console.log('[renderPsStageList] ptype=', ptype, 'raw data=', stages, 'error=', psErr);
-  if (psErr) {
-    list.innerHTML = `<div style="padding:24px;color:var(--error);font-size:13px">Error: ${psErr.message}</div>`;
+  // Always fetch fresh from DB (called after save/edit/delete)
+  await loadPipelineStages();
+  const rows = pipelineStagesCache.filter(s=>s.type===ptype);
+  if (!rows.length) {
+    list.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages. Haz click en "+ Nuevo stage" para agregar.</div>`;
     return;
   }
-  const filtered = (stages||[]).filter(s=>s.type===ptype);
-  if (!filtered.length) {
-    const allTypes = [...new Set((stages||[]).map(s=>s.type))];
-    list.innerHTML = `<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin stages (total en DB: ${(stages||[]).length}, tipos: ${allTypes.join(',')||'ninguno'}). Haz click en "+ Nuevo stage" para agregar.</div>`;
-    return;
-  }
-  list.innerHTML = filtered.map((s,i)=>`
+  list.innerHTML = rows.map((s,i)=>`
     <div class="cf-field-row">
       <div style="display:flex;align-items:center;gap:8px;flex:1;min-width:0">
         <div style="display:flex;flex-direction:column;gap:1px">
           <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',-1)" ${i===0?'disabled':''}>▲</button>
-          <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',1)" ${i===filtered.length-1?'disabled':''}>▼</button>
+          <button class="btn btn-sm btn-secondary" style="padding:1px 6px;font-size:11px;line-height:1" onclick="moveStage('${s.id}','${ptype}',1)" ${i===rows.length-1?'disabled':''}>▼</button>
         </div>
         <div>
           <div class="cf-field-name">${s.label}</div>
-          <div class="cf-field-meta">${s.value}${s.type==='deal'?` · ${s.probability||0}%`:''}${s.is_terminal_win?' · <span style="color:var(--success)">Won</span>':''}${s.is_terminal_loss?' · <span style="color:var(--error)">Lost</span>':''}</div>
+          <div class="cf-field-meta">${s.value}${ptype==='deal'?` · ${s.probability||0}%`:''}${s.is_terminal_win?' · <span style="color:var(--success)">Won</span>':''}${s.is_terminal_loss?' · <span style="color:var(--error)">Lost</span>':''}</div>
         </div>
       </div>
       <div class="cf-field-actions">
@@ -1451,8 +1507,7 @@ async function saveNewStage(ptype) {
   if (error) { toast('Error: '+(error.message||''),'error'); return; }
   closeModal();
   toast('Stage creado','success');
-  await loadPipelineStages();
-  renderPsStageList(ptype);
+  await renderPsStageList(ptype);
 }
 
 function openEditStageModal(id, ptype, label, isWin, isLost, prob) {
@@ -1485,8 +1540,7 @@ async function saveEditStage(id, ptype) {
   if (error) { toast('Error','error'); return; }
   closeModal();
   toast('Stage actualizado','success');
-  await loadPipelineStages();
-  renderPsStageList(ptype);
+  await renderPsStageList(ptype);
 }
 
 async function moveStage(id, ptype, direction) {
@@ -1500,8 +1554,7 @@ async function moveStage(id, ptype, direction) {
     sb.from('pipeline_stages').update({sort_order: b.sort_order}).eq('id', a.id),
     sb.from('pipeline_stages').update({sort_order: a.sort_order}).eq('id', b.id)
   ]);
-  await loadPipelineStages();
-  renderPsStageList(ptype);
+  await renderPsStageList(ptype);
 }
 
 async function deleteStage(id, ptype) {
@@ -1509,8 +1562,7 @@ async function deleteStage(id, ptype) {
   const { error } = await sb.from('pipeline_stages').delete().eq('id',id);
   if (error) { toast('Error','error'); return; }
   toast('Stage eliminado','success');
-  await loadPipelineStages();
-  renderPsStageList(ptype);
+  await renderPsStageList(ptype);
 }
 
 // ─── SCORING RULES ─────────────────────────────────────────────────────────
