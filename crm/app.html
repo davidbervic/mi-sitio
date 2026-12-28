@@ -319,6 +319,20 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
 .quick-log-textarea{width:100%;border:1.5px solid rgba(0,0,0,.12);border-radius:6px;padding:8px 10px;font:13px/1.5 'Archivo',sans-serif;color:var(--navy);resize:none;min-height:72px;box-sizing:border-box;outline:none;background:var(--surface)}
 .quick-log-textarea:focus{border-color:var(--blue);background:#fff}
 .quick-log-footer{display:flex;justify-content:flex-end;margin-top:8px}
+.quick-log-schedule{display:flex;align-items:center;gap:10px;padding:8px 0}
+.quick-log-sched-label{font-size:12px;color:var(--muted);white-space:nowrap;flex-shrink:0}
+/* TAGS */
+.tags-block{margin-top:4px}
+.tags-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px 3px 10px;border-radius:999px;border:1.5px solid;font-size:12px;font-weight:600;line-height:1.3}
+.tag-pill-remove{background:none;border:none;cursor:pointer;font-size:14px;line-height:1;opacity:.7;padding:0 2px;color:inherit}
+.tag-pill-remove:hover{opacity:1}
+.tag-picker-drop{position:absolute;top:calc(100% + 4px);left:0;background:#fff;border:2px solid #000;border-radius:8px;box-shadow:4px 4px 0 #000;min-width:160px;z-index:200;overflow:hidden}
+.tag-picker-item{padding:8px 14px;font-size:13px;cursor:pointer;display:flex;align-items:center;white-space:nowrap}
+.tag-picker-item:hover{background:var(--surface)}
+.color-swatch{width:24px;height:24px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:all .15s}
+.color-swatch.selected{border-color:#000;box-shadow:0 0 0 2px #fff,0 0 0 4px #000}
+.color-swatch:hover{transform:scale(1.15)}
 
 /* STAGE SELECTOR — progress track */
 .stage-track{display:flex;gap:0;margin-bottom:20px;overflow-x:auto}
@@ -514,6 +528,15 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
 const SB_URL = 'https://nmtedxypnjmztnenmouy.supabase.co';
 const SB_KEY = 'sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP';
 const sb = supabase.createClient(SB_URL, SB_KEY);
+// Tags tables (run once in Supabase SQL editor):
+// create table if not exists tags (id uuid primary key default gen_random_uuid(), name text not null, color text not null default '#0474fc', created_at timestamptz default now());
+// alter table tags enable row level security;
+// create policy "auth_all_tags" on tags for all using (auth.role()='authenticated');
+// create policy "anon_select_tags" on tags for select using (true);
+// create table if not exists record_tags (id uuid primary key default gen_random_uuid(), tag_id uuid references tags(id) on delete cascade, record_id uuid not null, object_type text not null, created_at timestamptz default now(), unique(tag_id, record_id));
+// alter table record_tags enable row level security;
+// create policy "auth_all_record_tags" on record_tags for all using (auth.role()='authenticated');
+// create policy "anon_select_record_tags" on record_tags for select using (true);
 
 let DEAL_STAGES = ['contacted','discovery','proposal','negotiation','closed_won','closed_lost'];
 let STAGE_LABELS = {contacted:'Contactado',discovery:'Discovery',proposal:'Propuesta',negotiation:'Negociación',closed_won:'Cerrado Won',closed_lost:'Cerrado Lost'};
@@ -530,6 +553,7 @@ let currentView = 'today';
 let currentUser = null;
 let customFieldsCache = {};
 let scoringRulesCache = { leads: [], deals: [] };
+let tagsCache = [];
 
 // ─── INIT ──────────────────────────────────────────────────────────────────
 async function init() {
@@ -675,6 +699,10 @@ function buildQuickLogHTML(objType, recordId) {
       }).join('')}
     </div>
     <textarea class="quick-log-textarea" id="qlNote" placeholder="Escribe una nota, resultado de llamada, email…"></textarea>
+    <div class="quick-log-schedule">
+      <label class="quick-log-sched-label">Programar para</label>
+      <input type="datetime-local" class="form-input" id="qlDue" style="font-size:12px;padding:6px 10px">
+    </div>
     <div class="quick-log-footer">
       <button class="btn btn-primary btn-sm" onclick="submitQuickLog('${objType}','${escAttr(recordId)}')">Guardar</button>
     </div>
@@ -1048,6 +1076,13 @@ async function renderLeads(filter='') {
     });
   }
 
+  // Fetch tags for all leads in one query
+  let tagsByLead = {};
+  if (leads?.length) {
+    const { data: allRecordTags } = await sb.from('record_tags').select('record_id,tags(id,name,color)').eq('object_type','lead').in('record_id', leads.map(l=>l.id));
+    (allRecordTags||[]).forEach(rt=>{ if(!tagsByLead[rt.record_id]) tagsByLead[rt.record_id]=[]; if(rt.tags) tagsByLead[rt.record_id].push(rt.tags); });
+  }
+
   // Build column definitions for active keys
   const colDefs = activeCols.map(key=>{
     if (key.startsWith('cf:')) {
@@ -1058,7 +1093,7 @@ async function renderLeads(filter='') {
     const base = LEADS_BASE_COLS.find(c=>c.key===key);
     if (!base) return null;
     const renders = {
-      first_name: l=>`<strong>${l.first_name||''} ${l.last_name||''}</strong>`,
+      first_name: l=>`<div style="display:flex;align-items:center;gap:6px"><strong>${l.first_name||''} ${l.last_name||''}</strong>${(tagsByLead[l.id]||[]).map(t=>`<span title="${t.name}" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${t.color};flex-shrink:0"></span>`).join('')}</div>`,
       last_name:  l=>l.last_name||'—',
       company_name: l=>l.company_name||'—',
       email:      l=>`<span style="color:var(--blue)">${l.email||'—'}</span>`,
@@ -1531,6 +1566,7 @@ async function renderSettings() {
   // Load ALL data before touching the DOM — eliminates async race conditions
   await loadCustomFields();
   await loadPipelineStages();
+  await loadTags();
   const [{ data: allStages }, { data: srLeads }] = await Promise.all([
     sb.from('pipeline_stages').select('*').order('type').order('sort_order'),
     sb.from('scoring_rules').select('*').eq('object_type','leads').order('sort_order')
@@ -1575,6 +1611,21 @@ async function renderSettings() {
         <div class="cf-actions">
           <button class="btn btn-sm btn-secondary" onclick="openScoringRuleModal('leads',${JSON.stringify(r).replace(/"/g,'&quot;')})">Editar</button>
           <button class="btn btn-sm btn-danger" onclick="deleteScoringRule('${r.id}','leads')">×</button>
+        </div>
+      </div>`).join('');
+  }
+
+  function tagRows() {
+    if (!tagsCache.length) return '<div style="padding:24px;text-align:center;color:var(--muted);font-size:13px">Sin etiquetas. Crea la primera con "+ Nueva etiqueta".</div>';
+    return tagsCache.map(t=>`
+      <div class="cf-field-row">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${t.color};border:2px solid #000;flex-shrink:0"></span>
+          <div class="cf-field-name">${t.name}</div>
+        </div>
+        <div class="cf-actions">
+          <button class="btn btn-sm btn-secondary" onclick="openEditTagModal('${t.id}','${escAttr(t.name)}','${t.color}')">Editar</button>
+          <button class="btn btn-sm btn-danger" onclick="deleteTag('${t.id}')">×</button>
         </div>
       </div>`).join('');
   }
@@ -1639,6 +1690,13 @@ async function renderSettings() {
       <div id="srRuleList">${srRows(srLeads)}</div>
     </div>
     <div class="settings-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:var(--stroke) solid var(--ink)">
+        <div class="settings-section-head" style="padding:0;border:none">Etiquetas</div>
+        <button class="btn btn-primary btn-sm" id="tagAddBtn">+ Nueva etiqueta</button>
+      </div>
+      <div id="tagList">${tagRows()}</div>
+    </div>
+    <div class="settings-section">
       <div class="settings-section-head">Integración n8n</div>
       <div class="settings-row">
         <div class="settings-row-info"><div class="settings-row-title">Webhook URL para leads</div><div class="settings-row-sub">Configura en Supabase > Database > Webhooks → apunta a tu n8n</div></div>
@@ -1647,6 +1705,7 @@ async function renderSettings() {
 
   document.getElementById('cfAddBtn').onclick = () => openNewFieldModal(document.querySelector('#cfTabs .cf-tab.active')?.dataset.obj||'leads');
   document.getElementById('srAddBtn').onclick = () => openScoringRuleModal(document.querySelector('.sr-tab.active').dataset.obj);
+  document.getElementById('tagAddBtn').onclick = () => openNewTagModal();
   } catch(e) {
     document.getElementById('content').innerHTML = `<div style="padding:40px;color:red;font-size:13px">Error en Ajustes: ${e.message}</div>`;
     console.error('[renderSettings]', e);
@@ -2200,10 +2259,11 @@ function buildScoreBlock(record, objType) {
 }
 
 async function openLeadDetail(id) {
-  const [{ data: lead }, cfValues, { data: activities }] = await Promise.all([
+  const [{ data: lead }, cfValues, { data: activities }, recordTags] = await Promise.all([
     sb.from('leads').select('*').eq('id',id).single(),
     getCustomFieldValues(id),
-    sb.from('activities').select('*').eq('lead_id',id).order('created_at',{ascending:false}).limit(30)
+    sb.from('activities').select('*').eq('lead_id',id).order('created_at',{ascending:false}).limit(30),
+    getRecordTags(id)
   ]);
   if (!lead) return;
   const name = `${lead.first_name||''} ${lead.last_name||''}`.trim();
@@ -2220,6 +2280,8 @@ async function openLeadDetail(id) {
         <div class="detail-section-title">Lead Score</div>
         ${buildScoreBlock(lead,'leads')}
         ${lead.notes?`<div class="detail-section-title" style="margin-top:20px">Notas</div><div style="font-size:13px;line-height:1.65;color:var(--navy);background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:var(--radius);padding:12px">${lead.notes}</div>`:''}
+        <div class="detail-section-title" style="margin-top:16px">Etiquetas</div>
+        ${buildTagsBlockHTML(recordTags, id, 'lead')}
       </div>
       <div class="detail-col-side">
         <div class="detail-section-title">Contacto</div>
@@ -2261,11 +2323,12 @@ async function openLeadDetail(id) {
 
 // ─── CONTACT DETAIL ────────────────────────────────────────────────────────
 async function openContactDetail(id) {
-  const [{ data: contact }, { data: deals }, cfValues, { data: activities }] = await Promise.all([
+  const [{ data: contact }, { data: deals }, cfValues, { data: activities }, recordTags] = await Promise.all([
     sb.from('contacts').select('*,companies(*)').eq('id',id).single(),
     sb.from('deals').select('*').eq('contact_id',id).is('deleted_at',null),
     getCustomFieldValues(id),
-    sb.from('activities').select('*').eq('contact_id',id).order('created_at',{ascending:false}).limit(30)
+    sb.from('activities').select('*').eq('contact_id',id).order('created_at',{ascending:false}).limit(30),
+    getRecordTags(id)
   ]);
   if (!contact) return;
   const name = `${contact.first_name||''} ${contact.last_name||''}`.trim();
@@ -2297,6 +2360,8 @@ async function openContactDetail(id) {
         <div class="detail-field"><span class="detail-field-label">Fuente</span><span class="detail-field-val">${contact.source||'—'}</span></div>
         <div class="detail-field"><span class="detail-field-label">Creado</span><span class="detail-field-val">${formatDate(contact.created_at)}</span></div>
         ${customFieldsDetailHTML('contacts', cfValues)}
+        <div class="detail-section-title" style="margin-top:16px">Etiquetas</div>
+        ${buildTagsBlockHTML(recordTags, id, 'contact')}
       </div>
     </div>`;
 
@@ -2593,6 +2658,132 @@ async function deleteCompany(id) {
   closeDetail(); toast('Empresa eliminada'); renderCompanies();
 }
 
+// ─── TAGS ─────────────────────────────────────────────────────────────────
+async function loadTags() {
+  const { data } = await sb.from('tags').select('*').order('name');
+  tagsCache = data || [];
+  return tagsCache;
+}
+
+async function getRecordTags(recordId) {
+  const { data } = await sb.from('record_tags').select('tag_id,tags(id,name,color)').eq('record_id', recordId);
+  return (data||[]).map(rt=>rt.tags).filter(Boolean);
+}
+
+function buildTagsBlockHTML(recordTags, recordId, objType) {
+  const assigned = recordTags.map(t=>t.id);
+  const pills = recordTags.map(t=>`
+    <span class="tag-pill" style="background:${t.color}22;border-color:${t.color};color:${t.color}">
+      ${t.name}
+      <button class="tag-pill-remove" onclick="removeTag('${t.id}','${recordId}','${objType}',this)" title="Quitar">×</button>
+    </span>`).join('');
+  const available = tagsCache.filter(t=>!assigned.includes(t.id));
+  const addBtn = `<div class="tag-add-wrap" style="position:relative;display:inline-block"><button class="btn btn-sm btn-secondary" onclick="toggleTagPicker('${recordId}','${objType}',this)">+ Etiqueta</button></div>`;
+  return `<div class="tags-block"><div class="tags-pills">${pills}${addBtn}</div></div>`;
+}
+
+async function removeTag(tagId, recordId, objType, btn) {
+  const { error } = await sb.from('record_tags').delete().eq('tag_id', tagId).eq('record_id', recordId);
+  if (error) { toast('Error','error'); return; }
+  btn.closest('.tag-pill').remove();
+  toast('Etiqueta quitada','success');
+}
+
+async function toggleTagPicker(recordId, objType, btn) {
+  const existing = document.getElementById('tagPickerDrop');
+  if (existing) { existing.remove(); return; }
+  const pills = btn.closest('.tags-pills').querySelectorAll('.tag-pill');
+  const names = Array.from(pills).map(p=>p.textContent.trim().replace('×','').trim());
+  const tags = tagsCache.filter(t=>!names.includes(t.name));
+  if (!tags.length) { toast('Todas las etiquetas ya asignadas','success'); return; }
+  const drop = document.createElement('div');
+  drop.id = 'tagPickerDrop';
+  drop.className = 'tag-picker-drop';
+  drop.innerHTML = tags.map(t=>`<div class="tag-picker-item" onclick="addTagToRecord('${t.id}','${escAttr(t.name)}','${t.color}','${recordId}','${objType}',this)"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${t.color};margin-right:6px;flex-shrink:0"></span>${t.name}</div>`).join('');
+  btn.closest('.tag-add-wrap').appendChild(drop);
+  setTimeout(()=>document.addEventListener('click', function h(e){
+    if(!e.target.closest('#tagPickerDrop')&&!e.target.closest('.tag-add-wrap')){drop.remove();document.removeEventListener('click',h);}
+  }),100);
+}
+
+async function addTagToRecord(tagId, tagName, tagColor, recordId, objType, item) {
+  const { error } = await sb.from('record_tags').insert({ tag_id: tagId, record_id: recordId, object_type: objType });
+  if (error && !error.message.includes('unique')) { toast('Error','error'); return; }
+  const drop = document.getElementById('tagPickerDrop');
+  if (drop) drop.remove();
+  const wrap = document.querySelector('.tags-pills');
+  if (wrap) {
+    const addWrap = wrap.querySelector('.tag-add-wrap');
+    const pill = document.createElement('span');
+    pill.className = 'tag-pill';
+    pill.style.cssText = `background:${tagColor}22;border-color:${tagColor};color:${tagColor}`;
+    pill.innerHTML = `${tagName}<button class="tag-pill-remove" onclick="removeTag('${tagId}','${recordId}','${objType}',this)" title="Quitar">×</button>`;
+    wrap.insertBefore(pill, addWrap);
+  }
+  toast(`Etiqueta "${tagName}" añadida`,'success');
+}
+
+function openNewTagModal() {
+  const COLORS = ['#0474fc','#fa4aad','#15803d','#d97706','#7c3aed','#dc2626','#0891b2','#16145b'];
+  openModal('Nueva etiqueta',
+    `<div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="tagName" placeholder="Ej: ICP, Referido, Frío…"></div>
+     <div class="form-group"><label class="form-label">Color</label>
+       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+         ${COLORS.map(c=>`<button type="button" class="color-swatch${c==='#0474fc'?' selected':''}" style="background:${c}" data-color="${c}" onclick="selectTagColor(this,'${c}')"></button>`).join('')}
+       </div>
+       <input type="hidden" id="tagColor" value="#0474fc">
+     </div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+     <button class="btn btn-primary" onclick="saveNewTag()">Crear</button>`
+  );
+}
+
+function openEditTagModal(id, name, color) {
+  const COLORS = ['#0474fc','#fa4aad','#15803d','#d97706','#7c3aed','#dc2626','#0891b2','#16145b'];
+  openModal('Editar etiqueta',
+    `<div class="form-group"><label class="form-label">Nombre</label><input class="form-input" id="tagName" value="${escAttr(name)}"></div>
+     <div class="form-group"><label class="form-label">Color</label>
+       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+         ${COLORS.map(c=>`<button type="button" class="color-swatch${c===color?' selected':''}" style="background:${c}" data-color="${c}" onclick="selectTagColor(this,'${c}')"></button>`).join('')}
+       </div>
+       <input type="hidden" id="tagColor" value="${color}">
+     </div>`,
+    `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+     <button class="btn btn-primary" onclick="updateTag('${id}')">Guardar</button>`
+  );
+}
+
+function selectTagColor(btn, color) {
+  btn.closest('[style*="display:flex"]').querySelectorAll('.color-swatch').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('tagColor').value = color;
+}
+
+async function saveNewTag() {
+  const name = document.getElementById('tagName').value.trim();
+  const color = document.getElementById('tagColor').value;
+  if (!name) { toast('Escribe un nombre','error'); return; }
+  const { error } = await sb.from('tags').insert({ name, color });
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); toast('Etiqueta creada','success'); renderSettings();
+}
+
+async function updateTag(id) {
+  const name = document.getElementById('tagName').value.trim();
+  const color = document.getElementById('tagColor').value;
+  if (!name) { toast('Escribe un nombre','error'); return; }
+  const { error } = await sb.from('tags').update({ name, color }).eq('id', id);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  closeModal(); toast('Etiqueta actualizada','success'); renderSettings();
+}
+
+async function deleteTag(id) {
+  if (!confirm('¿Eliminar esta etiqueta? Se quitará de todos los registros.')) return;
+  const { error } = await sb.from('tags').delete().eq('id', id);
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  toast('Etiqueta eliminada','success'); renderSettings();
+}
+
 // ─── LOG ACTIVITY MODAL ────────────────────────────────────────────────────
 function selectQlType(btn, color) {
   btn.closest('.quick-log-types').querySelectorAll('.quick-log-type').forEach(b=>{
@@ -2610,13 +2801,17 @@ async function submitQuickLog(objType, recordId) {
   if (!note) { toast('Escribe algo primero','error'); return; }
   const typeBtn = document.querySelector('.quick-log-type.selected');
   const type = typeBtn?.dataset?.t || 'note';
+  const dueVal = document.getElementById('qlDue')?.value;
+  const due_at = dueVal ? new Date(dueVal).toISOString() : null;
   const data = { type, body: note, user_id: currentUser.id };
+  if (due_at) data.due_at = due_at;
   if (objType==='lead') data.lead_id = recordId;
   if (objType==='contact') data.contact_id = recordId;
   if (objType==='deal') data.deal_id = recordId;
   const { error } = await sb.from('activities').insert(data);
   if (error) { toast('Error: '+error.message,'error'); return; }
-  toast('Actividad guardada','success');
+  if (due_at) { toast('Programada para ' + formatDate(due_at), 'success'); await updateTodayBadge(); }
+  else toast('Actividad guardada','success');
   if (objType==='lead') openLeadDetail(recordId);
   else if (objType==='contact') openContactDetail(recordId);
   else if (objType==='deal') openDealDetail(recordId);
