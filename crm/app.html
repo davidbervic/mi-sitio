@@ -449,6 +449,10 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
       <svg viewBox="0 0 24 24"><path d="M3 21h18M3 7l9-4 9 4M4 7v14M20 7v14M9 21V11h6v10"/></svg>
       Empresas
     </div>
+    <div class="sb-item" data-view="campaigns" onclick="nav('campaigns')">
+      <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Campañas
+    </div>
     <div class="sb-section">Análisis</div>
     <div class="sb-item" data-view="reports" onclick="nav('reports')">
       <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
@@ -542,6 +546,43 @@ const sb = supabase.createClient(SB_URL, SB_KEY);
 // create policy "auth_all_record_tags" on record_tags for all using (auth.role()='authenticated');
 // create policy "anon_select_record_tags" on record_tags for select using (true);
 
+// ─── OUTBOUND MIGRATIONS (run in Supabase SQL Editor) ──────────────────────
+// ALTER TABLE leads ADD COLUMN IF NOT EXISTS campaign text;
+// ALTER TABLE leads ADD COLUMN IF NOT EXISTS sequence_status text DEFAULT 'none';
+// -- sequence_status values: none, active, replied, bounced, unsubscribed, completed
+//
+// CREATE TABLE IF NOT EXISTS auto_progression_rules (
+//   id uuid primary key default gen_random_uuid(),
+//   name text not null,
+//   trigger_activity_type text not null,
+//   from_stage text,
+//   to_stage text not null,
+//   enabled boolean default true,
+//   sort_order int default 0,
+//   created_at timestamptz default now()
+// );
+// ALTER TABLE auto_progression_rules enable row level security;
+// CREATE POLICY "all_auto_rules" ON auto_progression_rules FOR ALL USING (true) WITH CHECK (true);
+//
+// CREATE OR REPLACE FUNCTION auto_progress_lead_stage()
+// RETURNS TRIGGER AS $$
+// DECLARE rule auto_progression_rules%ROWTYPE; cur_stage text;
+// BEGIN
+//   IF NEW.lead_id IS NULL THEN RETURN NEW; END IF;
+//   SELECT stage INTO cur_stage FROM leads WHERE id = NEW.lead_id;
+//   SELECT * INTO rule FROM auto_progression_rules
+//     WHERE trigger_activity_type = NEW.type AND enabled = true
+//     AND (from_stage IS NULL OR from_stage = cur_stage)
+//     ORDER BY sort_order ASC LIMIT 1;
+//   IF FOUND THEN UPDATE leads SET stage = rule.to_stage WHERE id = NEW.lead_id; END IF;
+//   RETURN NEW;
+// END;
+// $$ LANGUAGE plpgsql SECURITY DEFINER;
+//
+// DROP TRIGGER IF EXISTS trigger_auto_progress_stage ON activities;
+// CREATE TRIGGER trigger_auto_progress_stage
+//   AFTER INSERT ON activities FOR EACH ROW EXECUTE FUNCTION auto_progress_lead_stage();
+
 let DEAL_STAGES = ['contacted','discovery','proposal','negotiation','closed_won','closed_lost'];
 let STAGE_LABELS = {contacted:'Contactado',discovery:'Discovery',proposal:'Propuesta',negotiation:'Negociación',closed_won:'Cerrado Won',closed_lost:'Cerrado Lost'};
 let STAGE_PROB = {};
@@ -579,11 +620,11 @@ function nav(view) {
   document.querySelectorAll('.sb-item').forEach(el => {
     el.classList.toggle('active', el.dataset.view === view);
   });
-  const titles = {today:'Mi día',pipeline:'Pipeline',leads:'Leads',contacts:'Contactos',companies:'Empresas',reports:'Reportes',settings:'Ajustes'};
+  const titles = {today:'Mi día',pipeline:'Pipeline',leads:'Leads',contacts:'Contactos',companies:'Empresas',campaigns:'Campañas',reports:'Reportes',settings:'Ajustes'};
   document.getElementById('topbarTitle').textContent = titles[view] || view;
   const actions = document.getElementById('topbarActions');
   actions.innerHTML = '';
-  const views = {today:renderToday,pipeline:renderPipeline,leads:renderLeads,contacts:renderContacts,companies:renderCompanies,reports:renderReports,settings:renderSettings};
+  const views = {today:renderToday,pipeline:renderPipeline,leads:renderLeads,contacts:renderContacts,companies:renderCompanies,campaigns:renderCampaigns,reports:renderReports,settings:renderSettings};
   if (views[view]) Promise.resolve(views[view]()).catch(e=>{
     document.getElementById('content').innerHTML=`<div style="padding:40px;color:red;font-size:13px">Error cargando vista: ${e.message}</div>`;
     console.error('[nav]', view, e);
@@ -630,13 +671,23 @@ function iconSVG(key) {
 }
 
 const TL_TYPE_META = {
-  call:     {label:'Llamada',    color:'#15803d', bg:'#f0fdf4'},
-  email:    {label:'Email',      color:'#0474fc', bg:'#eff6ff'},
-  note:     {label:'Nota',       color:'#555',    bg:'#f9fafb'},
-  task:     {label:'Tarea',      color:'#d97706', bg:'#fffbeb'},
-  meeting:  {label:'Reunión',    color:'#fa4aad', bg:'#fdf2f8'},
-  web_visit:{label:'Visita web', color:'#0891b2', bg:'#ecfeff'},
-  linkedin: {label:'LinkedIn',   color:'#0a66c2', bg:'#eef4fb'},
+  // General
+  call:          {label:'Llamada',           color:'#15803d', bg:'#f0fdf4'},
+  note:          {label:'Nota',              color:'#555',    bg:'#f9fafb'},
+  task:          {label:'Tarea',             color:'#d97706', bg:'#fffbeb'},
+  meeting:       {label:'Reunión',           color:'#fa4aad', bg:'#fdf2f8'},
+  web_visit:     {label:'Visita web',        color:'#0891b2', bg:'#ecfeff'},
+  // Email (generic + Smartlead events)
+  email:         {label:'Email',             color:'#0474fc', bg:'#eff6ff'},
+  email_sent:    {label:'Email enviado',     color:'#0474fc', bg:'#eff6ff'},
+  email_opened:  {label:'Email abierto',     color:'#0369a1', bg:'#e0f2fe'},
+  email_clicked: {label:'Email clic',        color:'#0369a1', bg:'#e0f2fe'},
+  email_replied: {label:'Email respondido',  color:'#15803d', bg:'#f0fdf4'},
+  // LinkedIn / Aimfox events
+  linkedin:      {label:'LinkedIn',          color:'#0a66c2', bg:'#eef4fb'},
+  li_conn_sent:  {label:'LI: Invitación',    color:'#0a66c2', bg:'#eef4fb'},
+  li_connected:  {label:'LI: Conectado',     color:'#0a66c2', bg:'#dbeafe'},
+  li_replied:    {label:'LI: Respondió',     color:'#15803d', bg:'#f0fdf4'},
 };
 function buildTimelineHTML(items) {
   if (!items.length) return `<div class="tl-empty">Sin actividad registrada. Usa el formulario de arriba para agregar.</div>`;
@@ -694,7 +745,7 @@ async function toggleActivityDone(id, isDone, btn) {
 }
 
 function buildQuickLogHTML(objType, recordId) {
-  const types = ['note','email','call','linkedin','meeting','task'];
+  const types = ['note','email','call','linkedin','meeting','task','email_sent','email_opened','email_replied','li_conn_sent','li_connected','li_replied'];
   return `<div class="quick-log">
     <div class="quick-log-types" id="qlTypes">
       ${types.map((t,i)=>{
@@ -1172,6 +1223,8 @@ async function renderLeads(filter='') {
     displayLeads = displayLeads.filter(l => l.created_at >= weekAgo);
   } else if (leadsQuickFilter === 'no_tag') {
     displayLeads = displayLeads.filter(l => !(tagsByLead[l.id]||[]).length);
+  } else if (leadsQuickFilter === 'with_campaign') {
+    displayLeads = displayLeads.filter(l => !!l.campaign);
   } else if (leadsQuickFilter === 'no_activity') {
     if ((leads||[]).length) {
       const { data: actLeads } = await sb.from('activities').select('lead_id').not('lead_id','is',null).in('lead_id', (leads||[]).map(l=>l.id));
@@ -1209,6 +1262,7 @@ async function renderLeads(filter='') {
       <button class="qf-chip ${leadsQuickFilter==='no_activity'?'active':''}" onclick="setLeadsQuickFilter('no_activity')">Sin actividad</button>
       <button class="qf-chip ${leadsQuickFilter==='this_week'?'active':''}" onclick="setLeadsQuickFilter('this_week')">Esta semana</button>
       <button class="qf-chip ${leadsQuickFilter==='no_tag'?'active':''}" onclick="setLeadsQuickFilter('no_tag')">Sin etiqueta</button>
+      <button class="qf-chip ${leadsQuickFilter==='with_campaign'?'active':''}" onclick="setLeadsQuickFilter('with_campaign')">Con campaña</button>
     </div>
   </div>
   ${countLine}
@@ -1455,6 +1509,9 @@ const LEAD_BASE_FIELDS = [
   {value:'source',label:'Fuente'},
   {value:'stage',label:'Stage'},
   {value:'notes',label:'Notas'},
+  {value:'campaign',label:'Campaña'},
+  {value:'linkedin_url',label:'LinkedIn URL'},
+  {value:'sequence_status',label:'Estado secuencia'},
 ];
 let importFieldOptions = [...LEAD_BASE_FIELDS];
 
@@ -1467,7 +1524,15 @@ async function openImportLeadsModal() {
     ...cfLeads.map(f=>({value:'cf:'+f.id, label:f.field_label}))
   ];
   openModal('Importar leads',
-    `<div style="border:2px dashed rgba(0,0,0,.2);border-radius:8px;padding:32px;text-align:center;cursor:pointer" onclick="document.getElementById('importFileInput').click()">
+    `<div class="form-group" style="margin-bottom:12px">
+       <label class="form-label">Preset de importación</label>
+       <select class="form-select" id="importPreset" onchange="applyImportPreset(this.value)">
+         <option value="">Custom (mapa manual)</option>
+         <option value="aimfox">Aimfox export</option>
+         <option value="smartlead">Smartlead export</option>
+       </select>
+     </div>
+     <div style="border:2px dashed rgba(0,0,0,.2);border-radius:8px;padding:32px;text-align:center;cursor:pointer" onclick="document.getElementById('importFileInput').click()">
        <div style="font-size:28px;margin-bottom:8px">📂</div>
        <div style="font-weight:700;margin-bottom:4px">Haz click para seleccionar archivo</div>
        <div style="font-size:12px;color:var(--muted)">Acepta .xlsx, .xls y .csv</div>
@@ -1511,6 +1576,9 @@ function renderImportPreview() {
     'fuente':'source','source':'source','origen':'source',
     'stage':'stage','etapa':'stage','estado':'stage',
     'notas':'notes','notes':'notes','comentarios':'notes',
+    'campaign':'campaign','campana':'campaign','campaña':'campaign','campaign_name':'campaign',
+    'linkedinurl':'linkedin_url','linkedin':'linkedin_url','linkedinprofile':'linkedin_url',
+    'sequencestatus':'sequence_status',
   };
   importHeaders.forEach((h,i) => {
     const key = normalize(h);
@@ -1798,6 +1866,269 @@ async function renderReports() {
   document.getElementById('content').innerHTML = html;
 }
 
+// ─── VIEW: CAMPAIGNS ──────────────────────────────────────────────────────
+async function renderCampaigns() {
+  const actions = document.getElementById('topbarActions');
+  actions.innerHTML = '';
+  document.getElementById('content').innerHTML = '<div style="color:var(--muted);padding:40px;text-align:center">Cargando…</div>';
+
+  const { data: leads } = await sb.from('leads').select('id,first_name,last_name,company_name,stage,campaign,sequence_status,source,created_at').is('deleted_at',null).not('campaign','is',null);
+
+  if (!leads?.length) {
+    document.getElementById('content').innerHTML = `
+      <div style="padding:40px;text-align:center">
+        <div style="font-size:14px;color:var(--muted);margin-bottom:12px">Sin campañas registradas</div>
+        <div style="font-size:12px;color:var(--muted)">Asigna una campaña al crear o importar leads para ver métricas aquí.</div>
+      </div>`;
+    return;
+  }
+
+  const byCampaign = {};
+  leads.forEach(l => {
+    const key = l.campaign || 'Sin campaña';
+    if (!byCampaign[key]) byCampaign[key] = [];
+    byCampaign[key].push(l);
+  });
+
+  const stageOrder = ['identified','attempting','connected','discovery','engagement','qualified','disqualified'];
+
+  let html = `<div style="padding:20px"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px">`;
+
+  Object.entries(byCampaign).sort((a,b)=>b[1].length-a[1].length).forEach(([campaign, campLeads]) => {
+    const total = campLeads.length;
+    const replied = campLeads.filter(l=>l.sequence_status==='replied').length;
+    const connected = campLeads.filter(l=>['connected','discovery','engagement','qualified'].includes(l.stage)).length;
+    const qualified = campLeads.filter(l=>l.stage==='qualified').length;
+    const stageCounts = {};
+    campLeads.forEach(l => { stageCounts[l.stage]=(stageCounts[l.stage]||0)+1; });
+    const stageBar = stageOrder.map(s => {
+      const cnt = stageCounts[s]||0;
+      if (!cnt) return '';
+      const pct = total ? Math.round(cnt/total*100) : 0;
+      return `<div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+        <div style="font-size:11px;color:var(--muted);width:80px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${s}</div>
+        <div style="flex:1;height:6px;background:#f1f5f9;border-radius:3px;overflow:hidden">
+          <div style="height:100%;width:${pct}%;background:var(--blue);border-radius:3px"></div>
+        </div>
+        <div style="font-size:11px;color:var(--muted);width:28px;text-align:right">${cnt}</div>
+      </div>`;
+    }).filter(Boolean).join('');
+    const replyRate = total ? Math.round(replied/total*100) : 0;
+    const connRate = total ? Math.round(connected/total*100) : 0;
+    html += `<div class="card" style="padding:18px;cursor:pointer" onclick="setLeadsQuickFilter('with_campaign');nav('leads')">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">
+        <div style="font-weight:700;font-size:14px;color:var(--navy);flex:1;padding-right:8px">${campaign}</div>
+        <div style="background:#f1f5f9;border-radius:4px;padding:3px 8px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap">${total} leads</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px">
+        <div style="text-align:center;padding:8px;background:#f8fafc;border-radius:6px">
+          <div style="font-size:18px;font-weight:800;color:var(--blue)">${connected}</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Conectados</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:#f0fdf4;border-radius:6px">
+          <div style="font-size:18px;font-weight:800;color:#15803d">${replied}</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Replies</div>
+        </div>
+        <div style="text-align:center;padding:8px;background:#fdf2f8;border-radius:6px">
+          <div style="font-size:18px;font-weight:800;color:var(--pink)">${qualified}</div>
+          <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em">Calificados</div>
+        </div>
+      </div>
+      <div>${stageBar || '<div style="font-size:12px;color:var(--muted)">Sin datos de stage</div>'}</div>
+      <div style="display:flex;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid #f1f5f9;font-size:11px;color:var(--muted)">
+        <span>Reply rate: <strong style="color:var(--navy)">${replyRate}%</strong></span>
+        <span>Conexión: <strong style="color:var(--navy)">${connRate}%</strong></span>
+      </div>
+    </div>`;
+  });
+
+  html += `</div></div>`;
+  document.getElementById('content').innerHTML = html;
+}
+
+// ─── IMPORT PRESETS ────────────────────────────────────────────────────────
+function applyImportPreset(preset) {
+  if (!preset) return;
+  const maps = {
+    aimfox: {
+      'First Name':'first_name','Last Name':'last_name',
+      'LinkedIn URL':'linkedin_url','LinkedIn Profile':'linkedin_url',
+      'Company':'company_name','Title':'notes',
+      'Campaign':'campaign','Campaign Name':'campaign'
+    },
+    smartlead: {
+      'first_name':'first_name','last_name':'last_name',
+      'First Name':'first_name','Last Name':'last_name',
+      'email':'email','Email':'email',
+      'company_name':'company_name','Company':'company_name',
+      'phone':'phone','Phone':'phone',
+      'campaign_name':'campaign','Campaign':'campaign'
+    }
+  };
+  const mapping = maps[preset];
+  if (!mapping) return;
+  document.querySelectorAll('[id^="colMap_"]').forEach(sel => {
+    const idx = sel.id.replace('colMap_','');
+    const header = importHeaders[parseInt(idx)];
+    if (header && mapping[header]) {
+      sel.value = mapping[header];
+    }
+  });
+  toast('Preset aplicado — revisa el mapa antes de importar','success');
+}
+
+// ─── AUTO-PROGRESSION RULES ───────────────────────────────────────────────
+async function renderAutoProgressionRules() {
+  const { data: rules } = await sb.from('auto_progression_rules').select('*').order('sort_order');
+  const actTypes = Object.entries(TL_TYPE_META).map(([k,v])=>`<option value="${k}">${v.label}</option>`).join('');
+  const stageOpts = '<option value="">Cualquier stage</option>' +
+    ['identified','attempting','connected','discovery','engagement','qualified','disqualified']
+    .map(s=>`<option value="${s}">${s}</option>`).join('');
+  const toStageOpts = ['identified','attempting','connected','discovery','engagement','qualified','disqualified']
+    .map(s=>`<option value="${s}">${s}</option>`).join('');
+
+  let html = `<div style="margin-bottom:16px">
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px">Cuando se registra una actividad del tipo indicado, el lead avanza automáticamente de stage. Requiere las migraciones SQL en Supabase (ver comentarios en app.html).</p>
+    <div style="display:flex;flex-direction:column;gap:8px" id="rulesListWrap">`;
+
+  (rules||[]).forEach(r => {
+    html += `<div class="card" style="padding:12px 16px;display:flex;align-items:center;gap:12px" id="rule-${r.id}">
+      <input type="checkbox" ${r.enabled?'checked':''} onchange="toggleRule('${r.id}',this.checked)" style="width:16px;height:16px;cursor:pointer">
+      <div style="flex:1;font-size:13px">
+        <span style="font-weight:600;color:var(--navy)">${TL_TYPE_META[r.trigger_activity_type]?.label||r.trigger_activity_type}</span>
+        <span style="color:var(--muted);margin:0 6px">+</span>
+        <span style="color:var(--muted)">stage: ${r.from_stage||'cualquiera'}</span>
+        <span style="color:var(--muted);margin:0 6px">→</span>
+        <span style="font-weight:600;color:var(--blue)">${r.to_stage}</span>
+      </div>
+      <span style="font-size:12px;color:var(--muted)">${r.name}</span>
+      <button class="btn btn-sm btn-danger" onclick="deleteAutoRule('${r.id}')">×</button>
+    </div>`;
+  });
+
+  if (!(rules||[]).length) {
+    html += `<div style="text-align:center;color:var(--muted);font-size:13px;padding:20px">Sin reglas. Añade una regla de auto-progresión abajo.</div>`;
+  }
+
+  html += `</div>
+    <div class="card" style="padding:16px;margin-top:12px">
+      <div style="font-size:13px;font-weight:700;color:var(--navy);margin-bottom:12px">Nueva regla</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:end">
+        <div>
+          <label class="form-label" style="font-size:11px">Tipo actividad</label>
+          <select class="form-select" id="newRuleType" style="font-size:12px">${actTypes}</select>
+        </div>
+        <div>
+          <label class="form-label" style="font-size:11px">Desde stage</label>
+          <select class="form-select" id="newRuleFrom" style="font-size:12px">${stageOpts}</select>
+        </div>
+        <div>
+          <label class="form-label" style="font-size:11px">Avanzar a</label>
+          <select class="form-select" id="newRuleTo" style="font-size:12px">${toStageOpts}</select>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="addAutoRule()" style="white-space:nowrap">+ Regla</button>
+      </div>
+      <div style="margin-top:8px">
+        <label class="form-label" style="font-size:11px">Nombre de la regla</label>
+        <input type="text" class="form-input" id="newRuleName" placeholder="ej. LI conectado → Connected" style="font-size:12px">
+      </div>
+    </div>
+    <div style="margin-top:12px;padding:12px;background:#fffbeb;border:1px solid #fde68a;border-radius:6px;font-size:12px;color:#92400e">
+      <strong>Reglas sugeridas para Aimfox + Smartlead:</strong><br>
+      li_conn_sent + Identified → Attempting | li_connected + Attempting → Connected | li_replied → Discovery | email_replied → Discovery
+      <button class="btn btn-sm" style="margin-left:8px;font-size:11px" onclick="seedDefaultRules()">Cargar sugeridas</button>
+    </div>
+  </div>`;
+  return html;
+}
+
+async function addAutoRule() {
+  const type = document.getElementById('newRuleType').value;
+  const from = document.getElementById('newRuleFrom').value || null;
+  const to = document.getElementById('newRuleTo').value;
+  const name = document.getElementById('newRuleName').value.trim() || ((TL_TYPE_META[type]?.label||type) + ' → ' + to);
+  if (!to) { toast('Selecciona un stage destino','error'); return; }
+  const { error } = await sb.from('auto_progression_rules').insert({trigger_activity_type:type,from_stage:from,to_stage:to,name,enabled:true});
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  toast('Regla creada','success');
+  renderSettings();
+}
+
+async function toggleRule(id, enabled) {
+  const { error } = await sb.from('auto_progression_rules').update({enabled}).eq('id',id);
+  if (error) toast('Error al actualizar','error');
+}
+
+async function deleteAutoRule(id) {
+  const { error } = await sb.from('auto_progression_rules').delete().eq('id',id);
+  if (error) { toast('Error al eliminar','error'); return; }
+  document.getElementById('rule-'+id)?.remove();
+  toast('Regla eliminada','success');
+}
+
+async function seedDefaultRules() {
+  const defaults = [
+    {name:'LI invitación enviada',trigger_activity_type:'li_conn_sent',from_stage:'identified',to_stage:'attempting',enabled:true,sort_order:1},
+    {name:'LI conectado',trigger_activity_type:'li_connected',from_stage:'attempting',to_stage:'connected',enabled:true,sort_order:2},
+    {name:'LI respondió',trigger_activity_type:'li_replied',from_stage:null,to_stage:'discovery',enabled:true,sort_order:3},
+    {name:'Email respondió',trigger_activity_type:'email_replied',from_stage:null,to_stage:'discovery',enabled:true,sort_order:4},
+  ];
+  const { error } = await sb.from('auto_progression_rules').upsert(defaults,{ignoreDuplicates:true});
+  if (error) { toast('Error: '+error.message,'error'); return; }
+  toast('Reglas sugeridas cargadas','success');
+  renderSettings();
+}
+
+// ─── INTEGRATIONS TAB ──────────────────────────────────────────────────────
+function renderIntegrationsTab() {
+  return `<div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card" style="padding:20px">
+      <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">Supabase REST API</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Usa estos datos en n8n para enviar leads y actividades desde Aimfox/Smartlead.</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Supabase URL</div>
+          <code style="display:block;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;word-break:break-all">https://nmtedxypnjmztnenmouy.supabase.co/rest/v1/</code>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">apikey header</div>
+          <code style="display:block;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px;word-break:break-all">sb_publishable_XI3EKjZd-FCb-93PdWprRA_VyRpTDlP</code>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Content-Type header</div>
+          <code style="display:block;padding:8px 12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:12px">application/json</code>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="padding:20px">
+      <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">Flujo Aimfox → CRM (n8n)</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Cuando Aimfox marca un lead como "Connected", crea el lead en el CRM y registra la actividad.</div>
+      <ol style="font-size:12px;color:var(--navy);padding-left:16px;line-height:2">
+        <li>Trigger: Webhook en n8n (recibe payload de Aimfox)</li>
+        <li>HTTP POST a <code>/leads</code> con first_name, last_name, linkedin_url, company_name, campaign, stage="connected"</li>
+        <li>HTTP POST a <code>/activities</code> con lead_id (del paso 2), type="li_connected", body="Conectado via Aimfox"</li>
+      </ol>
+      <div style="margin-top:8px;font-size:11px;color:var(--muted)">Las reglas de auto-progresión en la pestaña "Progresión" avanzan el stage automáticamente.</div>
+    </div>
+    <div class="card" style="padding:20px">
+      <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">Flujo Smartlead → CRM (n8n)</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:12px">Cuando Smartlead detecta un reply, actualiza el lead y registra la actividad.</div>
+      <ol style="font-size:12px;color:var(--navy);padding-left:16px;line-height:2">
+        <li>Trigger: Smartlead webhook "reply" event → n8n</li>
+        <li>HTTP GET a <code>/leads?email=eq.{email}&amp;select=id</code> para encontrar el lead</li>
+        <li>HTTP PATCH a <code>/leads?id=eq.{id}</code> con sequence_status="replied"</li>
+        <li>HTTP POST a <code>/activities</code> con lead_id, type="email_replied", body="Reply detectado por Smartlead"</li>
+      </ol>
+    </div>
+    <div class="card" style="padding:20px">
+      <div style="font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px">Tipos de actividad disponibles</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+        ${Object.entries(TL_TYPE_META).map(([k,v])=>`<span style="padding:4px 10px;background:${v.bg};color:${v.color};border-radius:4px;font-size:11px;font-weight:600;border:1px solid ${v.color}30">${k}</span>`).join('')}
+      </div>
+    </div>
+  </div>`;
+}
+
 // ─── VIEW: SETTINGS ────────────────────────────────────────────────────────
 async function renderSettings() {
   try {
@@ -1935,18 +2266,54 @@ async function renderSettings() {
       <div id="tagList">${tagRows()}</div>
     </div>
     <div class="settings-section">
-      <div class="settings-section-head">Integración n8n</div>
-      <div class="settings-row">
-        <div class="settings-row-info"><div class="settings-row-title">Webhook URL para leads</div><div class="settings-row-sub">Configura en Supabase > Database > Webhooks → apunta a tu n8n</div></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:var(--stroke) solid var(--ink)">
+        <div class="settings-section-head" style="padding:0;border:none">Progresión automática</div>
+      </div>
+      <div id="settingsProgressionWrap" style="padding:16px 20px">Cargando…</div>
+    </div>
+    <div class="settings-section">
+      <div class="settings-section-head">Integraciones</div>
+      <div style="padding:0 20px 20px">
+        <div class="cf-tabs" id="intTabs" style="margin-bottom:16px">
+          <div class="cf-tab active" onclick="switchIntTab('n8n',this)">n8n / API</div>
+          <div class="cf-tab" onclick="switchIntTab('activity_types',this)">Tipos de actividad</div>
+        </div>
+        <div id="intTabContent">${renderIntegrationsTab()}</div>
       </div>
     </div>`;
 
   document.getElementById('cfAddBtn').onclick = () => openNewFieldModal(document.querySelector('#cfTabs .cf-tab.active')?.dataset.obj||'leads');
   document.getElementById('srAddBtn').onclick = () => openScoringRuleModal(document.querySelector('.sr-tab.active').dataset.obj);
   document.getElementById('tagAddBtn').onclick = () => openNewTagModal();
+  renderAutoProgressionRules().then(html => {
+    const wrap = document.getElementById('settingsProgressionWrap');
+    if (wrap) wrap.innerHTML = html;
+  });
   } catch(e) {
     document.getElementById('content').innerHTML = `<div style="padding:40px;color:red;font-size:13px">Error en Ajustes: ${e.message}</div>`;
     console.error('[renderSettings]', e);
+  }
+}
+
+function switchIntTab(tab, el) {
+  document.querySelectorAll('#intTabs .cf-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  const wrap = document.getElementById('intTabContent');
+  if (!wrap) return;
+  if (tab === 'n8n') {
+    wrap.innerHTML = renderIntegrationsTab();
+  } else {
+    const rows = Object.entries(TL_TYPE_META).map(([k,v])=>`
+      <div class="cf-field-row">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${v.color}"></span>
+          <div>
+            <div class="cf-field-name">${k}</div>
+            <div class="cf-field-meta">${v.label}</div>
+          </div>
+        </div>
+      </div>`).join('');
+    wrap.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:12px">Usa estos valores en el campo <code>type</code> al crear actividades via API.</div>${rows}`;
   }
 }
 
@@ -2527,6 +2894,8 @@ async function openLeadDetail(id) {
         <div class="detail-field"><span class="detail-field-label">Teléfono</span><span class="detail-field-val">${lead.phone||'—'}</span></div>
         <div class="detail-field"><span class="detail-field-label">Empresa</span><span class="detail-field-val">${lead.company_name||'—'}</span></div>
         <div class="detail-field"><span class="detail-field-label">Fuente</span><span class="detail-field-val">${lead.source||'—'}</span></div>
+        <div class="detail-field"><span class="detail-field-label">Campaña</span><span class="detail-field-val">${lead.campaign||'—'}</span></div>
+        ${(()=>{const SS_LABELS={none:'—',active:'Activo',replied:'Respondió',bounced:'Rebote',unsubscribed:'Desuscrito',completed:'Completado'};const SS_COLORS={none:'#999',active:'#0474fc',replied:'#15803d',bounced:'#ef4444',unsubscribed:'#f97316',completed:'#8b5cf6'};const ss=lead.sequence_status||'none';return `<div class="detail-field"><span class="detail-field-label">Estado secuencia</span><span class="detail-field-val" style="color:${SS_COLORS[ss]}">${SS_LABELS[ss]}</span></div>`;})()}
         <div class="detail-field"><span class="detail-field-label">Creado</span><span class="detail-field-val">${formatDate(lead.created_at)}</span></div>
         ${customFieldsDetailHTML('leads', cfValues)}
       </div>
@@ -2690,6 +3059,7 @@ function openNewLeadModal() {
       <div class="form-group"><label class="form-label">Score inicial</label><input class="form-input" id="lScore" type="number" min="0" max="100" value="0"></div>
     </div>
     <div class="form-group"><label class="form-label">Notas</label><textarea class="form-textarea" id="lNotes" placeholder="Contexto, notas iniciales…"></textarea></div>
+    <div class="form-group"><label class="form-label">Campaña</label><input class="form-input" id="newLeadCampaign" placeholder="ej. Aimfox - ICP RevOps Q4"></div>
     ${customFieldsFormHTML('leads')}`,
     `<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveLead()">Crear lead</button>`
   );
@@ -2705,6 +3075,7 @@ async function saveLead() {
     source: document.getElementById('lSrc').value,
     score: parseInt(document.getElementById('lScore').value)||0,
     notes: document.getElementById('lNotes').value.trim(),
+    campaign: document.getElementById('newLeadCampaign')?.value.trim()||null,
     owner_id: currentUser.id
   };
   if (!data.first_name) { toast('Nombre requerido','error'); return; }
