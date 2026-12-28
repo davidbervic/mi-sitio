@@ -486,7 +486,10 @@ function nav(view) {
   const actions = document.getElementById('topbarActions');
   actions.innerHTML = '';
   const views = {today:renderToday,pipeline:renderPipeline,leads:renderLeads,contacts:renderContacts,companies:renderCompanies,reports:renderReports,settings:renderSettings};
-  if (views[view]) views[view]();
+  if (views[view]) Promise.resolve(views[view]()).catch(e=>{
+    document.getElementById('content').innerHTML=`<div style="padding:40px;color:red;font-size:13px">Error cargando vista: ${e.message}</div>`;
+    console.error('[nav]', view, e);
+  });
 }
 
 // ─── TOAST ────────────────────────────────────────────────────────────────
@@ -531,6 +534,7 @@ function daysAgo(dateStr) {
   if (!dateStr) return 0;
   return Math.floor((Date.now() - new Date(dateStr)) / 86400000);
 }
+function escAttr(s) { return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
 function formatDate(d) {
   if (!d) return '—';
   return new Date(d).toLocaleDateString('es-MX', {day:'numeric',month:'short',year:'numeric'});
@@ -1303,10 +1307,11 @@ async function renderReports() {
 
 // ─── VIEW: SETTINGS ────────────────────────────────────────────────────────
 async function renderSettings() {
+  try {
   // Load ALL data before touching the DOM — eliminates async race conditions
-  const [, , { data: allStages }, { data: srLeads }] = await Promise.all([
-    loadCustomFields(),
-    loadPipelineStages(),
+  await loadCustomFields();
+  await loadPipelineStages();
+  const [{ data: allStages }, { data: srLeads }] = await Promise.all([
     sb.from('pipeline_stages').select('*').order('type').order('sort_order'),
     sb.from('scoring_rules').select('*').eq('object_type','leads').order('sort_order')
   ]);
@@ -1422,6 +1427,10 @@ async function renderSettings() {
 
   document.getElementById('cfAddBtn').onclick = () => openNewFieldModal(document.querySelector('#cfTabs .cf-tab.active')?.dataset.obj||'leads');
   document.getElementById('srAddBtn').onclick = () => openScoringRuleModal(document.querySelector('.sr-tab.active').dataset.obj);
+  } catch(e) {
+    document.getElementById('content').innerHTML = `<div style="padding:40px;color:red;font-size:13px">Error en Ajustes: ${e.message}</div>`;
+    console.error('[renderSettings]', e);
+  }
 }
 
 // ─── PIPELINE STAGES ───────────────────────────────────────────────────────
