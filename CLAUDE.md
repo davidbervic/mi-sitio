@@ -60,8 +60,32 @@ Todos viven en `tutorials/*.html`. Template en `tutorials/_template.html`.
 ### CRM interno — `crm/`
 | Archivo | Descripción |
 |---------|-------------|
-| `crm/login.html` | Login privado |
-| `crm/app.html` | App del CRM |
+| `crm/login.html` | Login con Supabase Auth (email + password) |
+| `crm/app.html` | App del CRM — layout sidebar + main |
+
+**Auth:** Supabase `signInWithPassword`. Si ya hay sesión activa, `login.html` redirige directamente a `app.html`.
+
+**Módulos del CRM (sidebar):**
+
+| Sección | View key | Función |
+|---------|----------|---------|
+| Principal | `today` | Dashboard "Mi día" — tareas, deals stale, actividad |
+| Ventas | `pipeline` | Kanban de oportunidades por etapa |
+| Ventas | `leads` | Tabla de leads con filtros y score bar |
+| Ventas | `contacts` | Tabla de contactos con detalle en modal |
+| Ventas | `companies` | Tabla de empresas |
+| Ventas | `campaigns` | Campañas y secuencias |
+| Análisis | `reports` | Reportes y métricas |
+| Sistema | `settings` | Configuración del CRM |
+
+**Librerías usadas:**
+- `@supabase/supabase-js@2` — auth y base de datos
+- `xlsx@0.18.5` — exportar datos a Excel
+
+**Reglas:**
+- El CRM es privado. No tiene link desde la web pública.
+- No tiene `noindex` en el HTML pero tampoco está linkeado — no indexado de facto.
+- No tocar `crm/` sin que David lo pida explícitamente. Es un sistema separado aunque comparta repo y fonts.
 
 ---
 
