@@ -300,6 +300,12 @@ tr:hover td{background:rgba(4,116,252,.04);cursor:pointer}
 .tl-dot{width:14px;height:14px;border-radius:50%;border:2.5px solid #fff;box-shadow:0 0 0 2px currentColor;flex-shrink:0;display:block}
 .tl-card{background:#fff;border:1.5px solid rgba(0,0,0,.09);border-radius:var(--radius);padding:10px 14px;margin-bottom:12px}
 .tl-card-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.tl-card-actions{display:flex;align-items:center;gap:8px}
+.tl-done-btn{background:none;border:1.5px solid #ccc;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:11px;line-height:1;color:#999;display:flex;align-items:center;justify-content:center;transition:all .15s;flex-shrink:0}
+.tl-done-btn:hover{border-color:#15803d;color:#15803d}
+.tl-done-btn--on{background:#15803d;border-color:#15803d;color:#fff}
+.tl-done .tl-text{color:#aaa;text-decoration:line-through}
+.tl-done-label{font-size:11px;color:#15803d;margin-top:4px}
 .tl-type{font:700 10px/1 var(--font-display);letter-spacing:.08em;text-transform:uppercase}
 .tl-time{font-size:11px;color:var(--muted);font-weight:500}
 .tl-text{font-size:13px;color:var(--navy);line-height:1.55}
@@ -605,21 +611,58 @@ const TL_TYPE_META = {
   linkedin: {label:'LinkedIn',   color:'#0a66c2', bg:'#eef4fb'},
 };
 function buildTimelineHTML(items) {
-  if (!items.length) return `<div class="tl-empty">Sin actividad registrada. Usa "+ Log actividad" para agregar.</div>`;
+  if (!items.length) return `<div class="tl-empty">Sin actividad registrada. Usa el formulario de arriba para agregar.</div>`;
   return `<div class="tl">${items.map(a=>{
     const meta = TL_TYPE_META[a.type]||{label:a.type||'actividad', color:'#555', bg:'#f9fafb'};
     const text = a.body||a.notes||a.subject||a.description||'—';
-    return `<div class="tl-item">
+    const done = !!a.completed_at;
+    const doneAttr = done ? 'true' : 'false';
+    return `<div class="tl-item${done?' tl-done':''}" id="tl-${a.id||''}">
       <div class="tl-dot-wrap"><span class="tl-dot" style="color:${meta.color}"></span></div>
       <div class="tl-card">
         <div class="tl-card-head">
           <span class="tl-type" style="color:${meta.color}">${meta.label}</span>
-          <span class="tl-time">${formatDate(a.created_at)}</span>
+          <div class="tl-card-actions">
+            <span class="tl-time">${formatDate(a.created_at)}</span>
+            ${a.id ? `<button class="tl-done-btn${done?' tl-done-btn--on':''}" title="${done?'Marcar pendiente':'Marcar hecho'}" onclick="toggleActivityDone('${escAttr(a.id)}',${doneAttr},this)">${done?'✓':'○'}</button>` : ''}
+          </div>
         </div>
         <div class="tl-text">${text}</div>
+        ${done && a.completed_at ? `<div class="tl-done-label">Completado ${formatDate(a.completed_at)}</div>` : ''}
       </div>
     </div>`;
   }).join('')}</div>`;
+}
+
+async function toggleActivityDone(id, isDone, btn) {
+  const newDone = !isDone;
+  const payload = { completed_at: newDone ? new Date().toISOString() : null };
+  const { error } = await sb.from('activities').update(payload).eq('id', id);
+  if (error) { toast('Error al actualizar actividad', 'error'); return; }
+  const item = document.getElementById('tl-' + id);
+  if (!item) return;
+  if (newDone) {
+    item.classList.add('tl-done');
+    btn.classList.add('tl-done-btn--on');
+    btn.textContent = '✓';
+    btn.title = 'Marcar pendiente';
+    btn.setAttribute('onclick', `toggleActivityDone('${id}',true,this)`);
+    const existing = item.querySelector('.tl-done-label');
+    if (!existing) {
+      const label = document.createElement('div');
+      label.className = 'tl-done-label';
+      label.textContent = 'Completado hoy';
+      item.querySelector('.tl-card').appendChild(label);
+    }
+  } else {
+    item.classList.remove('tl-done');
+    btn.classList.remove('tl-done-btn--on');
+    btn.textContent = '○';
+    btn.title = 'Marcar hecho';
+    btn.setAttribute('onclick', `toggleActivityDone('${id}',false,this)`);
+    item.querySelector('.tl-done-label')?.remove();
+  }
+  toast(newDone ? 'Actividad completada' : 'Marcada como pendiente', 'success');
 }
 
 function buildQuickLogHTML(objType, recordId) {
