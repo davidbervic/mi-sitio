@@ -1,3 +1,7 @@
+# Fix 404 and duplicate URL issues (2027-01-01)
+/most-used-crms-hubspot-salesforce-dynamics-365.html  /blog/best-crm-for-small-business-2026.html  301
+/index.html  /  301
+
 # Program pages renamed to their official names (2026-10-13)
 /revenue-architecture.html  /gtm-architecture-evolution.html  301
 /revenue-architecture       /gtm-architecture-evolution.html  301
